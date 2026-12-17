@@ -1,7 +1,7 @@
 // Purpose: Service URLs in one place.
 //   /service                         → the services page (three folders)
 //   /service/<folder>                → the services page with that folder open (e.g. /service/marketing)
-//   /service/<folder>/<service>      → one service's own page (e.g. /service/marketing/seo) (all 21 share the same detail component)
+//   /service/<folder>/<service>      → one service's own page (e.g. /service/marketing/seo) (all share the same detail component)
 //   Old addresses (/services, /services/<x>, /service-seo, /SEO, /Marketing …) are mapped here so App can
 //   redirect them to the new ones with history.replaceState – shared links and search results keep working.
 import { SERVICES_DATA } from "./servicesData";

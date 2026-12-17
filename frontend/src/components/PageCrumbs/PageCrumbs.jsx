@@ -6,11 +6,11 @@ import { setNavRect } from "@/lib/router";
 
 export const goTab = (tab) => window.dispatchEvent(new CustomEvent("clicktots:nav-tab", { detail: tab }));
 
-/** line: no pill behind the path, just underlined links (the line draws itself again on hover).
+/** No pill behind the path, just underlined words (a link's line draws itself again on hover).
     items: [{ label, tab?, onClick? }] – the last item is the current page (not clickable, unless it has link: true). */
-export default function PageCrumbs({ items, pinned = false, line = false }) {
+export default function PageCrumbs({ items, pinned = false }) {
   return (
-    <nav className={`ct-crumbs${pinned ? " is-pinned" : ""}${line ? " is-line" : ""}`} aria-label="Breadcrumb">
+    <nav className={`ct-crumbs${pinned ? " is-pinned" : ""} is-line`} aria-label="Breadcrumb">
       <ol>
         {items.map((it, i) => {
           const last = i === items.length - 1;

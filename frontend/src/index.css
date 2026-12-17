@@ -373,7 +373,7 @@ html.ct-folder-open .ct-rail {
     rgba(13, 18, 32, 0.97);
 }
 
-/* path without the pill (service pages with their own text): underlined links like "Read blog";
+/* the path on every page: no pill, underlined words like "Read blog";
    on hover the line draws itself again from the left and stays */
 .ct-crumbs.is-line ol,
 html[data-site-theme="light"] .ct-crumbs.is-line ol {
@@ -386,7 +386,8 @@ html[data-site-theme="light"] .ct-crumbs.is-line ol {
   backdrop-filter: none;
 }
 .ct-crumbs.is-line li { font-size: 14px; letter-spacing: 0; }
-.ct-crumbs.is-line .ct-crumb-link {
+.ct-crumbs.is-line .ct-crumb-link,
+.ct-crumbs.is-line .ct-crumb-current {
   padding-bottom: 4px;
   opacity: 1;
   font-weight: 600;
@@ -400,4 +401,8 @@ html[data-site-theme="light"] .ct-crumbs.is-line ol {
 @keyframes ct-crumb-line {
   from { background-size: 0% 1.5px; }
   to { background-size: 100% 1.5px; }
+}
+/* 1024px and wider: the path sits close to the navbar, clear of the big title below it */
+@media (min-width: 1024px) and (max-width: 1279px), (min-width: 1600px) {
+  .ct-crumbs.is-line { top: 74px; }
 }

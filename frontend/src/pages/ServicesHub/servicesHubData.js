@@ -41,18 +41,16 @@ export const HUB_CATEGORIES = [
   {
     slug: "content-engine",
     urlSlug: "content-engine",
-    legacy: ["marketing", "digitalmarketing", "digital-marketing"],
+    legacy: ["marketing", "digitalmarketing", "digital-marketing", "guerrilla-marketing", "video-production"] /* the last two were services; old links open this folder */,
     name: "Content Engine",
     short: "Content Engine",
     color: "#A78BFA",
     icon: "palette",
-    blurb: "Social, content, creator campaigns, and video production built to compound attention.",
+    blurb: "Social, content and creator campaigns built to compound attention.",
     services: [
       { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Content and community that keeps you in the feed.", image: "/images/role-social.webp", page: "marketing" },
       { slug: "content-marketing", name: "Content Marketing", desc: "Blogs, scripts and stories that sell quietly.", image: "/cycle/content.webp", page: "marketing" },
       { slug: "influencer-marketing", name: "Influencer Marketing", desc: "The right creators, briefed and measured.", image: "/cycle/social-media.webp", page: "marketing" },
-      { slug: "guerrilla-marketing", name: "Guerrilla Marketing", desc: "Low-budget, high-surprise ideas people share.", image: "/blog/cover-13.webp", page: "marketing" },
-      { slug: "video-production", name: "Video Production", desc: "Ads, reels and explainers, shot and edited.", image: "/services/design/step-1.webp", page: "marketing" },
     ],
   },
   {
@@ -137,8 +135,6 @@ export const NAV_SERVICE_GROUPS = [
       "social-media-marketing",
       "content-marketing",
       "influencer-marketing",
-      "guerrilla-marketing",
-      "video-production",
     ]),
   },
   {

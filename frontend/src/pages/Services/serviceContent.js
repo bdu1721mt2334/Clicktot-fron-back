@@ -9,7 +9,7 @@ export const SERVICE_CONTENT = {
     tagline: "Build trust. Shape perception. Own your digital story.",
     intro:
       "We help brands take control of their online presence through strategic **reputation management**, meaningful audience engagement and **AI-powered insights**. From **customer reviews** to **search results**, we make sure your brand earns attention for the right reasons.",
-    // result = the short text in the card at the end, badge = the label on the picture, team = who does it
+    // line = an optional sentence under the title, result = the short text in the card at the end, badge = the label on the picture, team = who does it
     phases: [
       {
         mission: "Mapping your brand universe",
@@ -86,6 +86,7 @@ export const SERVICE_CONTENT = {
     phases: [
       {
         mission: "Identifying your growth coordinates",
+        line: "Every successful mission starts with knowing where to go.",
         title: "Goals & Audience Discovery",
         how: [
           "Understand your **business goals**",
@@ -99,6 +100,7 @@ export const SERVICE_CONTENT = {
       },
       {
         mission: "Mapping your advertising orbit",
+        line: "The right route makes every investment count.",
         title: "Channel & Budget Strategy",
         how: [
           "Choose the **right platforms** for your goals",
@@ -112,6 +114,7 @@ export const SERVICE_CONTENT = {
       },
       {
         mission: "Creating your campaign universe",
+        line: "Great targeting gets attention. Great creativity earns action.",
         title: "Creative & Ad Development",
         how: [
           "Design **ads** that get attention",
@@ -125,19 +128,21 @@ export const SERVICE_CONTENT = {
       },
       {
         mission: "Launching your campaign mission",
+        line: "Time to turn strategy into action.",
         title: "Campaign Launch & Management",
         how: [
           "Launch and manage your **ad campaigns**",
           "Track how your **ads perform**",
           "Make changes based on **real data**",
         ],
-        gives: "Live campaigns, managed by our team.",
+        gives: "Live campaigns, managed by a **Google Ads Management Company**.",
         result: "Live campaigns",
         badge: "Launch Your Campaign",
         team: ["Campaign Manager"],
       },
       {
         mission: "Accelerating your growth trajectory",
+        line: "The mission doesn't stop at launch. That's where the real growth begins.",
         title: "Optimise, Measure & Scale",
         how: [
           "Study your **campaign data**",
@@ -294,6 +299,301 @@ export const SERVICE_CONTENT = {
         result: "Ongoing growth",
         badge: "Track Every Click",
         team: ["Email Analyst"],
+      },
+    ],
+  },
+  "website-development": {
+    headline: "Give your brand a home in the digital universe.",
+    tagline: "Great design. Smart technology. Seamless experiences.",
+    intro:
+      "Your website is often the first place customers discover your business. At Clicktots Technologies, **human creativity** meets **AI-powered intelligence** to shape websites that reflect your vision, engage visitors and support your **business goals**.",
+    phases: [
+      {
+        mission: "Discover your vision",
+        title: "Understanding Your Business",
+        how: [
+          "Explore your **business goals**, audience and needs",
+          "Understand what you want your **website to achieve**",
+          "Identify the **features** your business needs",
+        ],
+        gives: "Clear website goals and a feature list.",
+        result: "Clear goals",
+        badge: "Know Your Goals",
+        team: ["Project Manager"],
+      },
+      {
+        mission: "Map your digital orbit",
+        title: "Strategy & Structure",
+        how: [
+          "Plan the **website layout** and navigation",
+          "Organise **pages, content** and key features",
+          "Map out a **smooth journey** for your visitors",
+        ],
+        gives: "A website plan with pages and navigation.",
+        result: "Website plan",
+        badge: "Plan Every Page",
+        team: ["Website Strategist"],
+      },
+      {
+        mission: "Design your digital space",
+        title: "Website Design & Development",
+        how: [
+          "Create attractive and **easy-to-use** layouts",
+          "Make your website fit **mobiles, tablets and desktops**",
+          "Our **Website Development Services** give your business a strong online presence",
+        ],
+        gives: "A website designed and built for every screen.",
+        result: "Built website",
+        badge: "Built For Every Screen",
+        team: ["Website Designer"],
+      },
+      {
+        mission: "Run a systems check",
+        title: "Testing & Optimisation",
+        how: [
+          "Check **loading speed** and website performance",
+          "Test **links, forms** and navigation",
+          "Make sure everything works on all **browsers and devices**",
+        ],
+        gives: "A tested website that works smoothly.",
+        result: "Tested website",
+        badge: "Tested And Ready",
+        team: ["Quality Tester"],
+      },
+      {
+        mission: "Ready for take-off",
+        title: "Launch & Support",
+        how: [
+          "Prepare your website for its **online launch**",
+          "Check that every **page and feature** works correctly",
+          "As a **Website Development Company**, we help you build a reliable online presence",
+        ],
+        gives: "A responsive, user-friendly website designed around your business goals.",
+        result: "Live website",
+        badge: "Ready To Launch",
+        team: ["Support Specialist"],
+      },
+    ],
+  },
+  "ecommerce-website-development": {
+    finale: { title: "Your store is live", text: "Easy to browse, simple to buy from and ready for your customers." },
+    headline: "Take your store beyond the physical world.",
+    tagline: "More than a store. A complete shopping experience.",
+    intro:
+      "Bring your products closer to customers with an **online store** that is easy to explore and simple to use. At Clicktots Technologies, we combine **human expertise** and **AI-powered insights** to create shopping experiences that encourage customers to browse, connect and buy.",
+    phases: [
+      {
+        mission: "Discover your market",
+        title: "Understanding Your Business",
+        how: [
+          "Understand your **products** and business model",
+          "Identify your **ideal customers** and how they shop",
+          "Define the **goals** of your online store",
+        ],
+        gives: "Clear store goals and a customer profile.",
+        result: "Clear goals",
+        badge: "Know Your Customers",
+        team: ["Business Analyst"],
+      },
+      {
+        mission: "Plan the shopping journey",
+        title: "Store Strategy & Planning",
+        how: [
+          "Arrange **product categories** for easy navigation",
+          "Plan **shopping carts**, checkout and key features",
+          "Map the journey from **finding a product to buying it**",
+        ],
+        gives: "A store plan with categories and checkout steps.",
+        result: "Store plan",
+        badge: "Plan The Journey",
+        team: ["Store Strategist"],
+      },
+      {
+        mission: "Create your digital store",
+        title: "E-commerce Design & Development",
+        how: [
+          "Design attractive **product pages** and store layouts",
+          "Make **browsing and shopping** simple for customers",
+          "Our **Ecommerce Website Design** focuses on a smooth shopping experience",
+        ],
+        gives: "An online store that is easy to browse.",
+        result: "Built store",
+        badge: "Easy To Shop",
+        team: ["Store Designer"],
+      },
+      {
+        mission: "Secure the transmission",
+        title: "Testing & Integration",
+        how: [
+          "Check the **shopping cart** and checkout",
+          "Connect **payment gateways** and key store features",
+          "Test speed and ease of use on **all devices**",
+        ],
+        gives: "A tested store with payments connected.",
+        result: "Payments ready",
+        badge: "Safe To Checkout",
+        team: ["Quality Tester"],
+      },
+      {
+        mission: "Open your digital doors",
+        title: "Launch & Growth",
+        how: [
+          "Prepare your store for its **online launch**",
+          "Make sure **products and payments** work properly",
+          "As an **Ecommerce Website Development Company**, we help you reach more customers",
+        ],
+        gives: "A responsive online store with essential shopping features and a customer-friendly experience.",
+        result: "Live store",
+        badge: "Open For Business",
+        team: ["Launch Manager"],
+      },
+    ],
+  },
+  "web-application-development": {
+    finale: { title: "Your web app is live", text: "Built around your business, tested and ready for your team and users." },
+    headline: "Turn your ideas into powerful digital solutions.",
+    tagline: "Smarter systems. Better experiences. Endless possibilities.",
+    intro:
+      "Some business challenges need more than an ordinary website. At Clicktots Technologies, we combine **human problem-solving** with **AI-powered intelligence** to develop **web applications** that simplify processes, improve efficiency and make everyday work easier.",
+    phases: [
+      {
+        mission: "Explore the mission",
+        title: "Understanding Your Requirements",
+        how: [
+          "Learn about your **business challenges** and goals",
+          "Identify the **problems** your application needs to solve",
+          "List the **features** you need",
+        ],
+        gives: "A clear list of needs and features.",
+        result: "Feature list",
+        badge: "Know The Problem",
+        team: ["Business Analyst"],
+      },
+      {
+        mission: "Chart the course",
+        title: "Planning & Architecture",
+        how: [
+          "Map the **application structure** and user journey",
+          "Select the right **technologies** and tools",
+          "Create a clear **project roadmap**",
+        ],
+        gives: "An application plan and a project roadmap.",
+        result: "Project roadmap",
+        badge: "Plan The System",
+        team: ["Solution Planner"],
+      },
+      {
+        mission: "Engineer your digital engine",
+        title: "Application Design & Development",
+        how: [
+          "Develop **custom applications** around your business",
+          "Design **simple screens** and useful features",
+          "Our **Web Application Development Services** focus on reliable, easy-to-use solutions",
+        ],
+        gives: "A custom application built for your business.",
+        result: "Custom application",
+        badge: "Built For Your Business",
+        team: ["Web Developer"],
+      },
+      {
+        mission: "Test every system",
+        title: "Quality Testing & Optimisation",
+        how: [
+          "Check every **application feature**",
+          "Find and fix **technical issues**",
+          "Improve **speed, security** and ease of use",
+        ],
+        gives: "A tested and improved application.",
+        result: "Tested application",
+        badge: "Tested And Secure",
+        team: ["Quality Tester"],
+      },
+      {
+        mission: "Launch the solution",
+        title: "Deployment & Maintenance",
+        how: [
+          "Prepare the application for **your users**",
+          "Monitor features and overall **performance**",
+          "Our **Web Application Development Company** supports your business as it grows",
+        ],
+        gives: "A custom web application designed to address your business needs and improve everyday operations.",
+        result: "Live application",
+        badge: "Ready For Users",
+        team: ["Support Engineer"],
+      },
+    ],
+  },
+  "app-development": {
+    finale: { title: "Your app is live", text: "Useful, easy to navigate and ready for your customers." },
+    headline: "Put your business in the hands of your customers.",
+    tagline: "Smart apps. Simple journeys. Stronger connections.",
+    intro:
+      "Give your customers an easier way to interact with your business, wherever they are. At Clicktots Technologies, we bring **human creativity** and **AI-powered insights** together to develop **mobile applications** that are practical, engaging and easy to navigate.",
+    phases: [
+      {
+        mission: "Discover your app idea",
+        title: "Understanding Your Vision",
+        how: [
+          "Understand your **business goals** and app needs",
+          "Identify your **target users** and what they expect",
+          "Explore the **features** that will make your app useful",
+        ],
+        gives: "Clear app goals and a feature list.",
+        result: "Clear goals",
+        badge: "Shape Your Idea",
+        team: ["App Strategist"],
+      },
+      {
+        mission: "Plan the user journey",
+        title: "Strategy & Design Planning",
+        how: [
+          "Organise the **app structure** and navigation",
+          "Map out **important features** and user actions",
+          "Choose the **development approach** that suits your project",
+        ],
+        gives: "An app plan with screens and features.",
+        result: "App plan",
+        badge: "Plan Every Screen",
+        team: ["UX Planner"],
+      },
+      {
+        mission: "Bring your app to life",
+        title: "App Design & Development",
+        how: [
+          "Design attractive and **easy-to-use** app screens",
+          "Develop features that make **everyday tasks** easier",
+          "Our **Mobile App Development Services** focus on smooth, engaging apps",
+        ],
+        gives: "A designed and developed mobile app.",
+        result: "Built app",
+        badge: "Made For Mobile",
+        team: ["App Developer"],
+      },
+      {
+        mission: "Check before launch",
+        title: "Testing & Optimisation",
+        how: [
+          "Test the app on **supported devices**",
+          "Find and fix **bugs** and technical issues",
+          "Improve **speed**, ease of use and reliability",
+        ],
+        gives: "A tested app that works reliably.",
+        result: "Tested app",
+        badge: "Tested And Ready",
+        team: ["Quality Tester"],
+      },
+      {
+        mission: "Enter the app universe",
+        title: "Deployment & Support",
+        how: [
+          "Prepare your app for **release**",
+          "Help publish it on the right **app platforms**",
+          "As a **Mobile App Development Company**, we turn your ideas into useful mobile apps",
+        ],
+        gives: "A user-friendly mobile application designed to make connecting with your business easier.",
+        result: "Live app",
+        badge: "Ready To Download",
+        team: ["Launch Manager"],
       },
     ],
   },
