@@ -203,7 +203,9 @@ export function setScrollLocked(want) {
       const sbw = Math.max(0, window.innerWidth - root.clientWidth);
       root.style.setProperty("--ct-sbw", `${sbw}px`);
       root.style.overflow = "hidden";
+      root.dataset.homeRest = "1"; // perf.css: the home page behind an inner page stops its loops
     } else {
+      delete root.dataset.homeRest;
       root.style.overflow = "";
       root.style.removeProperty("--ct-sbw");
     }

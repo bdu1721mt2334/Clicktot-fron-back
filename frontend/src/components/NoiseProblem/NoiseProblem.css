@@ -16,14 +16,14 @@
   /* pulled up into the black space under the astronaut: the heading + monitor rise in there while the moon is still
      on screen, then the page holds still (pinned) while the scroll wipes the static away */
   .nz {
-    height: calc(100svh + 120vh);
+    height: calc(100lvh + 120vh);
     padding: 0;
-    margin-top: -92svh;
+    margin-top: -92lvh;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0, #000 140px); /* fades in so the hero's rocks are never cut off */
   }
   /* the text sits 16px under the section's top edge (right below the rocks) and holds still once it reaches its place
      under the navbar. Pure CSS sticky: the browser moves it, so it cannot shake while scrolling */
-  .nz-stage { --nz-top: max(clamp(88px, 12vh, 112px), 50svh - 260px); position: sticky; top: calc(var(--nz-top) - 16px); align-items: flex-start; height: calc(100svh - var(--nz-top) + 16px); padding-top: 16px; }
+  .nz-stage { --nz-top: max(clamp(88px, 12vh, 112px), 50lvh - 260px); position: sticky; top: calc(var(--nz-top) - 16px); align-items: flex-start; height: calc(100lvh - var(--nz-top) + 16px); padding-top: 16px; }
 }
 
 .nz-rv { opacity: 0; transform: translateY(28px); filter: blur(8px); transition: opacity .9s var(--nz-ease), transform .9s var(--nz-ease), filter .9s var(--nz-ease); transition-delay: var(--d, 0s); }
@@ -66,7 +66,7 @@
 /* phones: pull the section up into the black space the hero leaves behind (same idea as desktop) */
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
   .nz {
-    margin-top: -98svh;
+    margin-top: -98lvh;
     padding-top: 40px;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0, #000 90px);
   }

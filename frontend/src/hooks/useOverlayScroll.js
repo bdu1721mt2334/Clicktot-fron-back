@@ -14,22 +14,33 @@ export function useOverlayScroll(scrollRef, contentRef, deps = []) {
     const content = contentRef?.current || wrapper?.firstElementChild;
     if (!wrapper || !content) return undefined;
 
+    // 1% of this page's real visible height. Phone toolbars make svh / lvh wrong inside a fixed page, so its
+    // full-screen pinned parts size themselves with var(--ov-vh, 1svh) and always end exactly at the bottom edge.
+    const setVh = () => wrapper.clientHeight > 0 && wrapper.style.setProperty("--ov-vh", `${wrapper.clientHeight / 100}px`);
+    setVh();
+    const ro = new ResizeObserver(setVh);
+    ro.observe(wrapper);
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const onWheel = (e) => {
         if (e.target.closest?.(".ft")) wrapper.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       };
       wrapper.addEventListener("wheel", onWheel, { passive: true });
-      return () => wrapper.removeEventListener("wheel", onWheel);
+      return () => {
+        ro.disconnect();
+        wrapper.removeEventListener("wheel", onWheel);
+      };
     }
 
     // phones / tablets: the browser's own momentum scrolling is smoother (and cheaper) than JS-driven smoothing,
     // and there is no wheel to forward. Every page that reads wrapper.__lenis already falls back to native scroll.
-    if (PERF.coarse) return undefined;
+    if (PERF.coarse) return () => ro.disconnect();
 
     // a softer lerp + slightly lighter wheel = the glide of the home page (services, paths, blog, career …)
     const lenis = new Lenis({ wrapper, content, lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.2, smoothWheel: true, autoRaf: true });
     wrapper.__lenis = lenis; // kept on the scroller so pages can scroll with it (jump links, step rails)
     return () => {
+      ro.disconnect();
       lenis.destroy();
       delete wrapper.__lenis;
     };

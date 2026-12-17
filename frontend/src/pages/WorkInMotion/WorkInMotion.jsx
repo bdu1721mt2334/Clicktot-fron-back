@@ -452,7 +452,7 @@ export function WorkInMotion() {
   return (
     <section id="c-work" aria-label="Our work in motion" className="wm-root">
       <style>{css}</style>
-      <div ref={trackRef} className="wm-track" style={{ height: reduced ? "100svh" : `${TRACK_VH + TAIL_VH}vh` }}>
+      <div ref={trackRef} className="wm-track" style={{ height: reduced ? "100lvh" : `${TRACK_VH + TAIL_VH}vh` }}>
         <div ref={stageRef} className="wm-stage">
           {/* animated background: drifting light, film-strip lines with moving light streaks */}
           <div className="wm-bg" aria-hidden="true">
@@ -499,7 +499,7 @@ export function WorkInMotion() {
 const css = `
 .wm-root{--wm-bg:#0a0a0b;--wm-ink:#f4f1ea;--wm-mid:#8d8b86;--wm-line:rgba(244,241,234,.14);position:relative;width:100%;background:var(--wm-bg);color:var(--wm-ink);overflow-x:clip}
 .wm-track{position:relative}
-.wm-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--wm-bg)}
+.wm-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--wm-bg)}
 .wm-hl{position:absolute;left:0;right:0;font-weight:400;font-size:clamp(30px,4.6vw,92px);line-height:1;letter-spacing:-.05em;white-space:nowrap;text-align:center;will-change:transform}
 /* "OUR WORK" sits above the caption and "IN MOTION" below it, so the caption never covers a word */
 #wm-l1{top:calc(50% - 1em - max(44px,3.1vw))}

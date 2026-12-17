@@ -9,6 +9,7 @@ import Awards from "@/pages/Awards/Awards";
 import { navigate } from "@/lib/router";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { PERF } from "@/lib/perf";
 import { SCENES_HTML } from "./howScenes";
 import "./AboutContent.css";
 
@@ -102,7 +103,7 @@ const EASES = {
 };
 
 /** counts from 0 to `to` once `run` turns true */
-function Count({ to, ease = "out", dur = 1900, run, className }) {
+function Count({ to, ease = "out", dur = PERF.coarse ? 1100 : 1900, run, className }) {
   const ref = useRef(null);
   const reduced = usePrefersReducedMotion();
   useEffect(() => {
@@ -316,17 +317,36 @@ function Hero() {
     let off = 0;
     let lastT = null;
     let raf = 0;
+    let onScreen = true;
+    // moving text along a curve makes the browser lay out every letter again: 30 times a second is enough on phones
+    const minMs = PERF.coarse || PERF.tier === "low" ? 32 : 0;
     const loop = (t) => {
+      raf = 0;
+      if (!onScreen || document.hidden) return;
+      raf = requestAnimationFrame(loop);
       if (lastT == null) lastT = t;
-      const dt = Math.min((t - lastT) / 1000, 1 / 30);
+      if (t - lastT < minMs) return;
+      const dt = Math.min((t - lastT) / 1000, 1 / 20);
       lastT = t;
       if (unitW > 0 && WAVE.speed > 0 && !reduced) {
         off += (WAVE.reversed ? 1 : -1) * WAVE.speed * 5 * dt;
         off -= Math.floor(off / unitW) * unitW;
         tp.setAttribute("startOffset", `${off}px`);
       }
+    };
+    const wake = () => {
+      if (raf || !onScreen || document.hidden || reduced) return;
+      lastT = null;
       raf = requestAnimationFrame(loop);
     };
+    // the wave rests while the hero is scrolled away (it used to run for as long as the page was open)
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      hero.classList.toggle("abx-rest", !onScreen);
+      wake();
+    });
+    io.observe(hero);
+    document.addEventListener("visibilitychange", wake);
 
     layout();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
@@ -336,9 +356,12 @@ function Hero() {
       if (Math.abs(r.width - hs.w) > 1 || Math.abs(r.height - hs.h) > 1) layout();
     });
     ro.observe(hero);
-    raf = requestAnimationFrame(loop);
+    wake();
     return () => {
       cancelAnimationFrame(raf);
+      raf = 0;
+      io.disconnect();
+      document.removeEventListener("visibilitychange", wake);
       ro.disconnect();
       window.removeEventListener("load", layout);
     };
@@ -406,7 +429,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function Stat({ cls, delay = 0, children }) {
   const ref = useRef(null);
-  const on = useInView(ref, { once: true, amount: 0.4 });
+  const on = useInView(ref, { once: true, amount: PERF.coarse ? 0.15 : 0.4 });
   return (
     <li
       ref={ref}
@@ -451,7 +474,7 @@ function Stats() {
           <Stat cls="abx-s2" delay={0.08}>
             {(on) => (
               <>
-                <div className="abx-num"><Count className="abx-cnt" to={150} ease="out" run={on} />+</div>
+                <div className="abx-num"><Count className="abx-cnt" to={150} ease="out" run={on} /><span className="abx-plus">+</span></div>
                 <div className="abx-lbl"><span className="abx-lbl-ico"><FolderKanban size={16} strokeWidth={1.9} aria-hidden="true" /></span>Projects delivered</div>
                 <div className="abx-viz">
                   <div className="abx-fan">
@@ -490,7 +513,7 @@ function Stats() {
           <Stat cls="abx-s4" delay={0.24}>
             {(on) => (
               <>
-                <div className="abx-num"><Count className="abx-cnt" to={100} ease="inout" dur={2300} run={on} />%</div>
+                <div className="abx-num"><Count className="abx-cnt" to={100} ease="inout" dur={PERF.coarse ? 1400 : 2300} run={on} />%</div>
                 <div className="abx-lbl"><span className="abx-lbl-ico"><BadgeCheck size={16} strokeWidth={1.9} aria-hidden="true" /></span>Result driven</div>
                 <div className="abx-viz">
                   <div className="abx-gauge" aria-hidden="true">
@@ -653,16 +676,30 @@ function HowWeWork({ scrollRef }) {
     }
 
     function tick() {
+      raf = 0;
       if (!alive) return;
       pos += (target - pos) * (reduced ? 1 : 0.14);
       if (Math.abs(target - pos) < 0.0005) pos = target;
       paint(pos);
       setStep(clamp(Math.round(target), 0, N - 1));
-      raf = requestAnimationFrame(tick);
+      if (pos !== target) raf = requestAnimationFrame(tick); // settled: sleep until the next scroll
     }
+    let seen = false;
+    const onScroll = () => {
+      if (!seen) return;
+      readScroll();
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    sec.classList.add("abx-rest");
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      sec.classList.toggle("abx-rest", !seen);
+      onScroll();
+    }, { root: scroller, rootMargin: "20% 0px" });
+    io.observe(sec);
 
-    const onResize = () => { buildRail(); readScroll(); };
-    scroller.addEventListener("scroll", readScroll, { passive: true });
+    const onResize = () => { buildRail(); readScroll(); if (!raf) raf = requestAnimationFrame(tick); };
+    scroller.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     buildRail();
     readScroll();
@@ -673,7 +710,8 @@ function HowWeWork({ scrollRef }) {
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
-      scroller.removeEventListener("scroll", readScroll);
+      io.disconnect();
+      scroller.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
     };
   }, [scrollRef, N, reduced]);

@@ -52,8 +52,11 @@
 }
 
 @layer utilities {
+  /* one full screen. lvh (not svh): on phones the toolbar hides while scrolling and the screen gets taller;
+     with svh the next section showed in a strip under every pinned section */
   .h-screen-s {
-    height: 100svh;
+    height: 100vh;
+    height: 100lvh;
   }
 
   /* HUD corner brackets. */

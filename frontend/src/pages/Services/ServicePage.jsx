@@ -262,7 +262,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
       {/* hero + story: the hero is pinned while the story panel scrolls over it */}
       <div className="relative">
         <div ref={pinRef} className="sticky z-[1]" style={{ top: 0 }}>
-          <div className="relative flex min-h-[100svh] flex-col overflow-hidden">
+          <div className="relative flex min-h-[calc(100*var(--ov-vh,1svh))] flex-col overflow-hidden">
             {/* Hero cosmic space backdrop matched to Earthrise & RocketStory: fades out as rocket launches */}
             <div
               data-rk-bg
@@ -402,7 +402,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
           storyOn ? (
             <RocketStory key={service.slug} service={service} story={story} />
           ) : (
-            <div aria-hidden="true" style={{ height: `calc(${100 + storyScreens(service.flow.length) * 100}svh)`, marginTop: "-100svh", marginBottom: 0 }} />
+            <div aria-hidden="true" style={{ height: `calc(${100 + storyScreens(service.flow.length) * 100} * var(--ov-vh, 1svh))`, marginTop: "calc(-100 * var(--ov-vh, 1svh))", marginBottom: 0 }} />
           )
         ) : (
           <div />

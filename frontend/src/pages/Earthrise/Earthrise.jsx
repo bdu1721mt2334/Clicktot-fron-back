@@ -386,7 +386,7 @@ export function Earthrise() {
   );
 
   return (
-    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: `${STAGE_VH}svh`}}>
+    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: `${STAGE_VH}lvh`}}>
       <style>{`
         @keyframes clickChromeSweep {
           0%, 18% { background-position: 180% 50%; }
@@ -538,7 +538,7 @@ export function Earthrise() {
         <canvas ref={dustRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
 
         {/* HUD: corner brackets + one scroll symbol, centred at the bottom (fades in after the first scroll) */}
-        <div ref={hudRef} aria-hidden="true" className="pointer-events-none absolute inset-4 sm:inset-6" style={{opacity: 0}}>
+        <div ref={hudRef} aria-hidden="true" className="pointer-events-none absolute inset-4 sm:inset-6" style={{opacity: 0, marginBottom: "calc(100lvh - 100svh)"}}>
           <div className="brackets absolute inset-0 text-regolith/40" />
           <div className="ct-scroll-cue absolute bottom-3 left-1/2 -translate-x-1/2 md:bottom-4">
             <span className="ct-scroll-mouse"><i /></span>

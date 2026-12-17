@@ -33,7 +33,7 @@ export interface ScrollOverHeroProps {
    * Higher = longer, calmer rise.
    */
   rise?: number;
-  /** Extra scroll runway (in svh) reserved below the panel so a rocket flight can pin it with native CSS sticky. */
+  /** Extra scroll runway (in lvh) reserved below the panel so a rocket flight can pin it with native CSS sticky. */
   flightVh?: number;
   /** Background of the rising panel. Default white. */
   panelClassName?: string;
@@ -130,7 +130,7 @@ export function ScrollOverHero({
 
   const panelBg = panelClassName ?? "bg-white";
   // the panel lags by up to k/(1-k) screens – reserve that room at the end
-  const tail = `calc(${(k / (1 - k)).toFixed(4)} * 100svh)`;
+  const tail = `calc(${(k / (1 - k)).toFixed(4)} * 100lvh)`;
 
   return (
     <div id={id} className={cn("relative w-full", className)}>
@@ -168,7 +168,7 @@ export function ScrollOverHero({
 
       {/* HOLD: scroll distance during which the client section stays untouched */}
       {!reduced && (
-        <div ref={spacerRef} aria-hidden="true" style={{ height: `${holdVh}svh` }} />
+        <div ref={spacerRef} aria-hidden="true" style={{ height: `${holdVh}lvh` }} />
       )}
 
       {/* rising panel. The wrapper is the handle the rocket journey grabs
@@ -179,7 +179,7 @@ export function ScrollOverHero({
           aria-label="Testimonials"
           style={reduced ? undefined : { scale: panelScale, y: panelY, transformOrigin: "50% 0%" }}
           className={cn(
-            "soh-panel relative min-h-[100svh] w-full rounded-t-[1.75rem] px-4 pb-24 pt-16 shadow-[0_-30px_90px_-20px_rgba(0,0,0,0.65)] sm:px-8 md:rounded-t-[2.5rem] md:pb-32 md:pt-24", // px = the navbar's, so the content lines up with it
+            "soh-panel relative min-h-[100lvh] w-full rounded-t-[1.75rem] px-4 pb-24 pt-16 shadow-[0_-30px_90px_-20px_rgba(0,0,0,0.65)] sm:px-8 md:rounded-t-[2.5rem] md:pb-32 md:pt-24", // px = the navbar's, so the content lines up with it
             panelBg,
           )}
         >
@@ -188,7 +188,7 @@ export function ScrollOverHero({
       </div>
       {!reduced && <div data-flight-tail="" aria-hidden="true" style={{ height: tail, pointerEvents: "none" }} />}
       {!reduced && flightVh > 0 && (
-        <div aria-hidden="true" style={{ height: `${flightVh}svh`, pointerEvents: "none" }} />
+        <div aria-hidden="true" style={{ height: `${flightVh}lvh`, pointerEvents: "none" }} />
       )}
     </div>
   );

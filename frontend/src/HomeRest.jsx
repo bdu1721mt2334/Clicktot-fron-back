@@ -48,7 +48,7 @@ function WorkCover({ reduced, theme, children }) {
         overflow: "clip",
         /* Work in Motion sits exactly under the pinned "Onward." page (pulled up by one screen); the Branches
            page dissolves in place to reveal it, so it does not arrive as a new page from below */
-        marginTop: reduced ? 0 : "-100svh",
+        marginTop: reduced ? 0 : "-100lvh",
       }}
     >
       {children}

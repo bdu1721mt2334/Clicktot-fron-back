@@ -29,7 +29,7 @@ import { clamp, range, easeOutCubic } from "@/lib/math";
  *    • two sticky layers live in the flight zone: a BACKDROP under the panel
  *      (stars + Moon) and a STAGE over it (trail, rocket, landing circle);
  *    • everything is positioned from the real viewport size, so it adapts to
- *      any screen; the flight zone starts one screen early (margin-top: -100svh)
+ *      any screen; the flight zone starts one screen early (margin-top: -100lvh)
  *      so the layers are already pinned when the testimonial section ends.
  *
  *  Reduced motion: no flight at all, the sections simply stack.
@@ -402,7 +402,7 @@ export function RocketJourney({ children }) {
     alignSelf: "start",
     position: "sticky",
     top: 0,
-    height: "100svh",
+    height: "100lvh",
     width: "100%",
     overflow: "hidden",
     visibility: "hidden",
@@ -421,12 +421,12 @@ export function RocketJourney({ children }) {
             display: "grid",
             gridTemplateRows: "minmax(0,1fr)",
             width: "100%",
-            height: `calc(${100 + FLIGHT_VH + HANDOVER_VH}svh)`,
-            marginTop: `calc(-${100 + FLIGHT_VH}svh)`,
-            // The extra length must take no room in the page. The next section (BranchesMap) has marginTop -100svh and
+            height: `calc(${100 + FLIGHT_VH + HANDOVER_VH}lvh)`,
+            marginTop: `calc(-${100 + FLIGHT_VH}lvh)`,
+            // The extra length must take no room in the page. The next section (BranchesMap) has marginTop -100lvh and
             // two adjoining negative margins do NOT add up: the most negative one wins. So this must be
             // -(100 + HANDOVER_VH), otherwise the margin is swallowed and the overlap never exists.
-            marginBottom: `calc(-${100 + HANDOVER_VH}svh)`,
+            marginBottom: `calc(-${100 + HANDOVER_VH}lvh)`,
             pointerEvents: "none",
           }}
         >

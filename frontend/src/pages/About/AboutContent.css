@@ -125,7 +125,9 @@ html[data-site-theme="dark"] .ab {
 .ab .abx-stat:hover { transform: translateY(-6px); border-color: var(--ab-brand); }
 .ab .abx-stat .abx-num { font-family: var(--ct-font-display); font-size: clamp(2.8rem, 4.2vw, 4.2rem); line-height: 1; letter-spacing: -.03em; display: flex; align-items: baseline;
   background: linear-gradient(120deg, var(--ab-ink) 30%, var(--ab-brand)); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
-.ab .abx-stat.abx-s1 .abx-num { background: none; -webkit-text-fill-color: currentColor; color: var(--ab-ink); }
+/* plain colour, not gradient-clipped text: Safari leaves animated (blurred / moving) digits out of the clip, so the
+   number was invisible and only the "+" showed */
+.ab .abx-stat.abx-s1 .abx-num, .ab .abx-stat.abx-s2 .abx-num { background: none; -webkit-text-fill-color: currentColor; color: var(--ab-ink); }
 .ab .abx-stat.abx-s1 .abx-num .abx-plus { color: var(--ab-brand); }
 .ab .abx-stat .abx-lbl { color: var(--ab-muted); font-size: .95rem; }
 .ab .abx-stat .abx-viz { margin-top: auto; padding-top: 18px; height: 112px; position: relative; }
@@ -141,8 +143,7 @@ html[data-site-theme="dark"] .ab {
 .ab .abx-stat.abx-in .abx-yrs b { animation: abk-rise .9s var(--ab-ease) forwards; animation-delay: calc(.25s + var(--i) * .07s); }
 @keyframes abk-rise { to { transform: scaleY(1); } }
 .ab .abx-yrs-cap { display: flex; justify-content: space-between; margin-top: 6px; font-size: .68rem; letter-spacing: .12em; color: var(--ab-muted); text-transform: uppercase; }
-.ab .abx-stat.abx-s2 .abx-num .abx-cnt { filter: blur(10px); opacity: .2; transition: filter 1.2s ease, opacity 1.2s ease; }
-.ab .abx-stat.abx-s2.abx-in .abx-num .abx-cnt { filter: blur(0); opacity: 1; }
+.ab .abx-stat.abx-s2 .abx-num .abx-plus { color: var(--ab-brand); }
 .ab .abx-dots { display: grid; grid-template-columns: repeat(14, 1fr); gap: 5px; height: 100%; align-content: end; }
 .ab .abx-dots i { aspect-ratio: 1; border-radius: 3px; background: var(--ab-line); transform: scale(.4); opacity: .4; }
 .ab .abx-stat.abx-in .abx-dots i { animation: abk-dotOn .6s var(--ab-ease) forwards, abk-dotShine 3.2s ease-in-out infinite; animation-delay: calc(var(--k) * .035s), calc(2.2s + var(--k) * .05s); }
@@ -187,7 +188,7 @@ html[data-site-theme="dark"] .ab {
 .ab .abx-principles { grid-template-columns: repeat(3, 1fr); }
 }
 .ab .abx-how { position: relative; height: calc(100vh + 4 * 58vh); margin-top: calc(-1 * clamp(56px, 8vh, 84px)); }
-.ab .abx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: clamp(92px, 12vh, 120px) 0 18px; overflow: hidden; }
+.ab .abx-stage { position: sticky; top: 0; height: 100vh; height: calc(100 * var(--ov-vh, 1svh)); display: grid; grid-template-rows: auto 1fr auto; padding: clamp(92px, 12vh, 120px) 0 18px; overflow: hidden; }
 .ab .abx-how-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .ab .abx-reel { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--ct-font-display); color: var(--ab-muted); font-size: 1rem; }
 .ab .abx-reel .abx-odo { font-size: clamp(2.2rem, 3.6vw, 3.4rem); color: var(--ab-ink); }
@@ -469,4 +470,26 @@ html[data-site-theme="light"] .ab .abx-stat:hover { border-color: rgba(0, 116, 2
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .ab .abx-rv { filter: none; transition: opacity .5s var(--ab-ease), transform .5s var(--ab-ease); transition-delay: var(--d, 0s); }
   .ab .abx-rv.abx-in { filter: none; }
+}
+
+/* ───────── off-screen parts rest: their endless loops only run while they can be seen ───────── */
+.ab .abx-rest, .ab .abx-rest *, .ab .abx-rest *::before, .ab .abx-rest *::after { animation-play-state: paused !important; }
+
+/* ───────── phones / tablets / low-end devices: drop the effects that repaint big areas every frame ───────── */
+html[data-touch] .ab .abx-hero-svg image,
+html[data-perf="low"] .ab .abx-hero-svg image { animation: none; }
+html[data-touch] .ab .abx-glass,
+html[data-perf="low"] .ab .abx-glass,
+html[data-touch] .ab .abx-photo-tag { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html[data-touch] .ab .abx-gauge::before,
+html[data-perf="low"] .ab .abx-gauge::before { display: none; }
+html[data-touch] .ab .abx-rail .abx-fill,
+html[data-touch] .ab .abx-rail .abx-orb { filter: none; }
+html[data-touch] .ab .abx-h1 .abx-w { filter: none; }
+
+/* phones: the "How we work" picture takes the room that is left, so it never runs under the step line */
+@media (max-width: 899px) {
+  .ab .abx-mid { align-items: stretch; overflow: hidden; }
+  .ab .abx-how-body { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
+  .ab .abx-scene { max-height: min(30vh, 100%); align-self: start; }
 }

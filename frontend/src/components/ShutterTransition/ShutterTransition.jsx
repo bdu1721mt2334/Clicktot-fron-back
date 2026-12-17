@@ -51,6 +51,7 @@ export default function ShutterTransition({ color = "#D2D2D2" }) {
   const [mode, setMode] = useState("grow");
   const fromButton = useRef(false);
   const openRef = useRef(isAboutPath());
+  const aboutPhoto = useRef(null);
 
   useEffect(() => {
     if (aboutOpen && !aboutEver) setAboutEver(true);
@@ -82,6 +83,20 @@ export default function ShutterTransition({ color = "#D2D2D2" }) {
       window.removeEventListener("open-about-clicktots", onOpenAbout);
       window.removeEventListener("prefetch-about-frames", onPrefetch);
     };
+  }, []);
+
+  // Get the About page and its photo ready while the visitor is still on the home page, so both are there at once
+  // when it opens (before, the photo only started downloading after the page had opened).
+  useEffect(() => {
+    const t = setTimeout(() => {
+      import("@/pages/About/AboutClicktots").catch(() => { });
+      if (navigator.connection?.saveData) return;
+      const img = new Image();
+      img.src = "/images/about-team.webp";
+      aboutPhoto.current = img; // keep the decoded picture
+      img.decode?.().catch(() => { });
+    }, isAboutPath() ? 0 : 1500);
+    return () => clearTimeout(t);
   }, []);
 
   const openAbout = (rect) => {

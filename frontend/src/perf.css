@@ -167,3 +167,18 @@ html[data-touch] .bm-wring {
   animation: none !important;
   opacity: 0.45;
 }
+
+/* an inner page is open on top: every endless loop of the home page underneath rests until it closes */
+html[data-home-rest] #root .ct-home-flow,
+html[data-home-rest] #root .ct-home-flow *,
+html[data-home-rest] #root .ct-home-flow *::before,
+html[data-home-rest] #root .ct-home-flow *::after {
+  animation-play-state: paused !important;
+}
+
+/* phones: the two huge blurred glows behind the inner pages hold still (110px blur is the costliest layer there) */
+html[data-touch] .pg-blob,
+html[data-perf="low"] .pg-blob {
+  animation: none;
+  will-change: auto;
+}

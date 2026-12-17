@@ -336,6 +336,7 @@ function HomePage() {
       <ScrollRail />
 
       {/* Hero: Earthrise displays immediately on first paint with no intro screen */}
+      <div className="ct-home-flow">
       <Earthrise />
 
       {restReady ? (
@@ -347,6 +348,7 @@ function HomePage() {
       ) : (
         <div ref={spacerRef} aria-hidden="true" style={{ height: spacerH, pointerEvents: "none" }} />
       )}
+      </div>
 
       {serviceMounted && (
         <Suspense fallback={null}>

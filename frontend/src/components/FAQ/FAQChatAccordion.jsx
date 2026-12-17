@@ -273,7 +273,7 @@ export default function FAQChatAccordion({
     <div
       id="faq"
       className="relative z-0"
-      style={reduced ? undefined : { marginTop: "-100svh", height: `calc(100svh + ${FAQ_HOLD_VH}svh)` }}
+      style={reduced ? undefined : { marginTop: "-100lvh", height: `calc(100lvh + ${FAQ_HOLD_VH}lvh)` }}
     >
     <section
       ref={sectionRef}
@@ -281,7 +281,7 @@ export default function FAQChatAccordion({
       className={cn("faq-root relative z-0 overflow-hidden", className)}
       style={{
         color: "#434343",
-        minHeight: reduced ? undefined : "100svh",
+        minHeight: reduced ? undefined : "100lvh",
         position: reduced ? undefined : "sticky",
         top: reduced ? undefined : stickTop,
       }}

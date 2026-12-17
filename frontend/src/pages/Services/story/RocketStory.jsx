@@ -875,7 +875,7 @@ export default function RocketStory({ service, story }) {
     );
   }
 
-  const layer = { gridArea: "1 / 1", alignSelf: "start", position: "sticky", top: 0, height: "100svh", width: "100%", overflow: "hidden", visibility: "hidden" };
+  const layer = { gridArea: "1 / 1", alignSelf: "start", position: "sticky", top: 0, height: "calc(100 * var(--ov-vh, 1svh))", width: "100%", overflow: "hidden", visibility: "hidden" };
   const done = view.scene === "result";
 
   return (
@@ -883,7 +883,7 @@ export default function RocketStory({ service, story }) {
       ref={rootRef}
       className={`rk scene-${view.scene} ${has3d ? "has-3d" : ""} ${no3d ? "no-3d" : ""}`}
       data-text-fade="off"
-      style={{ "--c": service.color, height: `calc(${100 + T.total * 100}svh)`, marginTop: "-100svh", marginBottom: 0 }}
+      style={{ "--c": service.color, height: `calc(${100 + T.total * 100} * var(--ov-vh, 1svh))`, marginTop: "calc(-100 * var(--ov-vh, 1svh))", marginBottom: 0 }}
       aria-labelledby={`rk-title-${service.slug}`}
     >
       {/* ═══ BACKDROP (under the pinned hero): space, dusk, sky, ground, clouds, Earth + moonscape ═══ */}

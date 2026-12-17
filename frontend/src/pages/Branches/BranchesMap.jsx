@@ -874,15 +874,15 @@ export default function BranchesMap() {
         position: "relative",
         zIndex: 30,
         width: "100%",
-        marginTop: "-100svh",
-        height: `calc(${100 + SCROLL_VH}svh)`,
+        marginTop: "-100lvh",
+        height: `calc(${100 + SCROLL_VH}lvh)`,
         pointerEvents: "none",
       };
   const stageStyle = {
     position: reduced ? "relative" : "sticky",
     top: 0,
     width: "100%",
-    height: "100svh",
+    height: "100lvh",
     overflow: "hidden",
     background: BG,
     visibility: "hidden",
