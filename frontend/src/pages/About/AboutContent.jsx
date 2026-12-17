@@ -45,9 +45,8 @@ const PROJECT_THUMBS = [
 
 const PILLARS = [
   {
-    n: "01",
-    title: "Strategy",
-    text: "We start with your business, customers and market. Clear positioning, honest research and a plan you can measure, before a single design is made.",
+    title: "Mission Strategy",
+    text: "Every successful launch begins with a plan. We study your market, understand your audience and chart a clear path to growth.",
     tags: ["Research", "Positioning", "Roadmaps"],
     icon: (
       <>
@@ -59,16 +58,14 @@ const PILLARS = [
     ),
   },
   {
-    n: "02",
-    title: "Creative",
-    text: "Brand identity, content and campaigns made to be noticed and remembered, with ideas that come from the strategy rather than from a template.",
+    title: "Creative Universe",
+    text: "Ideas are our fuel. We create distinctive brand identities, compelling content and campaigns that capture attention.",
     tags: ["Branding", "Content", "Social media"],
     icon: <path d="M12 3l2.2 5.3L20 9l-4.3 3.8L17 19l-5-3-5 3 1.3-6.2L4 9l5.8-.7L12 3Z" />,
   },
   {
-    n: "03",
-    title: "Performance",
-    text: "SEO, paid advertising and website conversion that bring the right visitors and turn them into enquiries, tracked and improved every month.",
+    title: "Growth Orbit",
+    text: "We turn visibility into momentum through SEO, performance marketing and data-led optimisation that keeps your brand moving forward.",
     tags: ["SEO", "Paid ads", "Conversion"],
     icon: (
       <>
@@ -417,7 +414,7 @@ function Hero() {
               ))}
             </h1>
             <p className="abx-intro ct-lead">
-              We are a digital marketing agency in Chennai. We help brands get found, get noticed and get chosen, with strategy, creative and performance marketing that work together instead of in silos.
+              We are a digital marketing agency in Chennai.  we bring human creativity and AI-powered intelligence into orbit. Through innovative digital marketing, result-driven SEO and impactful advertising, clicktots help ambitious brands stand out in an ever-expanding digital universe.
             </p>
             <div ref={ctaRef} className="abx-hero-cta">
               <LiquidDyeButton label="Let's connect" size="md" buttonWidth={190} buttonHeight={46} arrow="↗" onClick={talk} />
