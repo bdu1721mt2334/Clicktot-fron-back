@@ -35,3 +35,5 @@ if (!cssLink || cssLink.sheet) {
   if (cssLink.rel === 'stylesheet') ready();
   setTimeout(mount, 1500);
 }
+
+fetch(`${import.meta.env.VITE_API_URL || ""}/api/health`).catch(() => {});
