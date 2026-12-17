@@ -717,6 +717,7 @@
 }
 .rk-result-n {
   flex: none;
+  white-space: nowrap;
   font-size: 13px;
   line-height: 1.6;
   color: var(--c);
@@ -1618,5 +1619,27 @@
   .rk-result-list {
     display: grid;
     max-height: 30svh;
+  }
+}
+
+/* services with their own text (serviceContent.js): all three points show on phones too */
+@media (max-width: 899px) {
+  .rk-card.is-phase .rk-how li:nth-child(n) {
+    display: flex;
+  }
+}
+@media (max-width: 899px) and (max-height: 690px) {
+  .rk-card.is-phase .rk-how-t {
+    display: none;
+  }
+}
+/* very short phones (iPhone SE): a lower photo keeps the rocket clear of the card */
+@media (max-width: 899px) and (max-height: 600px) {
+  .rk-scene:has(.is-phase) .lp-photo {
+    aspect-ratio: auto;
+    height: 52px;
+  }
+  .rk-card.is-phase {
+    padding-block: 8px;
   }
 }

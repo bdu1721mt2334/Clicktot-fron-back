@@ -298,13 +298,15 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 {/* text on the left, the service picture in the free space on the right */}
                 <div className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
                   <div data-rk-text className="min-w-0">
-                    <p
-                      className={`flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] ${
-                        isDark ? "text-white/60" : "text-black/55"
-                      }`}
-                    >
-                      Our Services {service.n}
-                    </p>
+                    {!service.own && (
+                      <p
+                        className={`flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] ${
+                          isDark ? "text-white/60" : "text-black/55"
+                        }`}
+                      >
+                        Our Services {service.n}
+                      </p>
+                    )}
 
                     <h1
                       className={`ct-h1 mt-2 sm:mt-5 tracking-tight ${
@@ -312,7 +314,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                       }`}
                     >
                       <BlurReveal
-                        text={service.name}
+                        text={service.headline || service.name}
                         delay={0.2}
                         duration={1.1}
                         blur={14}

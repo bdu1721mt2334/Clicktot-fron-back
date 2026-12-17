@@ -398,6 +398,10 @@ export const storyFor = (service) => {
     holo: team.holo || [],
     finale: team.finale || { title: "Mission accomplished", text: service.tagline },
     stages: team.stages || [],
-    steps: base.steps.map((st, i) => ({ ...st, ...(team.steps?.[i] || {}) })),
+    steps: base.steps.map((st, i) => {
+      const step = { ...st, ...(team.steps?.[i] || {}) };
+      const p = service.phases?.[i]; // the service's own text (serviceContent.js)
+      return p ? { ...step, mission: p.mission, short: p.badge, how: p.how, team: p.team, story: null, ai: null } : step;
+    }),
   };
 };

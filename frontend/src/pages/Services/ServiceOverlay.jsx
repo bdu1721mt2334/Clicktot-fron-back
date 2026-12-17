@@ -140,11 +140,9 @@ export default function ServiceOverlay({ service, onClose, onNavigate, backToHub
   // typed links: the light navigation fade + rise
   const grow = !!rect && !fromNav;
 
-  const crumbs = [
-    HOME,
-    { label: "Services", onClick: () => navigate("/service") },
-    { label: current?.crumb || current?.name || "" },
-  ];
+  const toServices = { label: "Services", onClick: () => navigate("/service") };
+  // a service with its own headline shows a short path (Home / Services): its name is on the picture
+  const crumbs = current?.own ? [HOME, { ...toServices, link: true }] : [HOME, toServices, { label: current?.crumb || current?.name || "" }];
 
   return (
     <>

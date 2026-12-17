@@ -6,7 +6,7 @@ import { setNavRect } from "@/lib/router";
 
 export const goTab = (tab) => window.dispatchEvent(new CustomEvent("clicktots:nav-tab", { detail: tab }));
 
-/** items: [{ label, tab?, onClick? }] – the last item is the current page (not clickable). */
+/** items: [{ label, tab?, onClick? }] – the last item is the current page (not clickable, unless it has link: true). */
 export default function PageCrumbs({ items, pinned = false }) {
   return (
     <nav className={`ct-crumbs${pinned ? " is-pinned" : ""}`} aria-label="Breadcrumb">
@@ -15,7 +15,7 @@ export default function PageCrumbs({ items, pinned = false }) {
           const last = i === items.length - 1;
           return (
             <li key={`${i}-${it.label}`}>
-              {last || (!it.tab && !it.onClick) ? (
+              {(last && !it.link) || (!it.tab && !it.onClick) ? (
                 <span className="ct-crumb-current" aria-current={last ? "page" : undefined} title={it.label}>
                   {it.label}
                 </span>

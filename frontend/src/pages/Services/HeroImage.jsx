@@ -158,7 +158,7 @@ export default function HeroImage({ service }) {
           animate={landed ? { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: flying ? 0.05 : 1.1 } } : {}}
           className="hi-tag"
         >
-          <b>{service.n}</b>
+          {!service.own && <b>{service.n}</b>}
           <span>{service.name}</span>
         </motion.div>
 

@@ -866,7 +866,7 @@ export default function RocketStory({ service, story }) {
         <ol className="rk-static-list">
           {flow.map((step, i) => (
             <li key={step.title}>
-              <StepCard step={step} s={story.steps[i]} i={i} total={count} />
+              <StepCard step={step} s={story.steps[i]} i={i} total={count} phase={!!service.phases} />
               <TeamPhoto service={service} s={story.steps[i]} holo={story.holo} alt={`${step.title} – ${service.name}`} />
             </li>
           ))}
@@ -973,7 +973,7 @@ export default function RocketStory({ service, story }) {
         {story.stages.slice(0, 2).map((st, k) => (
           <div key={st.title} ref={(n) => (stageRefs.current[k] = n)} className="rk-stagecall" style={{ visibility: "hidden" }} aria-hidden="true">
             <p className="rk-stagecall-k">
-              Stage {k + 1} separation · after step {k === 0 ? 2 : 4}
+              Stage {k + 1} separation · after {service.phases ? "phase" : "step"} {k === 0 ? 2 : 4}
             </p>
             <p className="rk-stagecall-t">{st.title}</p>
             <p className="rk-stagecall-p">{st.text}</p>
@@ -989,7 +989,7 @@ export default function RocketStory({ service, story }) {
         {/* the steps: card on the left, the team at work on the right, the shuttle climbs between */}
         {flow.map((step, i) => (
           <div key={step.title} ref={(n) => (sceneRefs.current[i] = n)} className="rk-scene" style={{ visibility: "hidden" }} aria-hidden={i !== view.on}>
-            <StepCard step={step} s={story.steps[i]} i={i} total={count} />
+            <StepCard step={step} s={story.steps[i]} i={i} total={count} phase={!!service.phases} />
             <TeamPhoto service={service} s={story.steps[i]} holo={story.holo} alt={`${step.title} – ${service.name}`} />
           </div>
         ))}
@@ -1027,7 +1027,7 @@ export default function RocketStory({ service, story }) {
           <ol className="rk-result-list">
             {flow.map((st, i) => (
               <li key={st.title}>
-                <span className="rk-result-n">{pad(i + 1)}</span>
+                <span className="rk-result-n">{service.phases ? `Phase ${i + 1}` : pad(i + 1)}</span>
                 <span>{st.gives}</span>
               </li>
             ))}
@@ -1067,7 +1067,7 @@ export default function RocketStory({ service, story }) {
                   type="button"
                   onClick={() => goTo(T.center[i])}
                   className={i === view.on ? "is-on" : i < view.next || (view.on >= 0 && i < view.on) ? "is-done" : ""}
-                  aria-label={`Step ${i + 1}: ${step.title}`}
+                  aria-label={`${service.phases ? "Phase" : "Step"} ${i + 1}: ${step.title}`}
                   aria-current={i === view.on ? "step" : undefined}
                 >
                   <span className="rk-rail-label">{story.steps[i]?.short}</span>
@@ -1085,14 +1085,14 @@ export default function RocketStory({ service, story }) {
 }
 
 /** one stage: number + time, mission, title, story, how the team builds it, AI assist, what you get */
-const StepCard = memo(function StepCard({ step, s, i, total }) {
+const StepCard = memo(function StepCard({ step, s, i, total, phase }) {
   const Icon = s?.icon;
   return (
-    <article className="rk-card">
+    <article className={`rk-card${phase ? " is-phase" : ""}`}>
       <p className="rk-num">
-        <span className="rk-num-n">{pad(i + 1)}</span>
-        <span className="rk-num-of">/ {pad(total)}</span>
-        <span className="rk-num-time">{step.time}</span>
+        <span className="rk-num-n">{phase ? `Phase ${i + 1}` : pad(i + 1)}</span>
+        {!phase && <span className="rk-num-of">/ {pad(total)}</span>}
+        {step.time && <span className="rk-num-time">{step.time}</span>}
       </p>
       {s && (
         <p className="rk-mission">
