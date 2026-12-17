@@ -222,7 +222,7 @@ export default function ServiceOverlay({ service, onClose, onNavigate, backToHub
               animate={{ opacity: 1, transition: { duration: 0.35 } }}
             >
               {/* Home / Services / <folder> / <service> – each step clickable, the folder reopens itself */}
-              <PageCrumbs items={crumbs} />
+              <PageCrumbs items={crumbs} line={!!current.own} />
               <ServicePage service={current} onClose={onClose} onNavigate={onNavigate} />
             </motion.div>
           </motion.div>

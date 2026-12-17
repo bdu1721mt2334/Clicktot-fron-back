@@ -24,6 +24,9 @@ export default function BlurReveal({
   const inView = useInView(ref, { once, margin: "0px 0px -12% 0px" });
   const shown = reduceMotion || inView;
   const step = stagger ?? (by === "char" ? 0.035 : 0.05);
+  // words between ** and ** are shown in bold
+  const plain = String(text).replace(/\*\*/g, "");
+  let bold = false;
   const wordCount = String(text).split(/\s+/).length;
   // dozens of blurred words repainting at once is the costly part: long copy fades + slides only
   const safeBlur = wordCount > 14 || PERF.tier === "low" || PERF.coarse ? 0 : Math.min(blur, 8);
@@ -57,7 +60,7 @@ export default function BlurReveal({
 
   return (
     <Tag ref={ref} className={cn(className)}>
-      <span className="sr-only">{lines.join(" ")}</span>
+      <span className="sr-only">{plain.split("\n").join(" ")}</span>
       {lines.map((line, li) => {
         const words = line.split(" ").filter(Boolean);
         return (
@@ -73,7 +76,15 @@ export default function BlurReveal({
                     {[...word].map((ch, ci) => renderUnit(ch, ci))}
                   </span>
                 ) : (
-                  renderUnit(word, wi)
+                  renderUnit(
+                    word.includes("**") || bold
+                      ? word.split("**").map((part, pi) => {
+                          if (pi > 0) bold = !bold;
+                          return bold && part ? <strong key={pi}>{part}</strong> : part;
+                        })
+                      : word,
+                    wi
+                  )
                 )}
                 {wi < words.length - 1 ? " " : null}
               </Fragment>

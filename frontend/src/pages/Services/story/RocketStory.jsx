@@ -1017,7 +1017,7 @@ export default function RocketStory({ service, story }) {
         ))}
 
         {/* the result, once the flag is up */}
-        <div className={`rk-result ${done ? "is-on" : ""}`} aria-hidden={!done}>
+        <div className={`rk-result ${service.phases ? "is-phase" : ""} ${done ? "is-on" : ""}`} aria-hidden={!done}>
           <p className="rk-eyebrow">
             Mission accomplished · {service.name}
           </p>
@@ -1028,7 +1028,7 @@ export default function RocketStory({ service, story }) {
             {flow.map((st, i) => (
               <li key={st.title}>
                 <span className="rk-result-n">{service.phases ? `Phase ${i + 1}` : pad(i + 1)}</span>
-                <span>{st.gives}</span>
+                <span>{st.result || st.gives}</span>
               </li>
             ))}
           </ol>
@@ -1085,6 +1085,9 @@ export default function RocketStory({ service, story }) {
 }
 
 /** one stage: number + time, mission, title, story, how the team builds it, AI assist, what you get */
+/** words between ** and ** are shown in bold (serviceContent.js) */
+const rich = (text) => (text.includes("**") ? text.split("**").map((part, k) => (k % 2 ? <strong key={k}>{part}</strong> : part)) : text);
+
 const StepCard = memo(function StepCard({ step, s, i, total, phase }) {
   const Icon = s?.icon;
   return (
@@ -1107,7 +1110,7 @@ const StepCard = memo(function StepCard({ step, s, i, total, phase }) {
           <ul>
             {s.how.map((h) => (
               <li key={h}>
-                <Check size={11} strokeWidth={3} /> {h}
+                <Check size={11} strokeWidth={3} /> <span>{rich(h)}</span>
               </li>
             ))}
           </ul>

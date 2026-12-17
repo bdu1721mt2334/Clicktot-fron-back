@@ -294,7 +294,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
 
             <main className="ct-container relative z-10 flex flex-1 flex-col pb-6 sm:pb-16">
               {/* ── hero ── */}
-              <section className="svc-hero pt-2 sm:pt-10">
+              <section className={`svc-hero ${service.own ? "pt-0" : "pt-2 sm:pt-10"}`}>
                 {/* text on the left, the service picture in the free space on the right */}
                 <div className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
                   <div data-rk-text className="min-w-0">
@@ -309,7 +309,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                     )}
 
                     <h1
-                      className={`ct-h1 mt-2 sm:mt-5 tracking-tight ${
+                      className={`ct-h1 ${service.own ? "mt-0" : "mt-2 sm:mt-5"} tracking-tight ${
                         isDark ? "text-white" : "text-[#121110]"
                       }`}
                     >

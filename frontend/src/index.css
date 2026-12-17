@@ -372,3 +372,32 @@ html.ct-folder-open .ct-rail {
     linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 45%),
     rgba(13, 18, 32, 0.97);
 }
+
+/* path without the pill (service pages with their own text): underlined links like "Read blog";
+   on hover the line draws itself again from the left and stays */
+.ct-crumbs.is-line ol,
+html[data-site-theme="light"] .ct-crumbs.is-line ol {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ct-crumbs.is-line li { font-size: 14px; letter-spacing: 0; }
+.ct-crumbs.is-line .ct-crumb-link {
+  padding-bottom: 4px;
+  opacity: 1;
+  font-weight: 600;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
+}
+.ct-crumbs.is-line .ct-crumb-link:hover,
+.ct-crumbs.is-line .ct-crumb-link:focus-visible { color: #0a84ff; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ct-crumbs.is-line .ct-crumb-link:hover { animation: ct-crumb-line 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes ct-crumb-line {
+  from { background-size: 0% 1.5px; }
+  to { background-size: 100% 1.5px; }
+}
