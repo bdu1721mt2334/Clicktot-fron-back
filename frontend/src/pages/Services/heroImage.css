@@ -404,3 +404,8 @@ html[data-site-theme="dark"] .rk-cue-t small {
 @media (max-width: 639px) {
   .svc-hero [data-rk-image] div[class*="aspect-"] { aspect-ratio: auto; height: clamp(200px, calc(100svh - 500px), 360px); }
 }
+
+/* the service's own headline under its name (serviceContent.js): smaller than the name, bigger than the tagline */
+.svc-hero .svc-headline {
+  --ct-h3: clamp(1.15rem, 0.95rem + 1vw, 1.85rem);
+}

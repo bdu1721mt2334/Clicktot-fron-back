@@ -314,13 +314,26 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                       }`}
                     >
                       <BlurReveal
-                        text={service.headline || service.name}
+                        text={service.name}
                         delay={0.2}
                         duration={1.1}
                         blur={14}
                         y={18}
                       />
                     </h1>
+
+                    {/* the service's own headline, smaller, right under its name */}
+                    {service.headline && (
+                      <BlurReveal
+                        as="p"
+                        text={service.headline}
+                        delay={0.35}
+                        duration={0.9}
+                        className={`ct-h3 svc-headline mt-2 sm:mt-4 ${
+                          isDark ? "text-white" : "text-[#121110]"
+                        }`}
+                      />
+                    )}
 
                     <BlurReveal
                       as="p"
