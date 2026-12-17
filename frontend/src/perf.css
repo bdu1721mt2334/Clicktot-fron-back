@@ -182,3 +182,11 @@ html[data-perf="low"] .pg-blob {
   animation: none;
   will-change: auto;
 }
+
+/* home sections that are off screen: their endless decoration waits (App.jsx toggles .ct-rest) */
+.ct-home-flow > .ct-rest,
+.ct-home-flow > .ct-rest *,
+.ct-home-flow > .ct-rest *::before,
+.ct-home-flow > .ct-rest *::after {
+  animation-play-state: paused !important;
+}

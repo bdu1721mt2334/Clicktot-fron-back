@@ -130,8 +130,10 @@ function FAQFlowField({ active }) {
       return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
     };
     const loop = (now) => {
+      raf = 0;
+      if (!wide()) return; // phones and tablets never show these lines: no loop at all
       raf = requestAnimationFrame(loop);
-      if (!wide() || !onScreen()) return;
+      if (document.documentElement.dataset.homeRest || !onScreen()) return;
       if (!w || !h) size();
       draw(now);
     };
@@ -147,7 +149,10 @@ function FAQFlowField({ active }) {
     size();
     const ro = new ResizeObserver(() => {
       size();
-      if (wide()) draw(performance.now());
+      if (wide()) {
+        draw(performance.now());
+        if (!raf && !reduced) raf = requestAnimationFrame(loop);
+      }
     });
     ro.observe(cv);
     if (wide()) draw(performance.now());

@@ -23,12 +23,25 @@ import "./Footer.css";
  * ------------------------------------------------------------------ */
 
 /** a frame loop of our own (used when the page's shared loop is paused, e.g. inside the service overlay) */
-function ownLoop(fn) {
-  let id = requestAnimationFrame(function tick(t) {
+function ownLoop(fn, el) {
+  let id = 0;
+  const tick = (t) => {
     fn(t);
     id = requestAnimationFrame(tick);
-  });
-  return () => cancelAnimationFrame(id);
+  };
+  // only while the footer is on (or near) the screen: it used to measure the page 60 times a second from the moment
+  // any inner page opened, which made every page heavier on phones
+  const io = new IntersectionObserver(([e]) => {
+    cancelAnimationFrame(id);
+    id = 0;
+    if (e.isIntersecting) id = requestAnimationFrame(tick);
+    else fn(0);
+  }, { rootMargin: "25% 0px" });
+  io.observe(el);
+  return () => {
+    io.disconnect();
+    cancelAnimationFrame(id);
+  };
 }
 
 /* replace the "#" with your real profile links */
@@ -210,7 +223,7 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
       window.addEventListener("resize", fitPhone);
       fitPhone();
 
-      off = (standalone ? ownLoop : onFrame)(() => {
+      off = (standalone ? (fn) => ownLoop(fn, wrap) : onFrame)(() => {
         // reveal progress: 0 = the footer's top edge reaches the bottom of the screen, 1 = fully shown
         if (reduced || isLaptop14() || (phone() && !revealM)) {
           if (lastReveal !== 1) {
@@ -235,7 +248,13 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
       });
     }
 
+    // the drifting sparks rest while the footer is off screen
+    const wrapEl = wrapRef.current;
+    const restIO = wrapEl && new IntersectionObserver(([e]) => wrapEl.classList.toggle("ft-rest", !e.isIntersecting), { rootMargin: "10% 0px" });
+    restIO?.observe(wrapEl);
+
     return () => {
+      restIO?.disconnect();
       if (off) off();
       if (fitRO) fitRO.disconnect();
       if (onResize) window.removeEventListener("resize", onResize);

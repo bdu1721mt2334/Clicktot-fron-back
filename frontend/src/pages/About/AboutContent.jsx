@@ -16,6 +16,9 @@ import "./AboutContent.css";
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const talk = () => window.dispatchEvent(new Event("clicktots:talk"));
 const NB = "\u00A0";
+/* Phones and tablets: a calm About page. No running words under the photo; the numbers, bars, pictures and gauge are
+   simply there, finished, from the first moment (styles: .ab-calm in AboutContent.css). */
+const CALM = PERF.coarse || (typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
 
 /* ───────────────────────── data ───────────────────────── */
 const HEADLINE = ["Creativity", "starts", "with", "a", "click."];
@@ -103,9 +106,9 @@ const EASES = {
 };
 
 /** counts from 0 to `to` once `run` turns true */
-function Count({ to, ease = "out", dur = PERF.coarse ? 1100 : 1900, run, className }) {
+function Count({ to, ease = "out", dur = 1900, run, className }) {
   const ref = useRef(null);
-  const reduced = usePrefersReducedMotion();
+  const reduced = usePrefersReducedMotion() || CALM;
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -202,7 +205,7 @@ function Hero() {
     const tp = tpRef.current;
     const m2 = m2Ref.current;
     const m4 = m4Ref.current;
-    if (!hero || !svg || !tp) return undefined;
+    if (!hero || !svg || (!tp && !CALM)) return undefined;
     const gapStr = NB.repeat(WAVE.gap);
     const sepStr = gapStr + WAVE.separator + gapStr;
     const unitText = WAVE.words.join(sepStr) + sepStr;
@@ -274,7 +277,7 @@ function Hero() {
       wavePathRef.current.setAttribute("d", wv.d);
       waveLineRef.current.setAttribute("d", wv.d);
       // the photo and the thin line are lifted clear of the text (extra room for the steep parts of the wave)
-      const lift = fs * 1.12 + 12 + waveHeight * 0.08;
+      const lift = CALM ? 0 : fs * 1.12 + 12 + waveHeight * 0.08; // no words on phones: the photo reaches the curve
       waveLineRef.current.setAttribute("transform", `translate(0,${-lift})`);
       clipWaveRef.current.setAttribute("d", `${wv.d} L ${wv.xEnd},-4000 L ${wv.xStart},-4000 Z`);
       clipWaveRef.current.setAttribute("transform", `translate(0,${-lift})`);
@@ -309,6 +312,7 @@ function Hero() {
         left.setAttribute("d", `M ${m},${top + rr} Q ${m},${top} ${m + rr},${top} L ${w - m - rr},${top} Q ${w - m},${top} ${w - m},${top + rr} L ${w - m},${h + 40} L ${m},${h + 40} Z`);
       }
       gradRef.current.setAttribute("x2", w);
+      if (CALM) return;
       buildRepeat();
       measure(w);
     }
@@ -335,7 +339,7 @@ function Hero() {
       }
     };
     const wake = () => {
-      if (raf || !onScreen || document.hidden || reduced) return;
+      if (CALM || raf || !onScreen || document.hidden || reduced) return;
       lastT = null;
       raf = requestAnimationFrame(loop);
     };
@@ -391,12 +395,14 @@ function Hero() {
           </g>
         </g>
         <path ref={waveLineRef} fill="none" stroke="url(#abx-waveGrad)" strokeWidth="1.5" opacity=".5" />
+        {!CALM && (<>
         {/* hidden measuring text (2 and 4 repeat units) */}
         <text ref={m2Ref} x="0" y="-9999" className="abx-wv-t" style={{ visibility: "hidden" }} xmlSpace="preserve" />
         <text ref={m4Ref} x="0" y="-9999" className="abx-wv-t" style={{ visibility: "hidden" }} xmlSpace="preserve" />
         <text className="abx-wv-t" fill="url(#abx-waveGrad)" xmlSpace="preserve">
           <textPath ref={tpRef} href="#abx-wavePath" xmlSpace="preserve" />
         </text>
+        </>)}
       </svg>
 
       <div className="abx-hero-copy">
@@ -429,7 +435,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function Stat({ cls, delay = 0, children }) {
   const ref = useRef(null);
-  const on = useInView(ref, { once: true, amount: PERF.coarse ? 0.15 : 0.4 });
+  const on = useInView(ref, { once: true, amount: 0.4 }) || CALM;
   return (
     <li
       ref={ref}
@@ -513,7 +519,7 @@ function Stats() {
           <Stat cls="abx-s4" delay={0.24}>
             {(on) => (
               <>
-                <div className="abx-num"><Count className="abx-cnt" to={100} ease="inout" dur={PERF.coarse ? 1400 : 2300} run={on} />%</div>
+                <div className="abx-num"><Count className="abx-cnt" to={100} ease="inout" dur={2300} run={on} />%</div>
                 <div className="abx-lbl"><span className="abx-lbl-ico"><BadgeCheck size={16} strokeWidth={1.9} aria-hidden="true" /></span>Result driven</div>
                 <div className="abx-viz">
                   <div className="abx-gauge" aria-hidden="true">
@@ -774,7 +780,7 @@ function HowWeWork({ scrollRef }) {
 /* ───────────────────────── page ───────────────────────── */
 export default function AboutContent({ scrollRef, onClose }) {
   return (
-    <div className="ab">
+    <div className={CALM ? "ab ab-calm" : "ab"}>
       {/* shared gradients used by the gauge, the wave rail and the radar scene */}
       <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
         <defs>

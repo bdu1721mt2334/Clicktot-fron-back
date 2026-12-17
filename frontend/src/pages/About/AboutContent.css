@@ -493,3 +493,12 @@ html[data-touch] .ab .abx-h1 .abx-w { filter: none; }
   .ab .abx-how-body { height: 100%; grid-template-rows: auto minmax(0, 1fr); }
   .ab .abx-scene { max-height: min(30vh, 100%); align-self: start; }
 }
+
+/* ───────── phones and tablets: the four number cards stand still, already finished (no counting, no growing bars) ───────── */
+.ab-calm .abx-stat, .ab-calm .abx-stat *, .ab-calm .abx-stat *::before, .ab-calm .abx-stat *::after { animation: none !important; transition: none !important; }
+.ab-calm .abx-stat { opacity: 1 !important; transform: none !important; filter: none !important; }
+.ab-calm .abx-yrs b { transform: none !important; }
+.ab-calm .abx-pj img { opacity: 1 !important; }
+.ab-calm .abx-logos .abx-lg { transform: none !important; }
+.ab-calm .abx-gauge .abx-bar, .ab-calm .abx-gauge .abx-tick path { stroke-dashoffset: 0 !important; }
+.ab-calm .abx-gauge::before { display: none !important; }

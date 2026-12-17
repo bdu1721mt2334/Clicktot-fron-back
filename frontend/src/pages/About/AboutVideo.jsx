@@ -103,7 +103,7 @@ export const AboutVideo = forwardRef(function AboutVideo({ visibleRef, style, ..
 
   const startIfVisible = (e) => {
     setVideoReady(true);
-    if (visibleRef?.current) e.currentTarget.play().catch(() => {});
+    if (visibleRef?.current && window.location.pathname === "/") e.currentTarget.play().catch(() => {});
   };
 
   return (
@@ -145,4 +145,4 @@ export const AboutVideo = forwardRef(function AboutVideo({ visibleRef, style, ..
   );
 });
 
-export default AboutVideo;
+export default AboutVideo;  

@@ -73,13 +73,6 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
 
   useEffect(() => {
     if (!open) return undefined;
-    const paused = [...document.querySelectorAll("video")].filter((v) => !v.paused);
-    paused.forEach((v) => v.pause());
-    return () => paused.forEach((v) => v.play().catch(() => {}));
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return undefined;
     setScrollLocked(true);
     const onKey = (e) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);

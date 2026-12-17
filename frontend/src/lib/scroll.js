@@ -190,6 +190,7 @@ export function jumpTo(y) {
 }
 
 let lockCount = 0;
+let restingVideos = []; // home page videos paused while an inner page is open
 export function setScrollLocked(want) {
   lockCount = Math.max(0, lockCount + (want ? 1 : -1));
   const locked = lockCount > 0;
@@ -204,7 +205,12 @@ export function setScrollLocked(want) {
       root.style.setProperty("--ct-sbw", `${sbw}px`);
       root.style.overflow = "hidden";
       root.dataset.homeRest = "1"; // perf.css: the home page behind an inner page stops its loops
+      restingVideos = [...document.querySelectorAll(".ct-home-flow video")].filter((v) => !v.paused);
+      restingVideos.forEach((v) => v.pause());
     } else {
+      // going straight to another inner page unlocks and locks again: only play when the visitor is really back home
+      if (window.location.pathname === "/") restingVideos.forEach((v) => v.play().catch(() => {}));
+      restingVideos = [];
       delete root.dataset.homeRest;
       root.style.overflow = "";
       root.style.removeProperty("--ct-sbw");

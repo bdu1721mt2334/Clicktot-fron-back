@@ -160,6 +160,25 @@ function HomePage() {
     return () => clearTimeout(t);
   }, [restReady]);
 
+  // Each home section's endless decoration only runs while that section is near the screen (perf.css → .ct-rest)
+  const flowRef = useRef(null);
+  useEffect(() => {
+    const flow = flowRef.current;
+    if (!flow || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("ct-rest", !e.isIntersecting)),
+      { rootMargin: "40% 0px" }
+    );
+    const watch = () => [...flow.children].forEach((el) => io.observe(el));
+    watch();
+    const mo = new MutationObserver(watch); // the lower sections arrive a little later
+    mo.observe(flow, { childList: true });
+    return () => {
+      mo.disconnect();
+      io.disconnect();
+    };
+  }, []);
+
   const pathname = usePathname();
   useLocation(); // re-render on ?query changes too (/service?category=…)
   const hubCatState = useNavState("hubCat"); // the open folder kept in history state (the URL stays /service)
@@ -336,7 +355,7 @@ function HomePage() {
       <ScrollRail />
 
       {/* Hero: Earthrise displays immediately on first paint with no intro screen */}
-      <div className="ct-home-flow">
+      <div ref={flowRef} className="ct-home-flow">
       <Earthrise />
 
       {restReady ? (

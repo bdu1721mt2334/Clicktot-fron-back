@@ -377,8 +377,13 @@ export default function SpaceBackdrop({ variant = "journal", scrollRef, theme = 
       if (variant === "orbit") drawOrbit(light, sy, dx, dy);
     };
 
+    const minMs = PERF.coarse || PERF.tier === "low" ? 48 : 0; // phones: 20 pictures a second is plenty for this slow drift
     const tick = (now) => {
       raf = 0;
+      if (last && now - last < minMs) {
+        raf = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 1 / 60);
       last = now;
       clock += dt;
