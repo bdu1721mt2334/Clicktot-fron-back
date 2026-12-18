@@ -30,7 +30,7 @@ const CLIENT_LOGOS = [
   { name: "Icon Gift Box", src: "/clients/icongift.webp" },
   { name: "KingMakers IAS Academy", src: "/clients/kingmakers.webp" },
   { name: "Mani Mathew", src: "/clients/manimathew.webp" },
-  { name: "SSI TMT Bars", src: "/clients/ssi.webp" },
+  { name: "SSI TMT Bars", src: "/clients/ssi.png" },
   { name: "Anil Foods", src: "/clients/anil.webp" },
 ];
 

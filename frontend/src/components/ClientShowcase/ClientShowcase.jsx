@@ -7,7 +7,7 @@ import ClientBackground from "./ClientBackground";
 import "./ClientShowcase.css";
 
 /* ------------------------------------------------------------------ *
- *  CLIENTS – 7 real logos (public/clients/*.webp) + 5 real clients shown as
+ *  CLIENTS – real logos (public/clients/*.webp / .png) + 5 real clients shown as
  *  text wordmarks until their logo files are added.
  *  To swap a wordmark later: replace `sample` with `src: "/clients/xyz.webp"`.
  *  hoverBg : circle colour when hovered / held (default white)
@@ -26,6 +26,14 @@ const CLIENTS = [
   { name: "KingMakers IAS Academy", src: "/clients/kingmakers.webp", glow: "#1d3f9a", w: 76, h: 34 },
   { name: "NiloDesigners", sample: { text: "NiloDesigners", color: "#1e3a8a", size: 24 }, glow: "#3b82f6" },
   { name: "Anil Foods", src: "/clients/anil.webp", glow: "#f9a21f", w: 54, h: 60 },
+  { name: "MakeMyTrip", src: "/clients/makemytrip.webp", glow: "#e7362a", w: 72, h: 46 },
+  { name: "Mahalakshmi", src: "/clients/Mahalakshmi.webp", glow: "#d4a017", w: 72, h: 46 },
+  { name: "Cubic Holidays", src: "/clients/cubicholiday.webp", glow: "#1d8fd6", w: 72, h: 46 },
+  { name: "Polo", src: "/clients/polo.webp", glow: "#1e3a8a", w: 72, h: 46 },
+  { name: "Rixo", src: "/clients/rixo.webp", glow: "#ef4444", w: 72, h: 46 },
+  { name: "SMIT", src: "/clients/smit.webp", glow: "#2563eb", w: 72, h: 46 },
+  { name: "SSI TMT Bars", src: "/clients/ssi.png", glow: "#c62828", w: 72, h: 46 },
+  { name: "St. Joseph University", src: "/clients/stjoseph%20university.webp", glow: "#7c2d12", w: 72, h: 46 },
 ];
 
 /* ---- physics tuning ---- */
@@ -94,6 +102,8 @@ export default function ClientShowcase() {
       if (w >= 1024 && (w <= 1480 || h <= 820)) {
         return Math.max(40, Math.min(58, w / 22));
       }
+      // phones: smaller balls so the bigger client list still sits below the heading
+      if (w < 600) return Math.max(32, w / 11.5);
       return Math.max(40, Math.min(74, w / 15.5));
     };
 
