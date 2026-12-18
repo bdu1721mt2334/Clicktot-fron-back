@@ -25,9 +25,9 @@ function Reveal({ delay = 0, className = "", children }) {
    the scroll clears it (same sticky pattern as "How we work"); on phones it is a normal block that clears as it
    scrolls through the screen. */
 const FEEDS = [
-  { code: "FEED 01 · COST", t: "Ad costs keep climbing", p: "More brands bid on the same keywords and audiences, so every lead costs more." },
-  { code: "FEED 02 · SEARCH", t: "AI answers steal the click", p: "AI Overviews and chat assistants answer before anyone reaches your site." },
-  { code: "FEED 03 · TEAMS", t: "Five vendors, zero owners", p: "Web, SEO, ads and social sit with different teams. Nobody owns the funnel." },
+  { code: "FEED 1 · COST", t: "Ad costs keep climbing", p: "More brands bid on the same keywords and audiences, so every lead costs more." },
+  { code: "FEED 2 · SEARCH", t: "AI answers steal the click", p: "AI Overviews and chat assistants answer before anyone reaches your site." },
+  { code: "FEED 3 · TEAMS", t: "Five vendors, zero owners", p: "Web, SEO, ads and social sit with different teams. Nobody owns the funnel." },
 ];
 
 export default function NoiseProblem({ scrollRef }) {
@@ -210,4 +210,3 @@ export default function NoiseProblem({ scrollRef }) {
     </section>
   );
 }
-

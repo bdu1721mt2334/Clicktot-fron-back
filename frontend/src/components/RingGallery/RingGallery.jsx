@@ -38,11 +38,11 @@ const TEXT_BG = "#E9E6DF";
 const TEXT_INK = "#121110";
 
 const SERVICES = {
-  Websites: { color: "#E5A93C", n: "01" },
-  SEO: { color: "#2DD4BF", n: "02" },
-  Design: { color: "#60A5FA", n: "03" },
-  Branding: { color: "#E08263", n: "04" },
-  Marketing: { color: "#FB923C", n: "05" },
+  Websites: { color: "#E5A93C", n: "1" },
+  SEO: { color: "#2DD4BF", n: "2" },
+  Design: { color: "#60A5FA", n: "3" },
+  Branding: { color: "#E08263", n: "4" },
+  Marketing: { color: "#FB923C", n: "5" },
 };
 
 const EYEBROW = "The autonomous growth stack";

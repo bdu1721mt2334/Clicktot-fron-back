@@ -45,8 +45,9 @@ const PROJECT_THUMBS = [
 
 const PILLARS = [
   {
-    title: "Mission Strategy",
-    text: "Every successful launch begins with a plan. We study your market, understand your audience and chart a clear path to growth.",
+    n: "1",
+    title: "Strategy",
+    text: "We start with your business, customers and market. Clear positioning, honest research and a plan you can measure, before a single design is made.",
     tags: ["Research", "Positioning", "Roadmaps"],
     icon: (
       <>
@@ -58,14 +59,16 @@ const PILLARS = [
     ),
   },
   {
-    title: "Creative Universe",
-    text: "Ideas are our fuel. We create distinctive brand identities, compelling content and campaigns that capture attention.",
+    n: "2",
+    title: "Creative",
+    text: "Brand identity, content and campaigns made to be noticed and remembered, with ideas that come from the strategy rather than from a template.",
     tags: ["Branding", "Content", "Social media"],
     icon: <path d="M12 3l2.2 5.3L20 9l-4.3 3.8L17 19l-5-3-5 3 1.3-6.2L4 9l5.8-.7L12 3Z" />,
   },
   {
-    title: "Growth Orbit",
-    text: "We turn visibility into momentum through SEO, performance marketing and data-led optimisation that keeps your brand moving forward.",
+    n: "3",
+    title: "Performance",
+    text: "SEO, paid advertising and website conversion that bring the right visitors and turn them into enquiries, tracked and improved every month.",
     tags: ["SEO", "Paid ads", "Conversion"],
     icon: (
       <>
@@ -414,7 +417,7 @@ function Hero() {
               ))}
             </h1>
             <p className="abx-intro ct-lead">
-              We are a digital marketing agency in Chennai.  we bring human creativity and AI-powered intelligence into orbit. Through innovative digital marketing, result-driven SEO and impactful advertising, clicktots help ambitious brands stand out in an ever-expanding digital universe.
+              We are a digital marketing agency in Chennai. We help brands get found, get noticed and get chosen, with strategy, creative and performance marketing that work together instead of in silos.
             </p>
             <div ref={ctaRef} className="abx-hero-cta">
               <LiquidDyeButton label="Let's connect" size="md" buttonWidth={190} buttonHeight={46} arrow="↗" onClick={talk} />
@@ -664,10 +667,10 @@ function HowWeWork({ scrollRef }) {
       cur = i;
       cps.forEach((c, k) => { c.classList.toggle("abx-is-active", k === i); c.classList.toggle("abx-is-past", k < i); });
       scs.forEach((s, k) => s.classList.toggle("abx-is-active", k === i));
-      reelEl.querySelectorAll(".abx-col").forEach((c, ci) => {
-        c.querySelectorAll("i").forEach((el) => { el.style.transform = `translateY(calc(${ci === 0 ? 0 : -i} * 1em))`; });
+      reelEl.querySelectorAll(".abx-col").forEach((c) => {
+        c.querySelectorAll("i").forEach((el) => { el.style.transform = `translateY(calc(${-i} * 1em))`; });
       });
-      if (tagline) tagline.innerHTML = `<b>0${i + 1}</b> &nbsp; ${STEPS[i].tag}`;
+      if (tagline) tagline.innerHTML = `<b>${i + 1}</b> &nbsp; ${STEPS[i].tag}`;
       nodeEls.forEach((n, k) => n.classList.toggle("abx-cur", k === i));
     }
 
@@ -730,10 +733,9 @@ function HowWeWork({ scrollRef }) {
             </div>
             <div className="abx-reel" aria-hidden="true">
               <span ref={reelRef} className="abx-odo">
-                <span className="abx-col">{[0, 0, 0, 0, 0].map((d, i) => <i key={i}>{d}</i>)}</span>
                 <span className="abx-col">{[1, 2, 3, 4, 5].map((d) => <i key={d}>{d}</i>)}</span>
               </span>
-              <span>/ 05</span>
+              <span>/ 5</span>
             </div>
           </div>
         </div>
@@ -746,7 +748,7 @@ function HowWeWork({ scrollRef }) {
                   <span className="abx-ico">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: s.icon }} />
                   </span>
-                  <p className="abx-stp">Step 0{i + 1} / 0{N}</p>
+                  <p className="abx-stp">Step {i + 1} / {N}</p>
                   <h3 className="abx-step-t" aria-label={s.t}>
                     {[...s.t].map((c, k) => (
                       <span key={k} className="abx-ch" aria-hidden="true"><i style={{ "--i": k }}>{c}</i></span>

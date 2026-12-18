@@ -9,7 +9,7 @@ import { SERVICE_CONTENT } from "./serviceContent";
 import { HUB_CATEGORIES, findHubService, findHubCategory } from "@/pages/ServicesHub/servicesHubData";
 
 const clean = (p) => (String(p || "").split("?")[0].replace(/\/+$/, "") || "/").toLowerCase();
-const pad2 = (n) => String(n).padStart(2, "0");
+const pad2 = (n) => String(n);
 
 // the old five service pages → the individual service that now stands for each of them
 const LEGACY_PAGE_TO_SERVICE = {

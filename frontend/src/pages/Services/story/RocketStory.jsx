@@ -47,7 +47,7 @@ const ROCK_POOL = 18;
 
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const outCubic = (t) => 1 - Math.pow(1 - t, 3);
-const pad = (n) => String(n).padStart(2, "0");
+const pad = (n) => String(n);
 const initials = (role) =>
   role
     .split(/[\s/]+/)

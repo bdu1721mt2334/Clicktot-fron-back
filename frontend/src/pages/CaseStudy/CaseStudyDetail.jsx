@@ -132,12 +132,12 @@ export default function CaseStudyDetail({ item, scrollRef }) {
 
       {/* story */}
       <section className="csd-sec">
-        <p className="csd-k">01 · The challenge</p>
+        <p className="csd-k">1 · The challenge</p>
         <p className="csd-p">{item.challenge}</p>
       </section>
 
       <section className="csd-sec">
-        <p className="csd-k">02 · What we did</p>
+        <p className="csd-k">2 · What we did</p>
         <ol className="csd-steps">
           {item.approach.map((s, i) => (
             <li key={s.title}>
@@ -150,7 +150,7 @@ export default function CaseStudyDetail({ item, scrollRef }) {
       </section>
 
       <section className="csd-sec">
-        <p className="csd-k">03 · The outcome</p>
+        <p className="csd-k">3 · The outcome</p>
         <p className="csd-p">
           {item.results.map((r) => `${r.value} ${r.label}`).join(" · ")}. Every number is tracked in a shared dashboard the client
           can open any time, and we keep testing to push it further.

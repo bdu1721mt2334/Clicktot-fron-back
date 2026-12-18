@@ -32,7 +32,7 @@ export const PORTFOLIO_SLIDES: StackSlideItem[] = [
   {
     id: 'eumaxindia',
     category: 'Websites',
-    indexLabel: '01',
+    indexLabel: '1',
     word: 'Eumaxindia',
     subtitle: 'AI-Engineered B2B Web Platform & Technical SEO',
     discipline: 'Full-Stack Web & Technical SEO',
@@ -61,7 +61,7 @@ export const PORTFOLIO_SLIDES: StackSlideItem[] = [
   {
     id: 'icon-legal',
     category: 'Marketing',
-    indexLabel: '02',
+    indexLabel: '2',
     word: 'Icon Legal',
     subtitle: 'Predictive Google Ads & High-Intent Search Architecture',
     discipline: 'Performance Marketing & Funnels',
@@ -90,7 +90,7 @@ export const PORTFOLIO_SLIDES: StackSlideItem[] = [
   {
     id: 'icon-media',
     category: 'Marketing',
-    indexLabel: '03',
+    indexLabel: '3',
     word: 'Icon Media',
     subtitle: 'Algorithmic Social Growth, Video SEO & Content Engine',
     discipline: 'Social, Video SEO & Content',
@@ -119,7 +119,7 @@ export const PORTFOLIO_SLIDES: StackSlideItem[] = [
   {
     id: 'star-sea-food',
     category: 'SEO',
-    indexLabel: '04',
+    indexLabel: '4',
     word: 'Star Sea Food',
     subtitle: 'Hyper-Local GMB Intelligence & D2C Commerce Scaling',
     discipline: 'Local SEO & Commerce UX',
@@ -148,7 +148,7 @@ export const PORTFOLIO_SLIDES: StackSlideItem[] = [
   {
     id: 'nilodesigners',
     category: 'Branding',
-    indexLabel: '05',
+    indexLabel: '5',
     word: 'NiloDesigners',
     subtitle: 'Generative Visual Identity & Performance Storytelling',
     discipline: 'Brand Identity & Creative Automation',
