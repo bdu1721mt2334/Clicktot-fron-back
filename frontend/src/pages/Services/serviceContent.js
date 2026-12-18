@@ -10,6 +10,7 @@ export const SERVICE_CONTENT = {
     tagline: "Build trust. Shape perception. Own your digital story.",
     intro:
       "We help brands take control of their online presence through strategic **reputation management**, meaningful audience engagement and **AI-powered insights**. From **customer reviews** to **search results**, we make sure your brand earns attention for the right reasons.",
+    // text = a paragraph shown instead of the points (how + gives)
     // line = an optional sentence under the title, result = the short text in the card at the end, badge = the label on the picture, team = who does it
     phases: [
       {
@@ -89,12 +90,8 @@ export const SERVICE_CONTENT = {
         mission: "Identifying your growth coordinates",
         line: "Every successful mission starts with knowing where to go.",
         title: "Goals & Audience Discovery",
-        how: [
-          "As a **Google Ads Agency**, we start with your **business goals**",
-          "Understand your **ideal customers**",
-          "Set clear **advertising goals** to give campaigns direction",
-        ],
-        gives: "Clear goals, an audience profile and a clear campaign direction.",
+        text:
+          "As a **Google Ads Agency**, we begin by understanding your business objectives, ideal customers and advertising goals to build campaigns with a clear direction.",
         result: "Clear goals",
         badge: "Know Your Audience",
         team: ["Growth Strategist"],
@@ -103,12 +100,8 @@ export const SERVICE_CONTENT = {
         mission: "Mapping your advertising orbit",
         line: "The right route makes every investment count.",
         title: "Channel & Budget Strategy",
-        how: [
-          "Find the **platforms** best suited to your goals",
-          "Choose the right **campaign formats** and ad opportunities",
-          "Plan every **budget** with purpose and precision",
-        ],
-        gives: "A platform plan and a clear budget plan.",
+        text:
+          "We identify the platforms, campaign formats and advertising opportunities best suited to your goals. Every budget is planned with purpose, precision and performance in mind.",
         result: "Budget plan",
         badge: "Plan Your Ad Budget",
         team: ["Media Planner"],
@@ -117,12 +110,8 @@ export const SERVICE_CONTENT = {
         mission: "Creating your campaign universe",
         line: "Great targeting gets attention. Great creativity earns action.",
         title: "Creative & Ad Development",
-        how: [
-          "Create **ad designs** that connect with your audience",
-          "Write **clear messages** that show **your brand's value**",
-          "Encourage people to **engage and take action**",
-        ],
-        gives: "Ad designs and messages, ready to run.",
+        text:
+          "We develop compelling advertising creatives and persuasive messaging that connect with your audience, communicate your brand's value and encourage meaningful engagement.",
         result: "Ready-to-run ads",
         badge: "Ads That Get Action",
         team: ["Creative Designer"],
@@ -131,12 +120,8 @@ export const SERVICE_CONTENT = {
         mission: "Launching your campaign mission",
         line: "Time to turn strategy into action.",
         title: "Campaign Launch & Management",
-        how: [
-          "Run and manage your **ad campaigns**",
-          "Monitor how your **campaigns perform**",
-          "Make **data-led changes** to keep ads on track",
-        ],
-        gives: "Live campaigns, managed by a **Google Ads Management Company**.",
+        text:
+          "As a **Google Ads Management Company**, we manage campaign execution, monitor performance and make data-led adjustments to keep your advertising moving in the right direction.",
         result: "Live campaigns",
         badge: "Launch Your Campaign",
         team: ["Campaign Manager"],
@@ -145,12 +130,8 @@ export const SERVICE_CONTENT = {
         mission: "Accelerating your growth trajectory",
         line: "The mission doesn't stop at launch. That's where the real growth begins.",
         title: "Optimise, Measure & Scale",
-        how: [
-          "Keep studying your **campaign data** and find new opportunities",
-          "Improve your **ad strategy** and reduce **wasted spend**",
-          "Grow your results for **the best returns**",
-        ],
-        gives: "Campaign insights and ongoing improvements.",
+        text:
+          "We continuously analyse campaign data, identify opportunities and refine advertising strategies to improve performance, reduce wasted spend and maximise returns.",
         result: "Ongoing growth",
         badge: "Scale Your Results",
         team: ["Performance Analyst"],
@@ -1278,6 +1259,124 @@ export const SERVICE_CONTENT = {
         result: "Complete brand",
         badge: "Built To Last",
         team: ["Brand Director"],
+      },
+    ],
+  },
+  "seo": {
+    headline: "Make your brand impossible to miss.",
+    tagline: "Be visible. Be discovered. Be the first choice.",
+    intro:
+      "We take your brand beyond the search horizon with **AI SEO strategies**. From **technical optimisation** and **keyword discovery** to content and **authority building**, we help your business climb rankings, attract the right audience and turn searches into opportunities.",
+    finale: { title: "Your brand is impossible to miss", text: "A healthy website, the right keywords and content that keeps your brand climbing in search." },
+    phases: [
+      {
+        mission: "Mission launch",
+        line: "Before take-off, we check every system.",
+        title: "SEO Audit",
+        text:
+          "As an experienced **SEO Company in Chennai**, we examine your website from the ground up to identify technical issues, search visibility gaps and opportunities for growth.",
+        result: "SEO audit",
+        badge: "Check Every System",
+        team: ["SEO Analyst"],
+      },
+      {
+        mission: "Charting the search galaxy",
+        line: "Every discovery begins with the right coordinates.",
+        title: "Keyword & Audience Research",
+        text:
+          "We uncover what your audience is searching for, how they search and what makes them choose a brand. Our **Local SEO Services** help businesses strengthen their presence in location-based searches and connect with nearby customers.",
+        result: "Keyword map",
+        badge: "Find The Right Keywords",
+        team: ["Keyword Researcher"],
+      },
+      {
+        mission: "Navigating the technical orbit",
+        line: "A strong digital presence needs a solid foundation.",
+        title: "Technical & On-Page Optimisation",
+        text:
+          "Our **On-Page SEO Services** refine every important element of your website, making it easier for search engines to understand your pages and for visitors to find what they need.",
+        result: "Optimised website",
+        badge: "Build A Strong Base",
+        team: ["Technical SEO Specialist"],
+      },
+      {
+        mission: "Building your digital constellation",
+        line: "Make your brand a star in its industry.",
+        title: "Content & Authority Building",
+        text:
+          "From informative blogs to product-focused content, we create meaningful digital experiences. Our **Ecommerce SEO Services** help online stores improve product discoverability, strengthen category pages and attract shoppers with genuine buying intent.",
+        result: "Content & authority",
+        badge: "Become A Star",
+        team: ["Content Strategist"],
+      },
+      {
+        mission: "Tracking your search trajectory",
+        line: "Every ranking tells a story.",
+        title: "Track, Report & Grow",
+        text:
+          "We monitor your rankings, traffic and enquiries, share clear reports and keep refining your **SEO strategy** so your brand keeps climbing and stays easy to find.",
+        result: "Ongoing growth",
+        badge: "Track Your Growth",
+        team: ["SEO Analyst"],
+      },
+    ],
+  },
+  "ui-ux-design": {
+    headline: "Design experiences people love to explore.",
+    tagline: "Clear screens. Simple journeys. Happy users.",
+    intro:
+      "Great design is more than how something looks. At Clicktots Technologies, we combine **human creativity** with **AI-powered insights** to design **websites and apps** that are easy to use, pleasant to explore and built around **your users' needs**.",
+    finale: { title: "Your designs are ready to build", text: "Clear screens, simple journeys and design files your developers can use straight away." },
+    phases: [
+      {
+        mission: "Understanding your users",
+        line: "Every great design starts with the people who use it.",
+        title: "User Research & Discovery",
+        text:
+          "We learn about your business goals, listen to your users and study how they behave, so every design decision is based on **real user needs**.",
+        result: "User insights",
+        badge: "Know Your Users",
+        team: ["UX Researcher"],
+      },
+      {
+        mission: "Mapping the user journey",
+        line: "A clear path makes every visit easier.",
+        title: "Information Architecture & User Flows",
+        text:
+          "We organise your content and plan how users move from one screen to the next, creating **simple user flows** that help people find what they need quickly.",
+        result: "User flows",
+        badge: "Plan The Journey",
+        team: ["UX Designer"],
+      },
+      {
+        mission: "Sketching the blueprint",
+        line: "See the idea before it is built.",
+        title: "Wireframes & Prototypes",
+        text:
+          "We create **wireframes** and **clickable prototypes** that show the layout and flow of every screen, so you can test ideas early and share feedback before development begins.",
+        result: "Prototype",
+        badge: "See It Early",
+        team: ["Interaction Designer"],
+      },
+      {
+        mission: "Designing the experience",
+        line: "Good looks that are easy to use.",
+        title: "Visual UI Design",
+        text:
+          "Our **UI/UX Design Services** bring your brand to life with clean layouts, clear typography and consistent colours, designed for **mobiles, tablets and desktops**.",
+        result: "Final screens",
+        badge: "Every Screen Ready",
+        team: ["UI Designer"],
+      },
+      {
+        mission: "Preparing for take-off",
+        line: "Every screen is checked before launch.",
+        title: "Usability Testing & Handover",
+        text:
+          "We test the designs with real users, fix anything that feels confusing and hand over **ready-to-build design files** and guidelines to your development team.",
+        result: "Ready designs",
+        badge: "Ready To Build",
+        team: ["Design Lead"],
       },
     ],
   },

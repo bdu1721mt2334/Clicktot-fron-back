@@ -401,7 +401,7 @@ export const storyFor = (service) => {
     steps: base.steps.map((st, i) => {
       const step = { ...st, ...(team.steps?.[i] || {}) };
       const p = service.phases?.[i]; // the service's own text (serviceContent.js)
-      return p ? { ...step, mission: p.mission, short: p.badge, line: p.line, how: p.how, team: p.team, story: null, ai: null } : step;
+      return p ? { ...step, mission: p.mission, short: p.badge, line: p.line, text: p.text || null, how: p.how || null, team: p.team, story: null, ai: null } : step;
     }),
   };
 };

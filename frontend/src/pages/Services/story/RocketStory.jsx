@@ -1103,6 +1103,7 @@ const StepCard = memo(function StepCard({ step, s, i, total, own }) {
       )}
       <h3 className="rk-h ct-h3">{step.title}</h3>
       {s?.line && <p className="rk-line">{rich(s.line)}</p>}
+      {s?.text && <p className="rk-text">{rich(s.text)}</p>}
       {s?.story && <p className="rk-story">{s.story}</p>}
       {s?.how && (
         <div className="rk-how">
@@ -1124,14 +1125,16 @@ const StepCard = memo(function StepCard({ step, s, i, total, own }) {
           {s.ai}
         </p>
       )}
-      <p className="rk-gives">
-        <span className="rk-tick">
-          <Check size={11} strokeWidth={3} />
-        </span>
-        <span>
-          <b>You get:</b> {rich(step.gives)}
-        </span>
-      </p>
+      {step.gives && (
+        <p className="rk-gives">
+          <span className="rk-tick">
+            <Check size={11} strokeWidth={3} />
+          </span>
+          <span>
+            <b>You get:</b> {rich(step.gives)}
+          </span>
+        </p>
+      )}
     </article>
   );
 });

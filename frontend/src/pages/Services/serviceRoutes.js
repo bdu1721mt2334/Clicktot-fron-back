@@ -51,7 +51,7 @@ export function serviceDetail(hubService) {
     Object.assign(detail, text, { own: true });
     if (phases) {
       detail.phases = phases;
-      detail.flow = phases.map((p) => ({ title: p.title, text: p.how.join(". ").replace(/\*\*/g, ""), gives: p.gives, result: p.result }));
+      detail.flow = phases.map((p) => ({ title: p.title, text: (p.text || p.how.join(". ")).replace(/\*\*/g, ""), gives: p.gives, result: p.result }));
     }
   }
   cache.set(hubService.slug, detail);
