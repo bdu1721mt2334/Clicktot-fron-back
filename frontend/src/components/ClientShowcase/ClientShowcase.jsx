@@ -1,5 +1,5 @@
 // Purpose: Implement the ClientShowcase components module, keeping this responsibility separate for maintainability.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { onFrame, scrollRect } from "@/lib/scroll";
 import { Pointer } from "lucide-react";
@@ -13,6 +13,8 @@ import "./ClientShowcase.css";
  *  hoverBg : circle colour when hovered / held (default white)
  *  glow    : colour of the light that blooms around the ball
  *  w / h   : logo size inside the ball, in % (optional)
+ *  fit     : trim the empty space around the logo and remove a plain background
+ *            (so a logo on a white box still turns into a clean white mark on the dark hover ball)
  * ------------------------------------------------------------------ */
 const CLIENTS = [
   { name: "Climate Changers", src: "/clients/climate.webp", glow: "#3f63c9", w: 74, h: 30 },
@@ -26,14 +28,14 @@ const CLIENTS = [
   { name: "KingMakers IAS Academy", src: "/clients/kingmakers.webp", glow: "#1d3f9a", w: 76, h: 34 },
   { name: "NiloDesigners", sample: { text: "NiloDesigners", color: "#1e3a8a", size: 24 }, glow: "#3b82f6" },
   { name: "Anil Foods", src: "/clients/anil.webp", glow: "#f9a21f", w: 54, h: 60 },
-  { name: "MakeMyTrip", src: "/clients/makemytrip.webp", glow: "#e7362a", w: 72, h: 46 },
-  { name: "Mahalakshmi", src: "/clients/Mahalakshmi.webp", glow: "#d4a017", w: 72, h: 46 },
-  { name: "Cubic Holidays", src: "/clients/cubicholiday.webp", glow: "#1d8fd6", w: 72, h: 46 },
-  { name: "Polo", src: "/clients/polo.webp", glow: "#1e3a8a", w: 72, h: 46 },
-  { name: "Rixo", src: "/clients/rixo.webp", glow: "#ef4444", w: 72, h: 46 },
-  { name: "SMIT", src: "/clients/smit.webp", glow: "#2563eb", w: 72, h: 46 },
-  { name: "SSI TMT Bars", src: "/clients/ssi.png", glow: "#c62828", w: 72, h: 46 },
-  { name: "St. Joseph University", src: "/clients/stjoseph%20university.webp", glow: "#7c2d12", w: 72, h: 46 },
+  { name: "MakeMyTrip", src: "/clients/makemytrip.webp", glow: "#e7362a", w: 76, h: 40, fit: true },
+  { name: "Mahalakshmi", src: "/clients/Mahalakshmi.webp", glow: "#d4a017", w: 62, h: 66, fit: true },
+  { name: "Cubic Holidays", src: "/clients/cubicholiday.webp", glow: "#1d8fd6", w: 82, h: 42, fit: true },
+  { name: "Polo", src: "/clients/polo.webp", glow: "#1e3a8a", w: 72, h: 46, fit: true },
+  { name: "Rixo", src: "/clients/rixo.webp", glow: "#ef4444", w: 78, h: 42, fit: true },
+  { name: "SMIT", src: "/clients/smit.webp", glow: "#2563eb", w: 78, h: 40, fit: true },
+  { name: "SSI TMT Bars", src: "/clients/ssi.png", glow: "#c62828", w: 74, h: 42, fit: true },
+  { name: "St. Joseph University", src: "/clients/stjoseph%20university.webp", glow: "#7c2d12", w: 68, h: 68, fit: true },
 ];
 
 /* ---- physics tuning ---- */
@@ -44,7 +46,93 @@ const MAX_THROW = 3200; // px / s
 const SUB = 3; // sub-steps per frame
 const ITER = 4; // collision passes per sub-step
 
+/* "fit" logos: crop the empty margin and turn a plain background (the colour of the corners) transparent.
+   Done once per file in the browser, then reused by both copies of the logo (colour + white). */
+const fitCache = new Map();
+function fitLogo(src) {
+  if (!fitCache.has(src)) {
+    fitCache.set(
+      src,
+      new Promise((resolve) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          try {
+            const W = img.naturalWidth;
+            const H = img.naturalHeight;
+            const scale = Math.min(1, 600 / Math.max(W, H));
+            const w = Math.max(1, Math.round(W * scale));
+            const h = Math.max(1, Math.round(H * scale));
+            const cv = document.createElement("canvas");
+            cv.width = w;
+            cv.height = h;
+            const ctx = cv.getContext("2d", { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, w, h);
+            const data = ctx.getImageData(0, 0, w, h);
+            const px = data.data;
+            const at = (x, y) => (y * w + x) * 4;
+            // background = the average of the four corners, only when they are solid and alike
+            const corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)];
+            const solid = corners.every((k) => px[k + 3] > 200);
+            let br = 0, bg = 0, bb = 0;
+            corners.forEach((k) => { br += px[k]; bg += px[k + 1]; bb += px[k + 2]; });
+            br /= 4; bg /= 4; bb /= 4;
+            const alike = corners.every((k) => Math.abs(px[k] - br) + Math.abs(px[k + 1] - bg) + Math.abs(px[k + 2] - bb) < 60);
+            const key = solid && alike;
+            let x0 = w, y0 = h, x1 = -1, y1 = -1;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const k = at(x, y);
+                if (key) {
+                  const d = Math.abs(px[k] - br) + Math.abs(px[k + 1] - bg) + Math.abs(px[k + 2] - bb);
+                  if (d < 48) px[k + 3] = 0; // background → see-through
+                  else if (d < 110) px[k + 3] = Math.round((px[k + 3] * (d - 48)) / 62); // soft edge
+                }
+                if (px[k + 3] > 24) {
+                  if (x < x0) x0 = x;
+                  if (x > x1) x1 = x;
+                  if (y < y0) y0 = y;
+                  if (y > y1) y1 = y;
+                }
+              }
+            }
+            if (x1 < 0) return resolve(src);
+            ctx.putImageData(data, 0, 0);
+            const pad = 2;
+            x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad);
+            x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+            const out = document.createElement("canvas");
+            out.width = x1 - x0 + 1;
+            out.height = y1 - y0 + 1;
+            out.getContext("2d").drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+            resolve(out.toDataURL("image/png"));
+          } catch {
+            resolve(src); // anything unexpected: keep the original file
+          }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      })
+    );
+  }
+  return fitCache.get(src);
+}
+
+function FitImg({ client, mode }) {
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fitLogo(client.src).then((s) => alive && setSrc(s));
+    return () => {
+      alive = false;
+    };
+  }, [client.src]);
+  if (!src) return null; // a blank ball for a moment, instead of the untrimmed logo flashing in
+  return <img className={`cs-logo cs-logo-${mode}`} src={src} alt="" draggable={false} decoding="async" />;
+}
+
 function Logo({ client, mode }) {
+  if (client.src && client.fit) return <FitImg client={client} mode={mode} />;
   if (client.src) {
     return <img className={`cs-logo cs-logo-${mode}`} src={client.src} alt="" draggable={false} loading="lazy" decoding="async" />;
   }
