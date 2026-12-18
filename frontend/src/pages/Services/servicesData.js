@@ -366,7 +366,7 @@ export const SERVICE_CARDS = [
   { category: "Branding", title: "Growth Strategy", service: "corporate-identity-branding", image: cycle("branding.webp") },
   { category: "Marketing", title: "Google & Meta PPC", service: "performance-marketing", image: cycle("performance-ads.webp") },
   { category: "Websites", title: "E-Commerce Scaling", service: "ecommerce-website-development", image: cycle("webdesign.webp") },
-  { category: "Design", title: "UI/UX Design", service: "ui-ux-design", image: "/images/role-brand-ui.webp" },
+  { category: "Design", title: "Video & Motion Ads", service: "video-production", image: cycle("content.webp") },
   { category: "Websites", title: "CRO & AI Chat Funnels", service: "web-application-development", image: cycle("webdesign.webp") },
 ];
 

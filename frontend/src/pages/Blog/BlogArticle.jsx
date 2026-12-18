@@ -155,7 +155,7 @@ export default function BlogArticle({ post, scrollRef }) {
             {post.body.map((s, i) => (
               <li key={s.h}>
                 <button type="button" className={i === active ? "is-on" : ""} onClick={() => jump(i)}>
-                  <span>{String(i + 1).padStart(2, "0")}</span> {s.h}
+                  <span>{i + 1}</span> {s.h}
                 </button>
               </li>
             ))}
@@ -174,7 +174,7 @@ export default function BlogArticle({ post, scrollRef }) {
               transition={{ duration: 0.9, ease: EASE }}
             >
               <h2 className="ba-h2">
-                <span>{String(i + 1).padStart(2, "0")}</span> {s.h}
+                <span>{i + 1}</span> {s.h}
               </h2>
               {s.p.map((t) => (
                 <p key={t.slice(0, 24)}>{t}</p>

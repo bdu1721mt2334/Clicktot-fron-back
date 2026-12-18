@@ -21,7 +21,7 @@ export const SIDE_NAV_ITEMS = [
   { id: "contact", label: "Contact", hint: "Open a launch window" }
 ];
 
-const pad = (n) => String(n + 1).padStart(2, "0");
+const pad = (n) => String(n + 1);
 
 // the drawer opens as a circle growing out of the menu button (top-left corner)
 const panelVariants = {

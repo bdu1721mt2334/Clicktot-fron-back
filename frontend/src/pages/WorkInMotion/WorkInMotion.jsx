@@ -401,6 +401,7 @@ export function WorkInMotion() {
       buildPath();
       window.addEventListener("resize", resize);
       let lastRender = -1;
+      let faqEl = null;
       const off = onFrame(() => {
         const rect = scrollRect(track);
         const vh = window.innerHeight;
@@ -415,12 +416,17 @@ export function WorkInMotion() {
         // The shared Lenis loop already smooths wheel input; avoid stacking a
         // second per-frame easing layer here, which made this pinned section feel sluggish.
         p = target;
-        const visibleNow = rect.top < vh && rect.bottom > 0;
+        // the pinned FAQ slides over this section: once it covers the whole screen, nothing here can be seen,
+        // so the videos pause and the 3D scene stops drawing (this kept the FAQ scroll from feeling heavy)
+        faqEl = faqEl && faqEl.isConnected ? faqEl : document.querySelector(".faq-root");
+        const fr = faqEl ? scrollRect(faqEl) : null;
+        const covered = !!fr && fr.top <= 1 && fr.bottom >= vh - 1;
+        const visibleNow = !covered && rect.top < vh && rect.bottom > 0;
         for (const c of cards) {
           if (!reduced && visibleNow && c.mesh.visible && c.v.paused) c.v.play().catch(() => { });
           else if ((!visibleNow || !c.mesh.visible) && !c.v.paused) c.v.pause();
         }
-        if (!visibleNow && p === lastRender) return;
+        if (covered || (!visibleNow && p === lastRender)) return;
         lastRender = p;
         render(p);
       });

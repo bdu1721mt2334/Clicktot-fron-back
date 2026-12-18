@@ -40,7 +40,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const easeOut = (t) => 1 - (1 - t) ** 3;
-const pad = (n) => String(n).padStart(2, "0");
+const pad = (n) => String(n);
 const talk = () => window.dispatchEvent(new Event("clicktots:talk"));
 
 const PHONE = "(max-width: 767px)";

@@ -1,5 +1,6 @@
 // Purpose: Implement the CaseStudyModal components module, keeping this responsibility separate for maintainability.
 import { useEffect } from 'react';
+import type { FC, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
@@ -7,6 +8,16 @@ import { LiquidDyeButton } from '@/components/LiquidDyeButton/LiquidDyeButton';
 import type { StackSlideItem } from './projects';
 import { setScrollLocked } from '@/lib/scroll';
 import useSiteTheme from '@/hooks/useSiteTheme';
+
+// LiquidDyeButton is a plain JavaScript file, so TypeScript can't see its props: describe the ones used here
+const DyeButton = LiquidDyeButton as unknown as FC<{
+  label?: ReactNode;
+  size?: string;
+  buttonHeight?: number;
+  arrow?: string;
+  disabled?: boolean;
+  onClick?: () => void;
+}>;
 
 interface CaseStudyModalProps {
   item: StackSlideItem | null;
@@ -94,7 +105,7 @@ export function CaseStudyModal({
                   isDark ? 'text-white/75' : 'text-black/65'
                 }`}
               >
-                <span>{item.indexLabel}</span>
+                <span>{Number(item.indexLabel)}</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-sans">{item.client}</span>
                 <span aria-hidden="true">·</span>
@@ -204,7 +215,7 @@ export function CaseStudyModal({
                   isDark ? 'border-white/10' : 'border-black/10'
                 }`}
               >
-                <LiquidDyeButton
+                <DyeButton
                   label={prevItem ? prevItem.word : 'First Project'}
                   size="sm"
                   buttonHeight={38}
@@ -213,7 +224,7 @@ export function CaseStudyModal({
                   onClick={() => prevItem && onSelect(prevItem)}
                 />
 
-                <LiquidDyeButton
+                <DyeButton
                   label={nextItem ? nextItem.word : 'Last Project'}
                   size="sm"
                   buttonHeight={38}

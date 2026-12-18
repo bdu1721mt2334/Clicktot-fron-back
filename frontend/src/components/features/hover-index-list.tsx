@@ -174,7 +174,7 @@ export function HoverIndexList({
     >
       <style>{css}</style>
       <div className="fd-hil-head">
-        <p className="fd-hil-eyebrow"><span>{eyebrow}</span><span>({String(items.length).padStart(2, "0")})</span></p>
+        <p className="fd-hil-eyebrow"><span>{eyebrow}</span><span>({String(items.length)})</span></p>
         <h2 id={`${uid}-h`} className="fd-hil-title ct-h2">{title}</h2>
         <p className="fd-hil-intro">{intro}</p>
       </div>
@@ -199,7 +199,7 @@ export function HoverIndexList({
                 onBlur={() => setHot(null)}
                 onClick={() => setOpen(isOpen ? null : it.id)}
               >
-                <span className="fd-hil-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="fd-hil-n">{String(i + 1)}</span>
                 <span className="fd-hil-t">{it.title}</span>
                 <span className="fd-hil-tag">{it.tag}</span>
                 <span className="fd-hil-c">{it.meta}</span>
@@ -223,7 +223,7 @@ export function HoverIndexList({
           {items.map((it, i) => (
             <img key={it.id} src={it.src} alt="" width={900} height={1125} loading="lazy" data-on={hot === i ? "" : undefined} style={{ objectPosition: it.pos }} />
           ))}
-          <span className="fd-hil-cap">{hot !== null ? `${String(hot + 1).padStart(2, "0")} / ${items[hot].highlights[0]}` : ""}</span>
+          <span className="fd-hil-cap">{hot !== null ? `${String(hot + 1)} / ${items[hot].highlights[0]}` : ""}</span>
         </div>
       </div>
     </section>

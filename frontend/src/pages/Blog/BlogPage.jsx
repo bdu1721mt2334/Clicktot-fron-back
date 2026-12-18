@@ -212,7 +212,7 @@ function Row({ post, flip, n, onOpen }) {
     >
       <div className="bl-row-text">
         <motion.p variants={txt} className="bl-row-meta">
-          <span className="bl-row-n">{String(n).padStart(2, "0")}</span>
+          <span className="bl-row-n">{n}</span>
           <span className="bl-chip">{post.tag}</span>
           <span className="bl-row-date">
             <CalendarDays size={13} /> {formatDate(post.date)}

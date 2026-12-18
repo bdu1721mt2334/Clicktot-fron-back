@@ -141,7 +141,7 @@ export default function CaseStudyDetail({ item, scrollRef }) {
         <ol className="csd-steps">
           {item.approach.map((s, i) => (
             <li key={s.title}>
-              <span className="csd-step-n">{String(i + 1).padStart(2, "0")}</span>
+              <span className="csd-step-n">{i + 1}</span>
               <h3 className="ct-h3">{s.title}</h3>
               <p>{s.text}</p>
             </li>

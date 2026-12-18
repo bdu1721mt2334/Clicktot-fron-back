@@ -66,7 +66,7 @@ export function scrollToServices() {
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const mod = (n, m) => ((n % m) + m) % m;
 const power2InOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const pad = (n) => String(n).padStart(2, "0");
+const pad = (n) => String(n);
 const damp = (current, target, lambda, dt) => current + (target - current) * (1 - Math.exp(-lambda * dt));
 
 export default function RingGallery({ overlapTop = true }) {
@@ -744,7 +744,6 @@ export default function RingGallery({ overlapTop = true }) {
                         </span>
                       ))}
                     </span>
-                    <sup>{svc.n}</sup>
                   </a>{" "}
                 </span>
               );

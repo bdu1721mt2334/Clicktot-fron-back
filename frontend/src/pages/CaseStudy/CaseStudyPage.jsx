@@ -40,7 +40,9 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
     setupGsap();
     const el = root.current;
     if (!el) return undefined;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // phones skip the "Case Study" preloader: the page opens straight on the finished hero (faster on mobile)
+    const reduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 767px)").matches;
     let cancelled = false;
 
     /* No scrolling while the intro runs: the preloader covers the first screen of the page, and scrolling

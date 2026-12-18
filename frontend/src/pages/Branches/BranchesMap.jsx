@@ -165,7 +165,7 @@ const easeOutBack = (t) => {
   const c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
-const pad2 = (n) => String(n).padStart(2, "0");
+const pad2 = (n) => String(n);
 
 const CSS = `
 .bm-layer{position:absolute;inset:0;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
@@ -1101,7 +1101,7 @@ export default function BranchesMap() {
           </p>
           <p ref={hudTarget} className="bm-hud-target">Head office · Chennai</p>
           <p>
-            Hubs online <b ref={hudHubs}>01 / {pad2(STEPS.length)}</b>
+            Hubs online <b ref={hudHubs}>1 / {pad2(STEPS.length)}</b>
           </p>
         </div>
 

@@ -145,7 +145,7 @@ export default function CaseStudyGrid({ onOpen }) {
               <div className="csg-shade csg-shade--rest" style={{ opacity: on ? 0 : 1 }} />
               <div className="csg-shade csg-shade--on" style={{ opacity: on ? 1 : 0 }} />
 
-              <span className="csg-num">{String(i + 1).padStart(2, "0")}</span>
+              <span className="csg-num">{i + 1}</span>
               <span className="csg-chip">{item.sector}</span>
 
               <div className="csg-label">

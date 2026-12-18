@@ -194,7 +194,7 @@ const extra = (
   imageIndex: number,
   rest: Omit<StackSlideItem, 'indexLabel' | 'image' | 'imageAlt'>
 ): StackSlideItem => ({
-  indexLabel: String(n).padStart(2, '0'),
+  indexLabel: String(n),
   ...img(imageIndex),
   ...rest,
 });

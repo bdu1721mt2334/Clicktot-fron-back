@@ -149,7 +149,7 @@ function FlowList({ service, isDark }) {
               className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-[13px] tabular-nums text-[#121110]"
               style={{ background: service.color }}
             >
-              {String(i + 1).padStart(2, "0")}
+              {i + 1}
             </span>
             <div
               className={`rounded-2xl border p-5 sm:p-6 transition-shadow ${
@@ -294,22 +294,13 @@ export default function ServicePage({ service, onClose, onNavigate }) {
 
             <main className="ct-container relative z-10 flex flex-1 flex-col pb-6 sm:pb-16">
               {/* ── hero ── */}
-              <section className={`svc-hero ${service.own ? "pt-0" : "pt-2 sm:pt-10"}`}>
+              <section className={`svc-hero pt-0`}>
                 {/* text on the left, the service picture in the free space on the right */}
                 <div className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
                   <div data-rk-text className="min-w-0">
-                    {!service.own && (
-                      <p
-                        className={`flex items-center gap-3 text-[13px] uppercase tracking-[0.2em] ${
-                          isDark ? "text-white/60" : "text-black/55"
-                        }`}
-                      >
-                        Our Services {service.n}
-                      </p>
-                    )}
 
                     <h1
-                      className={`ct-h1 ${service.own ? "mt-0" : "mt-2 sm:mt-5"} tracking-tight ${
+                      className={`ct-h1 mt-0 tracking-tight ${
                         isDark ? "text-white" : "text-[#121110]"
                       }`}
                     >

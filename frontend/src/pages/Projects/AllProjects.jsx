@@ -64,7 +64,7 @@ function WorkCard({ item, index, onOpen, ref }) {
         <span className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4">
           <span className="block min-w-0">
             <span className="flex items-center gap-2 text-[12px] sm:text-[13px] text-white/75 font-mono tabular-nums">
-              <span>{item.indexLabel}</span>
+              <span>{Number(item.indexLabel)}</span>
               <span aria-hidden="true">·</span>
               <span className="font-sans truncate">{item.discipline}</span>
             </span>
@@ -180,7 +180,7 @@ function ProjectsPageContent({ onClose, onOpenProject, selected, onCloseProject,
                     className={`pj-tab-link${active ? " is-active" : ""}`}
                   >
                     <span>{t.id === "All" ? "All work" : t.id}</span>
-                    <span className="pj-tab-count">{String(t.count).padStart(2, "0")}</span>
+                    <span className="pj-tab-count">{t.count}</span>
                     {active && (
                       <motion.span
                         layoutId="pj-tab-underline"

@@ -56,7 +56,7 @@ export const FAQ_ITEMS = [
    of the chat. The lines drift like a calm signal, bend away from the pointer, and fade out
    before they reach the conversation, so the chat stays the focus. Drawn only on wide screens,
    only while the section is on screen; with reduced motion one still frame is drawn. ---- */
-function FAQFlowField({ active }) {
+function FAQFlowField() {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -65,65 +65,109 @@ function FAQFlowField({ active }) {
     const ctx = cv.getContext("2d");
     if (!ctx) return undefined;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const LINES = 30;
-    const STEP = 16;
+    const LINES = 22;
+    const STEP = 22;
+    const FPS_MS = 1000 / 30; // a calm background: 30 frames a second is plenty
     const mouse = { x: -9999, y: -9999, s: 0, target: 0 };
     let w = 0;
     let h = 0;
     let raf = 0;
+    let last = 0;
+    let lastScroll = 0;
+    let fade = null; // left/right strokes that fade out toward the chat (replaces a costly CSS mask)
+    let fadeDark = null;
     const t0 = performance.now();
 
     const size = () => {
       const r = cv.getBoundingClientRect();
-      const dpr = dpr2d();
+      const dpr = Math.min(1, dpr2d()); // soft lines: no need for retina resolution
       w = r.width;
       h = r.height;
       cv.width = Math.max(1, Math.round(w * dpr));
       cv.height = Math.max(1, Math.round(h * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fade = null;
+    };
+
+    const gradient = (dark) => {
+      const mid = w / 2;
+      const inner = Math.min(mid, 23 * 16);
+      const outer = Math.min(mid, 30 * 16);
+      const g = ctx.createLinearGradient(0, 0, w, 0);
+      const stops = (c) => {
+        g.addColorStop(0, c);
+        g.addColorStop(Math.max(0, (mid - outer) / w), c);
+        g.addColorStop(Math.max(0, (mid - inner) / w), "rgba(0,0,0,0)");
+        g.addColorStop(Math.min(1, (mid + inner) / w), "rgba(0,0,0,0)");
+        g.addColorStop(Math.min(1, (mid + outer) / w), c);
+        g.addColorStop(1, c);
+      };
+      stops(dark ? "rgba(255,255,255,0.14)" : "rgba(67,67,67,0.17)");
+      return g;
     };
 
     const draw = (now) => {
       const t = (now - t0) / 1000;
-      mouse.s += (mouse.target - mouse.s) * 0.08;
+      const isDark = document.documentElement.dataset.siteTheme === "dark";
+      if (!fade || fadeDark !== isDark) {
+        fade = gradient(isDark);
+        fade.accent = (() => {
+          const g = ctx.createLinearGradient(0, 0, w, 0);
+          const c = isDark ? "rgba(94,176,255,0.52)" : "rgba(10,132,255,0.55)";
+          const mid = w / 2;
+          const inner = Math.min(mid, 23 * 16);
+          const outer = Math.min(mid, 30 * 16);
+          g.addColorStop(0, c);
+          g.addColorStop(Math.max(0, (mid - outer) / w), c);
+          g.addColorStop(Math.max(0, (mid - inner) / w), "rgba(0,0,0,0)");
+          g.addColorStop(Math.min(1, (mid + inner) / w), "rgba(0,0,0,0)");
+          g.addColorStop(Math.min(1, (mid + outer) / w), c);
+          g.addColorStop(1, c);
+          return g;
+        })();
+        fadeDark = isDark;
+      }
+      mouse.s += (mouse.target - mouse.s) * 0.12;
       ctx.clearRect(0, 0, w, h);
       const mid = w / 2;
+      const gap = Math.min(mid, 23 * 16); // nothing is drawn behind the chat
+      const spans = [
+        [0, mid - gap],
+        [mid + gap, w + STEP],
+      ];
       for (let i = 0; i < LINES; i++) {
         const k = i / (LINES - 1);
         const baseY = h * (0.03 + 0.94 * k);
         const accent = i % 6 === 2;
         ctx.beginPath();
-        for (let x = 0; x <= w + STEP; x += STEP) {
-          const edge = Math.min(1, Math.abs(x - mid) / (w * 0.5));
-          const amp = 8 + 30 * edge;
-          let y =
-            baseY +
-            Math.sin(x * 0.006 + t * 0.45 + i * 0.34) * amp +
-            Math.sin(x * 0.014 - t * 0.3 + i * 0.8) * amp * 0.4;
-          const dx = x - mouse.x;
-          const dy = y - mouse.y;
-          const d = Math.hypot(dx, dy);
-          if (d < 170) {
-            const f = 1 - d / 170;
-            y += (dy >= 0 ? 1 : -1) * f * f * 26 * mouse.s;
+        for (const [a, b] of spans) {
+          for (let x = a; x <= b; x += STEP) {
+            const edge = Math.min(1, Math.abs(x - mid) / (w * 0.5));
+            const amp = 8 + 30 * edge;
+            let y =
+              baseY +
+              Math.sin(x * 0.006 + t * 0.45 + i * 0.34) * amp +
+              Math.sin(x * 0.014 - t * 0.3 + i * 0.8) * amp * 0.4;
+            if (mouse.s > 0.01) {
+              const dx = x - mouse.x;
+              const dy = y - mouse.y;
+              const d2 = dx * dx + dy * dy;
+              if (d2 < 28900) {
+                const f = 1 - Math.sqrt(d2) / 170;
+                y += (dy >= 0 ? 1 : -1) * f * f * 26 * mouse.s;
+              }
+            }
+            if (x === a) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
           }
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
         }
-        const isDark = document.documentElement.dataset.siteTheme === "dark";
-        ctx.strokeStyle = accent
-          ? isDark
-            ? "rgba(94,176,255,0.52)"
-            : "rgba(10,132,255,0.55)"
-          : isDark
-            ? "rgba(255,255,255,0.14)"
-            : "rgba(67,67,67,0.17)";
+        ctx.strokeStyle = accent ? fade.accent : fade;
         ctx.lineWidth = accent ? 1.3 : 1;
         ctx.stroke();
       }
     };
 
-    // "is it on screen" is checked from the canvas rectangle every frame (cheap) instead of an IntersectionObserver:
+    // "is it on screen" is checked from the canvas rectangle (cheap) instead of an IntersectionObserver:
     // an observer reports "not visible" when an ancestor clips the pinned FAQ, and then the lines never started
     const onScreen = () => {
       const r = cv.getBoundingClientRect();
@@ -133,9 +177,16 @@ function FAQFlowField({ active }) {
       raf = 0;
       if (!wide()) return; // phones and tablets never show these lines: no loop at all
       raf = requestAnimationFrame(loop);
+      if (now - last < FPS_MS) return;
+      // while the page is being scrolled the lines hold still, so every frame goes to smooth scrolling
+      if (now - lastScroll < 180) return;
       if (document.documentElement.dataset.homeRest || !onScreen()) return;
+      last = now;
       if (!w || !h) size();
       draw(now);
+    };
+    const onScrollEvt = () => {
+      lastScroll = performance.now();
     };
 
     const onMove = (e) => {
@@ -156,33 +207,29 @@ function FAQFlowField({ active }) {
     });
     ro.observe(cv);
     if (wide()) draw(performance.now());
-    if (reduced) {
-      // one still frame; redrawn on resize above
-    } else {
+    if (!reduced) {
       raf = requestAnimationFrame(loop);
+      window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("wheel", onScrollEvt, { passive: true });
+      window.addEventListener("touchmove", onScrollEvt, { passive: true });
+      window.addEventListener("scroll", onScrollEvt, { passive: true });
     }
-    if (!reduced) window.addEventListener("pointermove", onMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("wheel", onScrollEvt);
+      window.removeEventListener("touchmove", onScrollEvt);
+      window.removeEventListener("scroll", onScrollEvt);
     };
   }, []);
 
-  // transparent in the middle (where the chat sits), solid toward the screen edges
-  const mask =
-    "linear-gradient(to right, #000 0, #000 calc(50% - 30rem), transparent calc(50% - 23rem), transparent calc(50% + 23rem), #000 calc(50% + 30rem), #000 100%)";
   return (
     <canvas
       ref={ref}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-[1] hidden h-full w-full lg:block"
-      style={{
-        WebkitMaskImage: mask,
-        maskImage: mask,
-        opacity: 1,
-      }}
     />
   );
 }
@@ -297,7 +344,7 @@ export default function FAQChatAccordion({
         className="faq-bg absolute inset-0 z-0 bg-[linear-gradient(0deg,#FFFFFF_0%,#D2D2D2_100%)]"
       />
 
-      <FAQFlowField active={inView || reduced} />
+      <FAQFlowField />
 
       <div className="relative z-10 mx-auto max-w-3xl px-6 pb-16 pt-14 md:pb-24 md:pt-20">
         <div className="mb-10 text-center">
