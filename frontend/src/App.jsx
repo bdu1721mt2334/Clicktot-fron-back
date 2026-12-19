@@ -98,6 +98,7 @@ function HomePage() {
     if (restReady) return undefined;
     let cancelled = false;
     let t1;
+    let stopWaiting = () => { };
     const run = () => {
       t1 = setTimeout(() => {
         if (cancelled) return;
@@ -106,14 +107,30 @@ function HomePage() {
           img.decoding = "async";
           img.src = `/layers/${window.innerWidth < 768 ? "m" : "d"}/${n}.webp`;
         });
-        loadHomeRest()
-          .catch(() => { })
-          .then(() => {
+        const chunk = loadHomeRest().catch(() => { });
+        const mountRest = () =>
+          chunk.then(() => {
             if (cancelled) return;
             idle(() => {
               if (!cancelled) startTransition(() => setRestReady(true));
             });
           });
+        // phones: the code downloads now, but the ~1,700 elements below the hero are built on the first scroll
+        // (the hero stays pinned for a while, so they are ready long before About). That keeps the phone free
+        // while the first screen settles (it was most of the "Total Blocking Time").
+        if (window.matchMedia("(pointer: coarse)").matches && window.scrollY < 10) {
+          const go = () => {
+            ["scroll", "touchstart", "keydown"].forEach((e) => window.removeEventListener(e, go));
+            clearTimeout(fallback);
+            mountRest();
+          };
+          ["scroll", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+          const fallback = setTimeout(go, 12000);
+          stopWaiting = () => {
+            ["scroll", "touchstart", "keydown"].forEach((e) => window.removeEventListener(e, go));
+            clearTimeout(fallback);
+          };
+        } else mountRest();
       }, 900);
     };
     if (document.readyState === "complete") run();
@@ -121,6 +138,7 @@ function HomePage() {
     return () => {
       cancelled = true;
       clearTimeout(t1);
+      stopWaiting();
       window.removeEventListener("load", run);
     };
   }, [restReady]);
