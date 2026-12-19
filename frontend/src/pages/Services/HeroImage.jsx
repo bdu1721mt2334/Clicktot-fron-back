@@ -4,7 +4,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
 import { getOrigin, getOriginImage } from "@/lib/router";
 import { SERVICE_CARDS } from "./servicesData";
 import "./heroImage.css";
@@ -159,28 +158,6 @@ export default function HeroImage({ service }) {
           className="hi-tag"
         >
           <span>{service.name}</span>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.6, rotate: -40 }}
-          animate={landed ? { opacity: 1, scale: 1, rotate: 0, transition: { duration: 0.9, ease: EASE, delay: flying ? 0.15 : 1.25 } } : {}}
-          className="hi-seal"
-          style={{ "--c": service.color }}
-          aria-hidden="true"
-        >
-          <svg viewBox="0 0 120 120" className="hi-seal-ring">
-            <defs>
-             <path id={`hi-arc-${service.slug}`} d="M60,60 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0" />
-            </defs>
-            <text>
-              <textPath href={`#hi-arc-${service.slug}`} textLength="240" lengthAdjust="spacing">
-                {(service.name.length > 22 ? service.name : `${service.name}   CLICKTOTS`).toUpperCase()}
-              </textPath>
-            </text>
-          </svg>
-          <span className="hi-seal-core">
-            <ArrowUpRight className="h-5 w-5" />
-          </span>
         </motion.div>
 
         <motion.div

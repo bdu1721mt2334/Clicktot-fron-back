@@ -385,7 +385,7 @@ html[data-site-theme="light"] .ct-crumbs.is-line ol {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.ct-crumbs.is-line li { font-size: 14px; letter-spacing: 0; }
+.ct-crumbs.is-line li { font-size: 12px; letter-spacing: 0; }
 .ct-crumbs.is-line .ct-crumb-link,
 .ct-crumbs.is-line .ct-crumb-current {
   padding-bottom: 4px;
@@ -394,9 +394,13 @@ html[data-site-theme="light"] .ct-crumbs.is-line ol {
   background: linear-gradient(currentColor, currentColor) left bottom / 100% 1.5px no-repeat;
 }
 .ct-crumbs.is-line .ct-crumb-link:hover,
-.ct-crumbs.is-line .ct-crumb-link:focus-visible { color: #0a84ff; }
+.ct-crumbs.is-line .ct-crumb-link:focus-visible,
+.ct-crumbs.is-line .ct-crumb-current:hover { color: #0a84ff; }
+/* the last word is the page you are on: same hover, but clicking it keeps you here */
+.ct-crumbs.is-line .ct-crumb-current { cursor: default; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ct-crumbs.is-line .ct-crumb-link:hover { animation: ct-crumb-line 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .ct-crumbs.is-line .ct-crumb-link:hover,
+  .ct-crumbs.is-line .ct-crumb-current:hover { animation: ct-crumb-line 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 }
 @keyframes ct-crumb-line {
   from { background-size: 0% 1.5px; }
