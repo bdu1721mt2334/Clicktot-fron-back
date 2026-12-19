@@ -190,3 +190,15 @@ html[data-perf="low"] .pg-blob {
 .ct-home-flow > .ct-rest *::after {
   animation-play-state: paused !important;
 }
+
+/* ── home hero "Click" shine: on low-end phones the sweeping gradient and its glow shadow are repainted every
+   frame, so they stand still there (the letters keep their chrome colours) ── */
+html[data-perf="low"] .click-chrome-glyph {
+  animation: none !important;
+  background-position: center, 50% 50% !important;
+  filter: none !important;
+}
+/* touch phones: the shine still sweeps, but the costly glow shadow is dropped while it moves */
+html[data-touch] .click-chrome-glyph {
+  filter: none !important;
+}

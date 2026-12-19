@@ -5,7 +5,6 @@
 //   Old addresses (/services, /services/<x>, /service-seo, /SEO, /Marketing …) are mapped here so App can
 //   redirect them to the new ones with history.replaceState – shared links and search results keep working.
 import { SERVICES_DATA } from "./servicesData";
-import { SERVICE_CONTENT } from "./serviceContent";
 import { HUB_CATEGORIES, findHubService, findHubCategory } from "@/pages/ServicesHub/servicesHubData";
 
 const clean = (p) => (String(p || "").split("?")[0].replace(/\/+$/, "") || "/").toLowerCase();
@@ -44,16 +43,8 @@ export function serviceDetail(hubService) {
     hubCategory: cat ? { slug: cat.slug, name: cat.name, path: cat.path, color: cat.color } : null,
     siblings: cat ? cat.services : [],
   };
-  // this service has its own text (serviceContent.js): use it instead of the shared text
-  const own = SERVICE_CONTENT[hubService.slug];
-  if (own) {
-    const { phases, ...text } = own;
-    Object.assign(detail, text, { own: true });
-    if (phases) {
-      detail.phases = phases;
-      detail.flow = phases.map((p) => ({ title: p.title, text: (p.text || p.how.join(". ")).replace(/\*\*/g, ""), gives: p.gives, result: p.result }));
-    }
-  }
+  // its own text (serviceContent.js) is added by the service page itself (serviceOwn.js), so that text
+  // stays out of the code every visitor downloads first
   cache.set(hubService.slug, detail);
   return detail;
 }

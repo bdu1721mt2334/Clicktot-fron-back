@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { setScrollLocked } from "@/lib/scroll";
+import { withOwnContent } from "./serviceOwn";
 import PageCrumbs, { HOME } from "@/components/PageCrumbs/PageCrumbs";
 import { getOrigin, getNavIntent, navigate } from "@/lib/router";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
@@ -35,7 +36,9 @@ function insetFromRect(r) {
   return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius}px)`;
 }
 
-export default function ServiceOverlay({ service, onClose, onNavigate, backToHub = false }) {
+export default function ServiceOverlay({ service: rawService, onClose, onNavigate, backToHub = false }) {
+  // the service's own text (headline, phases…) is added here, so it downloads with this page only
+  const service = withOwnContent(rawService);
   const open = !!service;
   const [settled, setSettled] = useState(false);
   const scrollRef = useRef(null);

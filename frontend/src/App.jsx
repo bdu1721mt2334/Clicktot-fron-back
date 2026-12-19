@@ -102,11 +102,7 @@ function HomePage() {
     const run = () => {
       t1 = setTimeout(() => {
         if (cancelled) return;
-        ["earth", "moonscape", "frame", "ground", "astronaut"].forEach((n) => {
-          const img = new Image();
-          img.decoding = "async";
-          img.src = `/layers/${window.innerWidth < 768 ? "m" : "d"}/${n}.webp`;
-        });
+        // (the hero's pictures are already loaded by the hero itself – no second copy is fetched here)
         const chunk = loadHomeRest().catch(() => { });
         const mountRest = () =>
           chunk.then(() => {

@@ -16,9 +16,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" as="image" href="/layers/d/sky.webp" media="(min-width: 768px)" fetchpriority="high" />
     <link rel="preload" as="image" href="/layers/m/sky.webp" media="(max-width: 767px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/layers/m/moonscape.webp" media="(max-width: 767px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/layers/m/earth.webp" media="(max-width: 767px)" />
-    <link rel="preload" as="image" href="/layers/m/ground.webp" media="(max-width: 767px)" />
+    <link rel="preload" as="image" href="/layers/m/ground.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/layers/m/moonscape.avif" type="image/avif" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/layers/m/earth.avif" type="image/avif" media="(max-width: 767px)" />
     <link rel="preload" as="image" href="/layers/m/astronaut.webp" media="(max-width: 767px)" />
     <link rel="preload" as="image" href="/layers/m/frame.webp" media="(max-width: 767px)" />
     <style>
@@ -38,6 +38,7 @@
       #ct-boot.is-out .ct-boot-in { opacity: 0; transform: scale(.96); }
       @keyframes ctBootPulse { 50% { opacity: .55; } }
       @keyframes ctBootBar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+      @media (max-width: 767px) { #ct-boot.is-out { animation-duration: .65s; } }
       @keyframes ctBootOut { 0% { --ct-r: -25%; opacity: 1; } 75% { opacity: 1; } 100% { --ct-r: 120%; opacity: 0; } }
       @media (prefers-reduced-motion: reduce) {
         #ct-boot img, #ct-boot .ct-boot-bar::after { animation: none; }

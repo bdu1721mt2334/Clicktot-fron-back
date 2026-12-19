@@ -6,7 +6,7 @@ import { onFrame, getScrollY } from "@/lib/scroll";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeButton } from "@/components/ThemeToggle/SiteThemeToggle";
 import { sendLead as sendLeadToApi } from "@/lib/sendLead";
-import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
+import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButtonLazy";
 import { OrbitalButton } from "@/components/OrbitalButton/OrbitalButton";
 import { SideNav } from "@/components/SideNav/SideNav";
 import { NAV_SERVICE_GROUPS as HUB_CATEGORIES } from "@/pages/ServicesHub/servicesHubData";

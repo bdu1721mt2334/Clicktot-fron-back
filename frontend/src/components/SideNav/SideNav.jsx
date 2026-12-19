@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun, X } from "lucide-react";
-import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
+import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButtonLazy";
 import "./SideNav.css";
 
 const EASE = [0.22, 1, 0.36, 1];
