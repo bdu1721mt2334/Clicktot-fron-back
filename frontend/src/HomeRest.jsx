@@ -15,6 +15,7 @@ import FAQChatAccordion from "@/components/FAQ/FAQChatAccordion";
 import ContactSpotlight from "@/components/ContactSpotlight/ContactSpotlight";
 import Footer from "@/components/Footer/Footer";
 import { onFrame, scrollRect } from "@/lib/scroll";
+import { usePathname } from "@/lib/router";
 
 /* The Work in Motion block. Same hand-over as before the Awards section moved away: once the shutter bars have
    filled the screen and this block is about to scroll off, it is hidden right there, so the FAQ that waits
@@ -71,8 +72,11 @@ export default function HomeRest({ reduced, theme = "light" }) {
   const [stage, setStage] = useState(() =>
     typeof window === "undefined" || reduced || location.hash || window.scrollY > 10 ? LAST : 1
   );
+  // About / Projects (or any page) open on top: the rest waits until the visitor is back on the home page,
+  // so the page that is opening does not have to share the phone with it
+  const onHome = usePathname().replace(/\/+$/, "") === "";
   useEffect(() => {
-    if (stage >= LAST) return undefined;
+    if (stage >= LAST || !onHome) return undefined;
     let id = 0;
     const all = () => setStage(LAST);
     const next = () => {
@@ -86,7 +90,7 @@ export default function HomeRest({ reduced, theme = "light" }) {
       window.removeEventListener("scroll", all);
       window.removeEventListener("hashchange", all);
     };
-  }, [stage]);
+  }, [stage, onHome]);
 
   return (
     <>
@@ -94,10 +98,11 @@ export default function HomeRest({ reduced, theme = "light" }) {
       <NoiseProblem />
       <AboutReveal />
       <ShutterTransition color={orbitColor} />
+      {/* the /projects page itself stays (navbar "Projects", "Explore our work") */}
+      <ProjectsRoute />
       {/* Key Facts + the Projects slider were removed: straight on to the orbit */}
       {stage >= 2 && <RingGallery overlapTop={false} />}
-      {/* the /projects page itself stays (navbar "Projects", "Explore our work") */}
-      {stage >= 2 && <ProjectsRoute />}
+
       {stage >= 3 && (
         <RocketJourney>
           <Testimonials base={<ClientShowcase />} flightVh={FLIGHT_VH} />

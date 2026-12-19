@@ -98,7 +98,8 @@ export default function SpaceBackdrop({ variant = "journal", scrollRef, theme = 
       if (!w || !h) return;
       S.w = w;
       S.h = h;
-      S.dpr = dpr2d();
+      // soft stars and glows: phones draw at 1.5× (budget phones 1×) – half the pixels of 2×, looks the same
+      S.dpr = Math.min(dpr2d(), PERF.tier === "low" ? 1 : PERF.coarse ? 1.5 : 2);
       canvas.width = Math.round(w * S.dpr);
       canvas.height = Math.round(h * S.dpr);
       build();
@@ -421,8 +422,10 @@ export default function SpaceBackdrop({ variant = "journal", scrollRef, theme = 
     document.addEventListener("visibilitychange", onVis);
     const sc = scrollRef?.current;
     sc?.addEventListener("scroll", onScroll, { passive: true });
-    if (!reduced) raf = requestAnimationFrame(tick);
+    // the first picture is drawn now; the drifting starts after the page has finished growing open
+    const startT = !reduced ? setTimeout(() => { if (!raf) raf = requestAnimationFrame(tick); }, PERF.coarse ? 900 : 300) : 0;
     return () => {
+      clearTimeout(startT);
       cancelAnimationFrame(raf);
       ro.disconnect();
       host.removeEventListener("pointermove", onMove);

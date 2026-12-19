@@ -68,7 +68,8 @@ function HomePage() {
   const [restReady, setRestReady] = useState(false);
   useEffect(() => {
     let done = false;
-    const EVENTS = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"];
+    // (a tap is not a reason: tapping the menu used to build the whole home page while the next page opened)
+    const EVENTS = ["scroll", "wheel", "keydown"];
     const go = (urgent) => {
       if (done) return;
       done = true;
@@ -116,14 +117,14 @@ function HomePage() {
         // while the first screen settles (it was most of the "Total Blocking Time").
         if (window.matchMedia("(pointer: coarse)").matches && window.scrollY < 10) {
           const go = () => {
-            ["scroll", "touchstart", "keydown"].forEach((e) => window.removeEventListener(e, go));
+            ["scroll", "keydown"].forEach((e) => window.removeEventListener(e, go));
             clearTimeout(fallback);
             mountRest();
           };
-          ["scroll", "touchstart", "keydown"].forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
+          ["scroll", "keydown"].forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
           const fallback = setTimeout(go, 12000);
           stopWaiting = () => {
-            ["scroll", "touchstart", "keydown"].forEach((e) => window.removeEventListener(e, go));
+            ["scroll", "keydown"].forEach((e) => window.removeEventListener(e, go));
             clearTimeout(fallback);
           };
         } else mountRest();
@@ -194,6 +195,13 @@ function HomePage() {
   }, []);
 
   const pathname = usePathname();
+  // the home sections are built only when they can be seen: on the home page, /about and /projects (they live
+  // there). With Blog / Case Study / Career… open on top they wait, so that page opens without the phone also
+  // building ~1,700 home elements behind it. Once built they stay.
+  const restShown = useRef(false);
+  const homeSide = /^\/?$|^\/(about|projects)(\/|$)/i.test(pathname);
+  const showRest = restReady && (homeSide || restShown.current);
+  if (showRest) restShown.current = true;
   useLocation(); // re-render on ?query changes too (/service?category=…)
   const hubCatState = useNavState("hubCat"); // the open folder kept in history state (the URL stays /service)
   const svcUrl = resolveServiceUrl(pathname);
@@ -253,8 +261,19 @@ function HomePage() {
       setTimeout(() => idle(() => Object.values(loaders).forEach((load) => load())), 5000);
     };
     EVENTS.forEach((e) => window.addEventListener(e, warm, { passive: true }));
+    // menu opened: fetch the pages right away (one after another), so the chosen page opens without waiting
+    let warmed = false;
+    const warmNow = () => {
+      if (warmed) return;
+      warmed = true;
+      // after the menu's own opening animation; small pages first
+      setTimeout(() => ["blog", "case", "career", "contact", "hub", "service"]
+        .reduce((p, k) => p.then(() => loaders[k]().catch(() => {})), Promise.resolve()), 450);
+    };
+    window.addEventListener("clicktots:warm-pages", warmNow);
     return () => {
       EVENTS.forEach((e) => window.removeEventListener(e, warm));
+      window.removeEventListener("clicktots:warm-pages", warmNow);
     };
   }, []);
 
@@ -372,7 +391,7 @@ function HomePage() {
       <div ref={flowRef} className="ct-home-flow">
       <Earthrise />
 
-      {restReady ? (
+      {showRest ? (
         <Suspense
           fallback={<div aria-hidden="true" style={{ height: spacerH, pointerEvents: "none" }} />}
         >

@@ -297,7 +297,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
       if (!raf) raf = requestAnimationFrame(check);
     };
     check();
-    const poll = setInterval(check, 120); // layout can change without a scroll (pinned sections, route changes); runs straight, not via rAF, so a busy page cannot delay it
+    const poll = setInterval(check, 400); // layout can change without a scroll (pinned sections, route changes); runs straight, not via rAF, so a busy page cannot delay it
     window.addEventListener("scroll", schedule, { passive: true, capture: true }); // capture: overlays scroll inside their own box
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
@@ -307,6 +307,11 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
       window.removeEventListener("resize", schedule);
     };
   }, [pathname]);
+
+  // the menu is open: the visitor is about to pick a page, so its code starts downloading now (App.jsx)
+  useEffect(() => {
+    if (menuOpen) window.dispatchEvent(new Event("clicktots:warm-pages"));
+  }, [menuOpen]);
 
   // Reset drill-down when menu closes or route changes
   useEffect(() => {
