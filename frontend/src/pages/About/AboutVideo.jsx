@@ -48,7 +48,7 @@ export const AboutVideo = forwardRef(function AboutVideo({ visibleRef, style, ..
     EVENTS.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
     // also start fetching it shortly after the page has settled, so it is ready before About scrolls in
     // phones: start later, so the 2.6 MB clip does not compete with the first pictures on a mobile connection
-    const timer = setTimeout(go, PERF.saveData ? 15000 : PERF.coarse ? 5000 : 600);
+    const timer = setTimeout(go, PERF.saveData ? 15000 : PERF.coarse ? 5000 : 3000);
     return () => {
       clearTimeout(timer);
       EVENTS.forEach((e) => window.removeEventListener(e, go));

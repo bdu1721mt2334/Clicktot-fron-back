@@ -22,6 +22,7 @@ const ORDER = ['sky', 'earth', 'moonscape', 'frame', 'astronaut', 'ground'];
 
 // phone layers that also come as AVIF (smaller at the same quality), and the layers loaded first
 const AVIF_M = new Set(['earth', 'moonscape']);
+const AVIF_D = new Set(['moonscape', 'earth', 'frame', 'astronaut', 'ground']);
 const HIGH = new Set(['sky', 'moonscape', 'ground']);
 // phone pictures (/layers/m) are already cut around the part a phone shows, so both are centred
 const FIT = 'absolute inset-0 size-full object-cover object-center';
@@ -409,6 +410,7 @@ export function Earthrise() {
         {/* phones that read AVIF get the smaller file (same or better quality); the rest get WebP */}
         {AVIF_M.has(name) && <source media="(max-width: 767px)" type="image/avif" srcSet={`/layers/m/${name}.avif`} />}
         <source media="(max-width: 767px)" srcSet={`/layers/m/${name}.webp`} />
+        {AVIF_D.has(name) && <source media="(min-width: 768px)" type="image/avif" srcSet={`/layers/d/${name}.avif`} />}
         <img src={`/layers/d/${name}.webp`} alt="" aria-hidden="true" className={FIT} decoding="async" fetchPriority={HIGH.has(name) ? 'high' : 'auto'} />
       </picture>
       {name === 'ground' && <div className="absolute inset-x-0 top-full h-[110vh] bg-black" />}

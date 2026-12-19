@@ -1,5 +1,5 @@
 // Purpose: Code-split below-the-fold home page sections (including AboutReveal) so the hero paints with minimal initial JS and CSS.
-import { useEffect, useRef } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import NoiseProblem from "@/components/NoiseProblem/NoiseProblem";
 import { AboutReveal } from "@/pages/About/AboutReveal";
 import ShutterTransition from "@/components/ShutterTransition/ShutterTransition";
@@ -56,10 +56,37 @@ function WorkCover({ reduced, theme, children }) {
   );
 }
 
+/* The sections are added in 4 small steps (one every idle moment) instead of all ~1,700 elements at once:
+   one big step was a single 0.5 s freeze ("Total Blocking Time"). Anything that needs the whole page right away
+   (a #link, a reload half-way down, the visitor already scrolling) skips straight to the last step. */
+const LAST = 4;
+const idle = (fn) =>
+  window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 700 }) : setTimeout(fn, 120);
+
 export default function HomeRest({ reduced, theme = "light" }) {
   const shutterColor = theme === "dark" ? "#141923" : "#DDD8CE";
   // the About bars close in the orbit's own background colour, so the Services orbit continues the same page
   const orbitColor = theme === "dark" ? "#0d1118" : "#e9e6df";
+
+  const [stage, setStage] = useState(() =>
+    typeof window === "undefined" || reduced || location.hash || window.scrollY > 10 ? LAST : 1
+  );
+  useEffect(() => {
+    if (stage >= LAST) return undefined;
+    let id = 0;
+    const all = () => setStage(LAST);
+    const next = () => {
+      id = idle(() => startTransition(() => setStage((s) => Math.min(LAST, s + 1))));
+    };
+    next();
+    window.addEventListener("scroll", all, { passive: true, once: true });
+    window.addEventListener("hashchange", all, { once: true });
+    return () => {
+      (window.cancelIdleCallback || clearTimeout)(id);
+      window.removeEventListener("scroll", all);
+      window.removeEventListener("hashchange", all);
+    };
+  }, [stage]);
 
   return (
     <>
@@ -68,21 +95,27 @@ export default function HomeRest({ reduced, theme = "light" }) {
       <AboutReveal />
       <ShutterTransition color={orbitColor} />
       {/* Key Facts + the Projects slider were removed: straight on to the orbit */}
-      <RingGallery overlapTop={false} />
+      {stage >= 2 && <RingGallery overlapTop={false} />}
       {/* the /projects page itself stays (navbar "Projects", "Explore our work") */}
-      <ProjectsRoute />
-      <RocketJourney>
-        <Testimonials base={<ClientShowcase />} flightVh={FLIGHT_VH} />
-      </RocketJourney>
-      <BranchesMap />
+      {stage >= 2 && <ProjectsRoute />}
+      {stage >= 3 && (
+        <RocketJourney>
+          <Testimonials base={<ClientShowcase />} flightVh={FLIGHT_VH} />
+        </RocketJourney>
+      )}
+      {stage >= 3 && <BranchesMap />}
       {/* Awards & Milestones now lives on the About page; Work in Motion follows the branches map directly */}
-      <WorkCover reduced={reduced} theme={theme}>
-        <WorkInMotion />
-        {!reduced && <SectionShutter color={shutterColor} />}
-      </WorkCover>
-      <FAQChatAccordion />
-      <ContactSpotlight />
-      <Footer />
+      {stage >= LAST && (
+        <>
+          <WorkCover reduced={reduced} theme={theme}>
+            <WorkInMotion />
+            {!reduced && <SectionShutter color={shutterColor} />}
+          </WorkCover>
+          <FAQChatAccordion />
+          <ContactSpotlight />
+          <Footer />
+        </>
+      )}
     </>
   );
 }
