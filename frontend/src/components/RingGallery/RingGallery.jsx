@@ -16,6 +16,9 @@ const ENTRY_OVERLAP_VH = 40;
 const PIN_VH = 170; // was 300
 const SPIN_DEG = 540;
 const STEP_DEG = 360 / COUNT;
+// touch screens (iPhone): hover handlers that change the page make Safari treat the first tap as a "hover"
+// and drop the click, so on touch the links get no hover handlers and open on the first tap
+const CAN_HOVER = typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 const DWELL = 0.45;
 const DRAG_DEG_PER_PX = 0.24; // hold-and-drag: 150px of drag ≈ one card
 const DRAG_SLOP = 6; // px before a press becomes a drag (below that it is a click)
@@ -522,7 +525,12 @@ export default function RingGallery({ overlapTop = true }) {
         if (el.dataset.op !== opStr) {
           el.dataset.op = opStr;
           el.style.opacity = opStr;
-          el.style.pointerEvents = hidden ? "none" : "auto";
+        }
+        // only cards facing the viewer take taps (Safari can hit-test a 3D card behind the front one)
+        const pe = hidden || absAngle > 75 ? "none" : "auto";
+        if (el.dataset.pe !== pe) {
+          el.dataset.pe = pe;
+          el.style.pointerEvents = pe;
         }
         if (!hidden) {
           const flip = z > flipZ ? " rotateY(180deg)" : "";
@@ -650,9 +658,9 @@ export default function RingGallery({ overlapTop = true }) {
                       href={card.path}
                       style={{ "--world": card.color, "--on": card.on }}
                       aria-label={`${card.title} — ${card.label}`}
-                      onMouseEnter={() => onCardEnter(slot)}
-                      onMouseLeave={() => onCardLeave(slot)}
-                      onMouseMove={(ev) => tiltCard(slot, ev)}
+                      onMouseEnter={CAN_HOVER ? () => onCardEnter(slot) : undefined}
+                      onMouseLeave={CAN_HOVER ? () => onCardLeave(slot) : undefined}
+                      onMouseMove={CAN_HOVER ? (ev) => tiltCard(slot, ev) : undefined}
                       onClick={(ev) => onCardClick(ev, slot)}
                       draggable={false}
                       onDragStart={(ev) => ev.preventDefault()}
@@ -714,8 +722,8 @@ export default function RingGallery({ overlapTop = true }) {
                     href={servicePathFor(CATEGORY_SERVICE[w.cat])}
                     className={`rg-choice${active === w.cat ? " rg-active" : ""}`}
                     style={{ "--world": svc.color, "--on": "#0A0E11" }}
-                    onMouseEnter={() => setFocus(w.cat)}
-                    onMouseLeave={() => setFocus(null)}
+                    onMouseEnter={CAN_HOVER ? () => setFocus(w.cat) : undefined}
+                    onMouseLeave={CAN_HOVER ? () => setFocus(null) : undefined}
                     onFocus={() => setFocus(w.cat)}
                     onBlur={() => setFocus(null)}
                     onClick={(ev) => {

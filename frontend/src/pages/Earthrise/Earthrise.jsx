@@ -104,6 +104,30 @@ export function Earthrise() {
     hoverStateRef.current = { active: false, nx: 0, ny: 0 };
   };
 
+  // First-open screen (index.html): reveal the site once every home picture has loaded and is ready to paint,
+  // so the Earth, sky and moon appear together instead of one by one.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof window.__ctReady !== 'function') return;
+    const imgs = [...root.querySelectorAll('picture img')];
+    const ready = (img) =>
+      new Promise((resolve) => {
+        const decode = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(resolve);
+        if (img.complete && img.naturalWidth) decode();
+        else {
+          img.addEventListener('load', decode, {once: true});
+          img.addEventListener('error', resolve, {once: true});
+        }
+      });
+    let alive = true;
+    Promise.all(imgs.map(ready)).then(() => {
+      if (alive) requestAnimationFrame(() => window.__ctReady?.());
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   // Sync dust + Click FX canvas resolutions.
   useEffect(() => {
     const targets = [dustRef.current, clickCanvasRef.current].filter(Boolean);

@@ -36,4 +36,10 @@ if (!cssLink || cssLink.sheet) {
   setTimeout(mount, 1500);
 }
 
-fetch(`${import.meta.env.VITE_API_URL || ""}/api/health`).catch(() => {});
+// Wake the free Render server (it sleeps when idle) so forms answer fast, but only after the page has loaded,
+// so this request never slows the first screen.
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    fetch('https://clicktot-fron-back.onrender.com/api/health', { mode: 'no-cors' }).catch(() => {});
+  }, 3000);
+});

@@ -43,10 +43,12 @@ export const AboutVideo = forwardRef(function AboutVideo({ visibleRef, style, ..
   useEffect(() => {
     if (activated) return undefined;
     const go = () => setActivated(true);
-    const EVENTS = ["scroll", "wheel", "touchstart", "keydown", "pointerdown"];
+    // a first touch on a phone is not a reason to fetch the clip yet: scrolling is
+    const EVENTS = PERF.coarse ? ["scroll", "keydown"] : ["scroll", "wheel", "touchstart", "keydown", "pointerdown"];
     EVENTS.forEach((e) => window.addEventListener(e, go, { once: true, passive: true }));
     // also start fetching it shortly after the page has settled, so it is ready before About scrolls in
-    const timer = setTimeout(go, PERF.saveData ? 15000 : 600);
+    // phones: start later, so the 2.6 MB clip does not compete with the first pictures on a mobile connection
+    const timer = setTimeout(go, PERF.saveData ? 15000 : PERF.coarse ? 5000 : 600);
     return () => {
       clearTimeout(timer);
       EVENTS.forEach((e) => window.removeEventListener(e, go));
@@ -145,4 +147,4 @@ export const AboutVideo = forwardRef(function AboutVideo({ visibleRef, style, ..
   );
 });
 
-export default AboutVideo;  
+export default AboutVideo;
