@@ -1,7 +1,7 @@
 // Purpose: The three service folders on /service and the services inside each one.
 //   Every service has its own page at /service/<folder>/<slug>. `page` names the existing service page whose content
-//   (rocket story, FAQ, tools) it borrows – see pages/Services/serviceRoutes.js. Swap any `image` for a real
-//   photo of that service whenever you have one – nothing else needs to change.
+//   (rocket story, FAQ, tools) it borrows – see pages/Services/serviceRoutes.js. Each service has its own picture:
+//   public/services/pages/<slug>.webp – replace that file (same name) to change it.
 const P = {
   kinetix: "/projects/project_kinetix_acoustic_1794545105815.webp",
   meridian: "/projects/project_meridian_editorial_1794545107577.webp",
@@ -19,8 +19,8 @@ export const HUB_CATEGORIES = [
     icon: "megaphone",
     blurb: "Rank for the searches and AI answers that bring high-intent buyers to your brand.",
     services: [
-      { slug: "seo", name: "Search Engine Optimization (SEO)", crumb: "SEO", desc: "Rank for the searches that bring buyers.", image: "/cycle/seo.webp", page: "seo" },
-      { slug: "online-reputation-management", name: "Online Reputation Management", desc: "Reviews and search results you can be proud of.", image: "/images/role-seo.webp", page: "marketing" },
+      { slug: "seo", name: "Search Engine Optimization (SEO)", crumb: "SEO", desc: "Rank for the searches that bring buyers.", image: "/services/pages/seo.webp", page: "seo" },
+      { slug: "online-reputation-management", name: "Online Reputation Management", desc: "Reviews and search results you can be proud of.", image: "/services/pages/online-reputation-management.webp", page: "marketing" },
     ],
   },
   {
@@ -33,9 +33,9 @@ export const HUB_CATEGORIES = [
     icon: "megaphone",
     blurb: "Performance ads, WhatsApp flows, and automated email journeys tuned for ROI.",
     services: [
-      { slug: "performance-marketing", name: "Performance Marketing", desc: "Google & Meta ads tuned for cost per lead.", image: "/cycle/performance-ads.webp", page: "marketing" },
-      { slug: "whatsapp-marketing", name: "WhatsApp Marketing", desc: "Broadcasts and chat flows that convert.", image: "/blog/cover-15.webp", page: "marketing" },
-      { slug: "email-marketing", name: "Email Marketing", desc: "Automated journeys that bring customers back.", image: "/services/marketing/step-3.webp", page: "marketing" },
+      { slug: "performance-marketing", name: "Performance Marketing", desc: "Google & Meta ads tuned for cost per lead.", image: "/services/pages/performance-marketing.webp", page: "marketing" },
+      { slug: "whatsapp-marketing", name: "WhatsApp Marketing", desc: "Broadcasts and chat flows that convert.", image: "/services/pages/whatsapp-marketing.webp", page: "marketing" },
+      { slug: "email-marketing", name: "Email Marketing", desc: "Automated journeys that bring customers back.", image: "/services/pages/email-marketing.webp", page: "marketing" },
     ],
   },
   {
@@ -48,10 +48,10 @@ export const HUB_CATEGORIES = [
     icon: "palette",
     blurb: "Social, content, creator campaigns and video production built to compound attention.",
     services: [
-      { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Content and community that keeps you in the feed.", image: "/images/role-social.webp", page: "marketing" },
-      { slug: "content-marketing", name: "Content Marketing", desc: "Blogs, scripts and stories that sell quietly.", image: "/cycle/content.webp", page: "marketing" },
-      { slug: "influencer-marketing", name: "Influencer Marketing", desc: "The right creators, briefed and measured.", image: "/cycle/social-media.webp", page: "marketing" },
-      { slug: "video-production", name: "Video Production", desc: "Ads, reels and explainers, shot and edited.", image: "/services/design/step-1.webp", page: "marketing" },
+      { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Content and community that keeps you in the feed.", image: "/services/pages/social-media-marketing.webp", page: "marketing" },
+      { slug: "content-marketing", name: "Content Marketing", desc: "Blogs, scripts and stories that sell quietly.", image: "/services/pages/content-marketing.webp", page: "marketing" },
+      { slug: "influencer-marketing", name: "Influencer Marketing", desc: "The right creators, briefed and measured.", image: "/services/pages/influencer-marketing.webp", page: "marketing" },
+      { slug: "video-production", name: "Video Production", desc: "Ads, reels and explainers, shot and edited.", image: "/services/pages/video-production.webp", page: "marketing" },
     ],
   },
   {
@@ -64,13 +64,13 @@ export const HUB_CATEGORIES = [
     icon: "palette",
     blurb: "A brand people recognise at a glance – from the logo on day one to every screen, pack and print.",
     services: [
-      { slug: "logo-design", name: "Logo Design", desc: "A mark that works from favicon to billboard.", image: "/services/branding/step-5.webp", page: "branding" },
-      { slug: "graphic-design", name: "Graphic Design", desc: "Posts, banners and campaigns in one visual voice.", image: "/cycle/branding.webp", page: "design" },
-      { slug: "ui-ux-design", name: "UI/UX Design", desc: "Screens that are clear, fast and easy to use.", image: "/images/role-brand-ui.webp", page: "design" },
-      { slug: "packaging-design", name: "Packaging Design", desc: "Packs that win the shelf and the unboxing.", image: P.vespera, page: "design" },
-      { slug: "business-card-design", name: "Business Card Design", desc: "First impressions that fit in a wallet.", image: "/services/design/step-3.webp", page: "branding" },
-      { slug: "brochure-design", name: "Brochure Design", desc: "Print and PDF stories that close the deal.", image: P.meridian, page: "design" },
-      { slug: "corporate-identity-branding", name: "Corporate Identity & Branding", desc: "Colours, type and rules for one consistent brand.", image: "/services/branding/step-1.webp", page: "branding" },
+      { slug: "logo-design", name: "Logo Design", desc: "A mark that works from favicon to billboard.", image: "/services/pages/logo-design.webp", page: "branding" },
+      { slug: "graphic-design", name: "Graphic Design", desc: "Posts, banners and campaigns in one visual voice.", image: "/services/pages/graphic-design.webp", page: "design" },
+      { slug: "ui-ux-design", name: "UI/UX Design", desc: "Screens that are clear, fast and easy to use.", image: "/services/pages/ui-ux-design.webp", page: "design" },
+      { slug: "packaging-design", name: "Packaging Design", desc: "Packs that win the shelf and the unboxing.", image: "/services/pages/packaging-design.webp", page: "design" },
+      { slug: "business-card-design", name: "Business Card Design", desc: "First impressions that fit in a wallet.", image: "/services/pages/business-card-design.webp", page: "branding" },
+      { slug: "brochure-design", name: "Brochure Design", desc: "Print and PDF stories that close the deal.", image: "/services/pages/brochure-design.webp", page: "design" },
+      { slug: "corporate-identity-branding", name: "Corporate Identity & Branding", desc: "Colours, type and rules for one consistent brand.", image: "/services/pages/corporate-identity-branding.webp", page: "branding" },
     ],
   },
   {
@@ -83,10 +83,10 @@ export const HUB_CATEGORIES = [
     icon: "code",
     blurb: "Fast, secure, search-ready builds – websites, online stores, web apps and mobile apps.",
     services: [
-      { slug: "website-development", name: "Website Development", desc: "Fast, SEO-ready sites built to convert.", image: "/cycle/webdesign.webp", page: "webdevelopment" },
-      { slug: "ecommerce-website-development", name: "E-commerce Website Development", desc: "Online stores with smooth checkout.", image: "/services/webdevelopment/step-6.webp", page: "webdevelopment" },
-      { slug: "web-application-development", name: "Web Application Development", desc: "Dashboards, portals and custom tools.", image: "/images/role-web-dev.webp", page: "webdevelopment" },
-      { slug: "app-development", name: "App Development", desc: "iOS and Android apps your customers keep.", image: "/services/webdevelopment/step-4.webp", page: "webdevelopment" },
+      { slug: "website-development", name: "Website Development", desc: "Fast, SEO-ready sites built to convert.", image: "/services/pages/website-development.webp", page: "webdevelopment" },
+      { slug: "ecommerce-website-development", name: "E-commerce Website Development", desc: "Online stores with smooth checkout.", image: "/services/pages/ecommerce-website-development.webp", page: "webdevelopment" },
+      { slug: "web-application-development", name: "Web Application Development", desc: "Dashboards, portals and custom tools.", image: "/services/pages/web-application-development.webp", page: "webdevelopment" },
+      { slug: "app-development", name: "App Development", desc: "iOS and Android apps your customers keep.", image: "/services/pages/app-development.webp", page: "webdevelopment" },
     ],
   },
 ].map((c) => ({

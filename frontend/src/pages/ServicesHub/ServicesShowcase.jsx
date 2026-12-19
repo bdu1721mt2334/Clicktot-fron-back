@@ -17,12 +17,13 @@ import { HUB_CLIENTS } from "./hubClients";
 import "./ServicesShowcase.css";
 
 // one picture per category, same order as HUB_CATEGORIES (SEO · PPC · Content · Brand · Websites)
+// the 5 folder cards on /service, in order – replace a file in public/services/categories (same name) to change it
 const CARD_IMAGES = [
-  "/cycle/seo.webp",
-  "/cycle/performance-ads.webp",
-  "/cycle/content.webp",
-  "/cycle/branding.webp",
-  "/cycle/webdesign.webp",
+  "/services/categories/seo-aeo.webp",
+  "/services/categories/predictive-ppc.webp",
+  "/services/categories/content-engine.webp",
+  "/services/categories/brand-systems.webp",
+  "/services/categories/ai-websites.webp",
 ];
 
 const N = HUB_CATEGORIES.length;
