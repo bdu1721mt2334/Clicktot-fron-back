@@ -25,6 +25,8 @@ export interface TiltCardProps {
   onClick?: () => void;
   className?: string;
   children?: ReactNode;
+  /** first cards on screen: load the photo straight away, not lazily */
+  priority?: boolean;
 }
 
 export function TiltCard({
@@ -38,6 +40,7 @@ export function TiltCard({
   onClick,
   className,
   children,
+  priority = false,
 }: TiltCardProps) {
   const el = useRef<HTMLButtonElement>(null);
   const [ok, setOk] = useState(true);
@@ -89,7 +92,8 @@ export function TiltCard({
               alt={alt}
               draggable={false}
               decoding="async"
-              loading="lazy"
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : "auto"}
               onError={() => setOk(false)}
             />
           ) : null}

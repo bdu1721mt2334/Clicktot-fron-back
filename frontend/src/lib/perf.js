@@ -16,9 +16,13 @@ const memory = Number(nav.deviceMemory) || 0; // Chromium only (0 = unknown)
 const cores = Number(nav.hardwareConcurrency) || 0;
 const coarse = hasWindow && !!window.matchMedia?.("(pointer: coarse)").matches;
 const saveData = !!conn.saveData;
+// iPhone / iPad (iPadOS reports as a Mac with touch): Safari hides real CPU/RAM numbers, but these are fast devices
+const ios =
+  hasWindow && (/iPhone|iPad|iPod/.test(nav.userAgent || "") || (/Macintosh/.test(nav.userAgent || "") && (nav.maxTouchPoints || 0) > 1));
 
 function detectTier() {
   if (saveData) return "low";
+  if (ios) return "mid";
   if (memory && memory <= 4) return "low";
   if (cores && cores <= 4) return "low";
   if (coarse || (cores && cores <= 6)) return "mid";
@@ -27,8 +31,8 @@ function detectTier() {
 
 const SETTINGS = {
   //        canvas2d dpr | webgl dpr | webgl AA | particles | 3D frame cap (ms between renders)
-  low: { dpr2d: 1, dprGL: 1, antialias: false, particles: 0.45, frameMs: 33 },
-  mid: { dpr2d: 1, dprGL: 1.25, antialias: false, particles: 0.7, frameMs: 0 },
+  low: { dpr2d: 1.25, dprGL: 1.5, antialias: false, particles: 0.45, frameMs: 33 },
+  mid: { dpr2d: 2, dprGL: 2, antialias: false, particles: 0.7, frameMs: 0 },
   high: { dpr2d: 1.5, dprGL: 1.5, antialias: true, particles: 1, frameMs: 0 },
 };
 

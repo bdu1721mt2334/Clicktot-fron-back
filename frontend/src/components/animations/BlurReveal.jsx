@@ -23,7 +23,14 @@ export default function BlurReveal({
   const reduceMotion = usePrefersReducedMotion();
   const inView = useInView(ref, { once, margin: "0px 0px -12% 0px" });
   const shown = reduceMotion || inView;
-  const step = stagger ?? (by === "char" ? 0.035 : 0.05);
+  // phones: quick, near-simultaneous fade so text never leaves a page looking empty on a slow phone
+  const phone = PERF.coarse;
+  const step = phone ? 0.012 : stagger ?? (by === "char" ? 0.035 : 0.05);
+  if (phone) {
+    duration = Math.min(duration, 0.45);
+    delay = Math.min(delay, 0.1);
+    y = Math.min(y, 8);
+  }
   // words between ** and ** are shown in bold
   const plain = String(text).replace(/\*\*/g, "");
   let bold = false;

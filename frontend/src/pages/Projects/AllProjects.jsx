@@ -56,6 +56,7 @@ function WorkCard({ item, index, onOpen, ref }) {
         onClick={() => onOpen(item)}
         fallbackBackground={`radial-gradient(circle at 35% 30%, ${item.glowColor}, ${item.washColor})`}
         className="group"
+        priority={index < 2}
       >
         <span className="absolute left-4 top-4 rounded-full bg-black/45 px-3 py-1 text-[13px] font-medium text-white/90 backdrop-blur-md">
           {item.category}

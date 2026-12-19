@@ -20,7 +20,8 @@ const BRAND_LETTERS = ['C', 'l', 'i', 'c', 'k'];
 
 const ORDER = ['sky', 'earth', 'moonscape', 'frame', 'astronaut', 'ground'];
 
-const FIT = 'absolute inset-0 size-full object-cover object-[58%_50%] md:object-center';
+// phone pictures (/layers/m) are already cut around the part a phone shows, so both are centred
+const FIT = 'absolute inset-0 size-full object-cover object-center';
 
 export function Earthrise() {
   const rootRef = useRef(null);
@@ -379,7 +380,7 @@ export function Earthrise() {
     >
       <picture>
         <source media="(max-width: 767px)" srcSet={`/layers/m/${name}.webp`} />
-        <img src={`/layers/d/${name}.webp`} alt="" aria-hidden="true" className={FIT} decoding="async" fetchPriority={name === 'sky' ? 'high' : 'auto'} />
+        <img src={`/layers/d/${name}.webp`} alt="" aria-hidden="true" className={FIT} decoding="async" fetchPriority={name === 'sky' || name === 'moonscape' ? 'high' : 'auto'} />
       </picture>
       {name === 'ground' && <div className="absolute inset-x-0 top-full h-[110vh] bg-black" />}
     </div>

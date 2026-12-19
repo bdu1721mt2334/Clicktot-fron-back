@@ -1,4 +1,11 @@
 /* Purpose: Implement the ContactSpotlight components module, keeping this responsibility separate for maintainability. */
+/* the section sits above the FAQ: on phones the FAQ chat scrolled over it and hid the falling "i" (Contact Us) button */
+.contact-spotlight {
+  position: relative;
+  z-index: 5;
+  isolation: isolate;
+}
+
 /* Contact Spotlight: Key Facts palette (white -> #D2D2D2, ink #434343).
    White at the top continues the FAQ above, #D2D2D2 at the bottom continues into the footer. */
 .contact-spotlight .spotlight {
