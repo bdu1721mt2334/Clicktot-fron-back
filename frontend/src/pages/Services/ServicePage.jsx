@@ -296,7 +296,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
               {/* ── hero ── */}
               <section className={`svc-hero pt-0`}>
                 {/* text on the left, the service picture in the free space on the right */}
-                <div className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+                <div className="grid items-start gap-4 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)]">
                   <div data-rk-text className="min-w-0">
 
                     <h1

@@ -142,7 +142,8 @@ export default function ServiceOverlay({ service, onClose, onNavigate, backToHub
 
   const toServices = { label: "Services", onClick: () => navigate("/service") };
   // a service with its own headline shows a short path (Home / Services): its name is on the picture
-  const crumbs = current?.own ? [HOME, { ...toServices, link: true }] : [HOME, toServices, { label: current?.crumb || current?.name || "" }];
+  // every service page: Home / Services / <service name> (the last one is this page)
+  const crumbs = [HOME, toServices, { label: current?.crumb || current?.name || "" }];
 
   return (
     <>

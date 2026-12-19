@@ -370,12 +370,13 @@ html[data-site-theme="dark"] .rk-cue-t small {
     padding-top: 7.25rem !important;
   }
   [data-rk-image] {
-    max-width: 335px;
+    max-width: 460px;
     width: 100%;
     justify-self: end;
   }
+  /* a wider picture box: fills the space beside the text and shows more of the photo */
   [data-rk-image] > div {
-    aspect-ratio: 1 / 1.06 !important;
+    aspect-ratio: 6 / 5 !important;
   }
   .hi-seal {
     width: 94px;

@@ -135,7 +135,7 @@ export default function HeroImage({ service }) {
       <motion.div
         ref={boxRef}
         // while the picture is still flying in, this frame stays invisible (no empty grey box)
-        className={`relative w-full overflow-hidden rounded-[28px] aspect-[16/10] lg:aspect-[4/5] ${landed ? "border border-black/10 bg-[#e4e4e0]" : ""}`}
+        className={`relative w-full overflow-hidden rounded-[28px] aspect-[16/10] lg:aspect-[6/5] ${landed ? "border border-black/10 bg-[#e4e4e0]" : ""}`}
         style={{ boxShadow: landed ? `0 40px 80px -40px ${service.color}` : "none" }}
         // without a flight the picture simply eases in with the text
         initial={flying ? false : { opacity: 0, y: 24, scale: 0.97, filter: "blur(10px)" }}
