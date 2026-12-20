@@ -1,5 +1,6 @@
 // Purpose: Implement the ServicePage pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { motion } from "motion/react";
 import { Check, Plus } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
@@ -26,7 +27,8 @@ import { attachTextFade } from "@/hooks/useTextFade";
 const EASE = [0.22, 1, 0.36, 1];
 
 const rise = (delay = 0) => ({
-  initial: { opacity: 0, y: 26, filter: "blur(8px)" },
+  // phones: no waiting for "in view" (that could leave the page blank) – shown at once
+  initial: PHONE_STILL ? false : { opacity: 0, y: 26, filter: "blur(8px)" },
   whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
   viewport: { once: true, margin: "0px 0px -8% 0px" },
   transition: { duration: 0.8, ease: EASE, delay },
@@ -34,7 +36,7 @@ const rise = (delay = 0) => ({
 
 /* columns that slide in from a side (dir -1 = left, 1 = right); children stagger in */
 const fromSide = (dir) => ({
-  initial: "hide",
+  initial: PHONE_STILL ? false : "hide",
   whileInView: "show",
   viewport: { once: false, amount: 0.25 },
   variants: {
@@ -525,7 +527,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
             </h2>
             <motion.div
               className={`mt-4 sm:mt-6 border-t ${isDark ? "border-white/12" : "border-black/10"}`}
-              initial="hide"
+              initial={PHONE_STILL ? false : "hide"}
               whileInView="show"
               viewport={{ once: true, amount: 0.2 }}
               variants={{

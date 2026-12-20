@@ -206,7 +206,7 @@ function Row({ post, flip, n, onOpen }) {
   return (
     <motion.article
       className={`bl-row ${flip ? "is-flip" : ""}`}
-      initial="hide"
+      initial={PHONE_STILL ? false : "hide"}
       whileInView="show"
       viewport={{ once: true, amount: 0.2 }}
       variants={{ show: { transition: { staggerChildren: 0.09 } } }}
@@ -403,7 +403,7 @@ export default function BlogPage({ scrollRef, onBeforeOpen }) {
   };
 
   const fadeHead = {
-    initial: { opacity: 0, y: 40, filter: "blur(10px)" },
+    initial: PHONE_STILL ? false : { opacity: 0, y: 40, filter: "blur(10px)" },
     whileInView: { opacity: 1, y: 0, filter: "blur(0px)" },
     viewport: { once: true, amount: 0.6 },
     transition: { duration: 0.9, ease: EASE },

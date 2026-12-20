@@ -9,6 +9,7 @@
 //   The flying cards live in one absolutely-positioned layer that covers the whole section: their start (stack) and end
 //   (grid slot) positions are measured from placeholder elements, so the landing is pixel-exact at any screen size.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate, setNavRect } from "@/lib/router";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
@@ -220,7 +221,8 @@ export default function ServicesShowcase({ category = null }) {
   useEffect(() => {
     const rows = rowRefs.current.filter(Boolean);
     if (!rows.length) return undefined;
-    if (typeof IntersectionObserver === "undefined") {
+    // phones / tablets: rows are shown at once (waiting for the "in view" signal left them blank on a busy phone)
+    if (typeof IntersectionObserver === "undefined" || PHONE_STILL) {
       rows.forEach((r) => r.classList.add("is-in"));
       return undefined;
     }
