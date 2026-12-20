@@ -136,7 +136,8 @@ function Reveal({ as: Tag = "div", delay = 0, className = "", children, ...rest 
   const ref = useRef(null);
   // phones: fade out on leaving and in again on return
   const phone = typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches;
-  const on = useInView(ref, { once: !phone, amount: 0.15, margin: "0px 0px -6% 0px" });
+  const seen = useInView(ref, { once: !phone, amount: 0.15, margin: "0px 0px -6% 0px" });
+  const on = seen || PERF.coarse; // phones/tablets: shown at once (never left hidden waiting for a signal)
   return (
     <Tag ref={ref} className={`abx-rv ${on ? "abx-in" : ""} ${className}`} style={{ "--d": `${delay}s` }} {...rest}>
       {children}
@@ -435,7 +436,7 @@ const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 function Stat({ cls, delay = 0, children }) {
   const ref = useRef(null);
-  const on = useInView(ref, { once: true, amount: 0.4 }) || CALM;
+  const on = useInView(ref, { once: true, amount: 0.4 }) || CALM || PERF.coarse;
   return (
     <li
       ref={ref}

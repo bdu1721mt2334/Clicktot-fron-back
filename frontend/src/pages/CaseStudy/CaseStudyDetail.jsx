@@ -4,6 +4,7 @@
 //   fades up as it scrolls in (attachTextFade on the overlay, the site's own text fade).
 //   Opened directly (no click), the page simply fades in.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
@@ -103,7 +104,7 @@ export default function CaseStudyDetail({ item, scrollRef }) {
             <motion.span
               key={`${w}-${i}`}
               className="csd-word"
-              initial={{ opacity: 0, y: 26, filter: "blur(10px)" }}
+              initial={PHONE_STILL ? false : { opacity: 0, y: 26, filter: "blur(10px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: d0 + 0.1 + i * 0.045, duration: 0.85, ease: EASE } }}
             >
               {w}

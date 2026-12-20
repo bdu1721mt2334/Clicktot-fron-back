@@ -474,6 +474,9 @@ html[data-site-theme="light"] .ab .abx-stat:hover { border-color: rgba(0, 116, 2
 
 /* ───────── off-screen parts rest: their endless loops only run while they can be seen ───────── */
 .ab .abx-rest, .ab .abx-rest *, .ab .abx-rest *::before, .ab .abx-rest *::after { animation-play-state: paused !important; }
+/* …but the hero's one-time entrance (headline, intro, button, tag) always plays: paused at its first frame it
+   stayed invisible (an empty About page on iPhone) */
+.ab .abx-hero.abx-rest .abx-hero-in, .ab .abx-hero.abx-rest .abx-hero-in *, .ab .abx-hero.abx-rest .abx-photo-tag { animation-play-state: running !important; }
 
 /* ───────── phones / tablets / low-end devices: drop the effects that repaint big areas every frame ───────── */
 html[data-touch] .ab .abx-hero-svg image,

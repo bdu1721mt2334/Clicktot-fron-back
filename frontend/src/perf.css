@@ -202,3 +202,6 @@ html[data-perf="low"] .click-chrome-glyph {
 html[data-touch] .click-chrome-glyph {
   filter: none !important;
 }
+
+/* phones: BlurReveal text fades in by itself (no JavaScript timing), so it can never stay invisible */
+@keyframes ctBrIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }

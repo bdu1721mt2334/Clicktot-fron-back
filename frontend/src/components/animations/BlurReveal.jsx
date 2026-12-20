@@ -22,7 +22,9 @@ export default function BlurReveal({
   const ref = useRef(null);
   const reduceMotion = usePrefersReducedMotion();
   const inView = useInView(ref, { once, margin: "0px 0px -12% 0px" });
-  const shown = reduceMotion || inView;
+  // phones: no waiting for "in view" (on a busy phone that left whole pages blank for seconds) –
+  // a short CSS fade starts the moment the text exists and runs even while the phone is busy
+  const shown = reduceMotion || inView || PERF.coarse;
   // phones: quick, near-simultaneous fade so text never leaves a page looking empty on a slow phone
   const phone = PERF.coarse;
   const step = phone ? 0.012 : stagger ?? (by === "char" ? 0.035 : 0.05);
@@ -46,7 +48,10 @@ export default function BlurReveal({
       <span
         key={key}
         aria-hidden="true"
-        style={{
+        style={PERF.coarse ? {
+          display: "inline-block",
+          animation: reduceMotion ? "none" : `ctBrIn .35s ${EASE} ${Math.min(d, 0.15)}s both`,
+        } : {
           display: "inline-block",
           opacity: shown ? 1 : 0,
           filter: shown || !safeBlur ? "none" : `blur(${safeBlur}px)`,

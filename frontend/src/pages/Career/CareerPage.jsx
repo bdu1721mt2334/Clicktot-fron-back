@@ -2,6 +2,7 @@
 //   Theme aware (dark / light). Opening a role goes through onOpenRole so the overlay can run the
 //   "image flies to the top" transition; falls back to a plain navigate if no handler is passed.
 import { motion } from "motion/react";
+import { PHONE_STILL } from "@/lib/perf";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import BlurReveal from "@/components/animations/BlurReveal";
 import { navigate } from "@/lib/router";
@@ -24,7 +25,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
       <section className="relative mx-auto max-w-6xl px-5 pt-32 pb-12 sm:px-8 sm:pt-36">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <motion.span
-            initial={{ opacity: 0, y: 10 }}
+            initial={PHONE_STILL ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="ct-chip ct-accent-ink inline-flex items-center rounded-full px-4 py-1.5 text-[13px] font-medium uppercase tracking-[0.14em]"
@@ -46,7 +47,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
           </p>
 
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={PHONE_STILL ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 flex justify-center"
@@ -64,7 +65,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
 
         {/* Hero Image Frame */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.97, y: 20 }}
+          initial={PHONE_STILL ? false : { opacity: 0, scale: 0.97, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="ct-frame relative overflow-hidden rounded-3xl shadow-2xl"

@@ -3,6 +3,7 @@
 //   The page frame is already here, the image lands in it, then the role text fades in.
 //   Back buttons: "Back to All Careers" (top) and "Back to role details" (inside the form).
 import { useEffect, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { getTurnstileToken } from "@/lib/turnstile";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -241,7 +242,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
           {showForm && (
             <motion.div
               id="career-apply-form"
-              initial={{ opacity: 0, y: 20 }}
+              initial={PHONE_STILL ? false : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.4, ease: EASE }}

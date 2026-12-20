@@ -1,5 +1,6 @@
 // Purpose: Implement the AllProjects pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
@@ -38,7 +39,7 @@ function WorkCard({ item, index, onOpen, ref }) {
     <motion.li
       ref={ref}
       layout
-      initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+      initial={PHONE_STILL ? false : { opacity: 0, y: 28, filter: "blur(8px)" }}
       animate={{
         opacity: 1,
         y: 0,
@@ -165,7 +166,7 @@ function ProjectsPageContent({ onClose, onOpenProject, selected, onCloseProject,
             className="pj-filters"
             data-dark={isDark ? "1" : "0"}
             aria-label="Filter projects by category"
-            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+            initial={PHONE_STILL ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE, delay: 0.9 } }}
           >
             <div className="pj-tab-row" role="tablist">

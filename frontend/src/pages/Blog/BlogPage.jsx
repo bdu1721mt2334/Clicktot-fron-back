@@ -6,6 +6,7 @@
 //   3. CTA     – talk to our experts.
 //   Clicking any post opens it HERE at /blog/<slug> (no redirect) – its cover flies into the article hero.
 import { useCallback, useEffect, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { motion } from "motion/react";
 import { ArrowUpRight, ArrowLeft, ArrowRight, ArrowDown, Search, CalendarDays, Clock, X } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
@@ -37,7 +38,7 @@ function SearchBar({ value, onChange, onSubmit }) {
         e.preventDefault();
         onSubmit();
       }}
-      initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
+      initial={PHONE_STILL ? false : { opacity: 0, y: 16, filter: "blur(8px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.55, duration: 0.9, ease: EASE } }}
     >
       <span className="bl-search-ico">
@@ -157,7 +158,7 @@ function Ring({ posts, scrollRef, onOpen }) {
     <motion.div
       ref={stageRef}
       className="bl-ring-stage"
-      initial={{ opacity: 0, y: 60 }}
+      initial={PHONE_STILL ? false : { opacity: 0, y: 60 }}
       animate={{ opacity: 1, y: 0, transition: { delay: 0.75, duration: 1.2, ease: EASE } }}
       onMouseEnter={() => (hover.current = true)}
       onMouseLeave={() => (hover.current = false)}
@@ -412,20 +413,20 @@ export default function BlogPage({ scrollRef, onBeforeOpen }) {
     <div className="bl">
       <section className="bl-hero" aria-labelledby="bl-title">
         <div className="bl-hero-glow" aria-hidden="true" />
-        <motion.p className="bl-pill" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.7, ease: EASE } }}>
+        <motion.p className="bl-pill" initial={PHONE_STILL ? false : { opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0, transition: { delay: 0.15, duration: 0.7, ease: EASE } }}>
           Clicktots Journal
         </motion.p>
         <h1 id="bl-title" className="bl-h1">
-          <motion.span className="bl-h1-a" initial={{ opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.2, duration: 1, ease: EASE } }}>
+          <motion.span className="bl-h1-a" initial={PHONE_STILL ? false : { opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.2, duration: 1, ease: EASE } }}>
             Fresh ideas for growth.
           </motion.span>
-          <motion.span className="bl-h1-b bl-serif" initial={{ opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.38, duration: 1, ease: EASE } }}>
+          <motion.span className="bl-h1-b bl-serif" initial={PHONE_STILL ? false : { opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.38, duration: 1, ease: EASE } }}>
             Straight from our team.
           </motion.span>
         </h1>
         <SearchBar value={query} onChange={onSearch} onSubmit={scrollToList} />
         <Ring posts={RING_POSTS} scrollRef={scrollRef} onOpen={onOpen} />
-        <motion.div className="bl-cue" initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.6, duration: 0.8 } }} aria-hidden="true">
+        <motion.div className="bl-cue" initial={PHONE_STILL ? false : { opacity: 0 }} animate={{ opacity: 1, transition: { delay: 1.6, duration: 0.8 } }} aria-hidden="true">
           <span className="bl-cue-mouse">
             <i />
           </span>

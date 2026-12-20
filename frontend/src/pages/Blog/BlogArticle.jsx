@@ -5,6 +5,7 @@
 //     key takeaways, then the previous / next posts (their covers fly too).
 //   - Reading-progress bar at the top. "All articles" (or Esc) goes back to the list.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { PHONE_STILL } from "@/lib/perf";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { ArrowUpRight, CalendarDays, Clock, Check } from "lucide-react";
@@ -117,7 +118,7 @@ export default function BlogArticle({ post, scrollRef }) {
 
       {/* hero */}
       <header className="ba-hero">
-        <motion.p className="bl-row-meta ba-meta" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { delay: delayBase, duration: 0.7, ease: EASE } }}>
+        <motion.p className="bl-row-meta ba-meta" initial={PHONE_STILL ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0, transition: { delay: delayBase, duration: 0.7, ease: EASE } }}>
           <span className="bl-chip">{post.tag}</span>
           <span className="bl-row-date">
             <CalendarDays size={13} /> {formatDate(post.date)}
@@ -131,14 +132,14 @@ export default function BlogArticle({ post, scrollRef }) {
             <motion.span
               key={`${w}-${i}`}
               className="ba-word"
-              initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
+              initial={PHONE_STILL ? false : { opacity: 0, y: 24, filter: "blur(10px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: delayBase + 0.1 + i * 0.04, duration: 0.8, ease: EASE } }}
             >
               {w}
             </motion.span>
           ))}
         </h1>
-        <motion.p className="ba-lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, transition: { delay: delayBase + 0.35, duration: 0.8, ease: EASE } }}>
+        <motion.p className="ba-lede" initial={PHONE_STILL ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, transition: { delay: delayBase + 0.35, duration: 0.8, ease: EASE } }}>
           {post.summary}
         </motion.p>
 
@@ -168,7 +169,7 @@ export default function BlogArticle({ post, scrollRef }) {
               key={s.h}
               data-sec
               className="ba-sec"
-              initial={{ opacity: 0, y: 40, filter: "blur(8px)" }}
+              initial={PHONE_STILL ? false : { opacity: 0, y: 40, filter: "blur(8px)" }}
               whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.9, ease: EASE }}
@@ -185,7 +186,7 @@ export default function BlogArticle({ post, scrollRef }) {
           {post.takeaways?.length > 0 && (
             <motion.section
               className="ba-take"
-              initial={{ opacity: 0, y: 40, scale: 0.97 }}
+              initial={PHONE_STILL ? false : { opacity: 0, y: 40, scale: 0.97 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.9, ease: EASE }}

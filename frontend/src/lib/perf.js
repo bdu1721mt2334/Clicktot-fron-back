@@ -102,3 +102,7 @@ if (hasWindow && PERF.tier !== "low") {
   window.addEventListener("scroll", wake, { passive: true });
   window.addEventListener("touchmove", wake, { passive: true });
 }
+
+/** Phones and tablets: inner-page text and cards are shown at once instead of fading in after a delay.
+ *  (On a busy phone those JavaScript fade-ins could leave a page looking empty for seconds.) */
+export const PHONE_STILL = PERF.coarse;

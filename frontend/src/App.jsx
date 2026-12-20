@@ -276,7 +276,16 @@ function HomePage() {
         loaders.hub,
         loaders.service,
       ];
-      setTimeout(() => order.reduce((p, load) => p.then(() => load().catch(() => {})), Promise.resolve()), delay);
+      // one page at a time, each only when the phone is free (never while a page is opening and loading its
+      // pictures), so the fetching ahead never slows the page the visitor is looking at
+      const whenFree = () =>
+        new Promise((r) =>
+          window.requestIdleCallback ? window.requestIdleCallback(() => r(), { timeout: 2500 }) : setTimeout(r, 500)
+        );
+      setTimeout(
+        () => order.reduce((p, load) => p.then(whenFree).then(() => load().catch(() => {})), Promise.resolve()),
+        delay
+      );
     };
     const onFirst = () => idle(() => warmNow(800));
     EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }));
