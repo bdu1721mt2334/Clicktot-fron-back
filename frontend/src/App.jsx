@@ -9,6 +9,7 @@ import ScrollTop from "@/components/ScrollTop/ScrollTop";
 import ScrollRail from "@/components/ScrollRail/ScrollRail";
 import { startScroll, scrollToTarget, jumpTo } from "@/lib/scroll";
 import PageLoading from "@/components/PageLoading/PageLoading";
+import PageCurtain from "@/components/PageCurtain/PageCurtain";
 import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
 import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
 import { findHubCategory } from "@/pages/ServicesHub/servicesHubData";
@@ -404,6 +405,9 @@ function HomePage() {
 
       {/* Day / Dark mode switch: one fixed button, same place on every page */}
       {/* the day / night switch lives in the navbar row (last item) on every screen size */}
+
+      {/* page change: logo curtain until the next page and its first pictures are ready */}
+      <PageCurtain />
 
       {/* Back-to-top: progress ring + arrow, same on every page */}
       <ScrollTop />
