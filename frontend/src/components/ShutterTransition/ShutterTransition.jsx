@@ -1,5 +1,6 @@
 // Purpose: Implement the ShutterTransition components module, keeping this responsibility separate for maintainability.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import PageLoading from "@/components/PageLoading/PageLoading";
 import { motion, useScroll, useTransform, useMotionValueEvent } from "motion/react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { renderCaption, ABOUT_CTA } from "@/pages/About/AboutReveal";
@@ -207,7 +208,7 @@ export default function ShutterTransition({ color = "#D2D2D2" }) {
       </motion.div>
 
       {aboutEver && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <AboutClicktots
             open={aboutOpen}
             originRect={originRect}

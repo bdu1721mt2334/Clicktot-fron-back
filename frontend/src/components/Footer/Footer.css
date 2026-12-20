@@ -50,7 +50,12 @@
 }
 /* the picture is only requested once the footer is near (Footer.jsx adds .is-near); phones get the lighter file */
 .ft-moon.is-near { background-image: url("/layers/d/moonscape.webp"); }
-@media (max-width: 767px) { .ft-moon.is-near { background-image: url("/layers/m/moonscape.webp"); } }
+.ft-moon.is-near { background-image: image-set(url("/layers/d/moonscape.avif") type("image/avif"), url("/layers/d/moonscape.webp") type("image/webp")); }
+@media (max-width: 767px) {
+  .ft-moon.is-near { background-image: url("/layers/m/moonscape.webp"); }
+  /* phones that read AVIF reuse the hero's moon file (already downloaded) */
+  .ft-moon.is-near { background-image: image-set(url("/layers/m/moonscape.avif") type("image/avif"), url("/layers/m/moonscape.webp") type("image/webp")); }
+}
 .ft-mist {
   position: absolute; left: 0; right: 0; bottom: 0; height: 22%;
   background: linear-gradient(to top, rgba(5, 7, 12, 0.7) 0%, rgba(5, 7, 12, 0.25) 50%, rgba(5, 7, 12, 0) 100%);

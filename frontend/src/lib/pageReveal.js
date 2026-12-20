@@ -45,7 +45,7 @@ export function afterHandoff(done) {
   let t = 0;
   const check = () => {
     const waited = performance.now() - t0;
-    if (waited >= HOLD_MS && (opening === 0 || waited > 4000)) done();
+    if (waited >= HOLD_MS && (opening === 0 || waited > 1800)) done();
     else t = setTimeout(check, waited < HOLD_MS ? HOLD_MS - waited : 80);
   };
   t = setTimeout(check, HOLD_MS);

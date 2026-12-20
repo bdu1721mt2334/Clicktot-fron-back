@@ -8,6 +8,7 @@ import useSiteTheme from "@/hooks/useSiteTheme";
 import ScrollTop from "@/components/ScrollTop/ScrollTop";
 import ScrollRail from "@/components/ScrollRail/ScrollRail";
 import { startScroll, scrollToTarget, jumpTo } from "@/lib/scroll";
+import PageLoading from "@/components/PageLoading/PageLoading";
 import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
 import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
 import { findHubCategory } from "@/pages/ServicesHub/servicesHubData";
@@ -253,27 +254,41 @@ function HomePage() {
   const hubMounted = useEverOpen(hubOpen);
   const contactMounted = useEverOpen(contactOpen);
 
-  // Warm inner-page chunks only after first user interaction
+  // Fetch every inner page ahead of time (see below)
   useEffect(() => {
     const EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const warm = () => {
-      EVENTS.forEach((e) => window.removeEventListener(e, warm));
-      setTimeout(() => idle(() => Object.values(loaders).forEach((load) => load())), 5000);
-    };
-    EVENTS.forEach((e) => window.addEventListener(e, warm, { passive: true }));
-    // menu opened: fetch the pages right away (one after another), so the chosen page opens without waiting
+    // Every page's code is fetched ahead, one after another, so a tap in the menu opens the page at once
+    // (on a phone network, waiting for a page's code after the tap looked like the site was stuck).
+    // Starts 3.5 s after the page has loaded, at the first touch / scroll, or the moment the menu opens.
     let warmed = false;
-    const warmNow = () => {
+    const warmNow = (delay = 0) => {
       if (warmed) return;
       warmed = true;
-      // after the menu's own opening animation; small pages first
-      setTimeout(() => ["blog", "case", "career", "contact", "hub", "service"]
-        .reduce((p, k) => p.then(() => loaders[k]().catch(() => {})), Promise.resolve()), 450);
+      EVENTS.forEach((e) => window.removeEventListener(e, onFirst));
+      const order = [
+        loaders.blog,
+        loaders.case,
+        loaders.career,
+        loaders.contact,
+        loadHomeRest, // the home sections (About and Projects live there)
+        () => import("@/pages/About/AboutClicktots"),
+        () => import("@/pages/Projects/AllProjects"),
+        loaders.hub,
+        loaders.service,
+      ];
+      setTimeout(() => order.reduce((p, load) => p.then(() => load().catch(() => {})), Promise.resolve()), delay);
     };
-    window.addEventListener("clicktots:warm-pages", warmNow);
+    const onFirst = () => idle(() => warmNow(800));
+    EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }));
+    const onMenu = () => warmNow(450); // after the menu's own opening animation
+    window.addEventListener("clicktots:warm-pages", onMenu);
+    const onLoad = () => setTimeout(() => idle(() => warmNow()), 3500);
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
     return () => {
-      EVENTS.forEach((e) => window.removeEventListener(e, warm));
-      window.removeEventListener("clicktots:warm-pages", warmNow);
+      EVENTS.forEach((e) => window.removeEventListener(e, onFirst));
+      window.removeEventListener("clicktots:warm-pages", onMenu);
+      window.removeEventListener("load", onLoad);
     };
   }, []);
 
@@ -393,7 +408,13 @@ function HomePage() {
 
       {showRest ? (
         <Suspense
-          fallback={<div aria-hidden="true" style={{ height: spacerH, pointerEvents: "none" }} />}
+          fallback={
+            <>
+              <div aria-hidden="true" style={{ height: spacerH, pointerEvents: "none" }} />
+              {/* About / Projects tapped before the home sections' code arrived: show it is loading */}
+              {pathname !== "/" && <PageLoading />}
+            </>
+          }
         >
           <HomeRest reduced={reduced} theme={theme} />
         </Suspense>
@@ -403,22 +424,22 @@ function HomePage() {
       </div>
 
       {serviceMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <ServiceOverlay service={service} onClose={closeService} onNavigate={openService} backToHub={serviceBackToHub} />
         </Suspense>
       )}
       {blogMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <BlogOverlay open={blogOpen} slug={routeSlug} onClose={closeOverlay} />
         </Suspense>
       )}
       {careerMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <CareerOverlay open={careerOpen} slug={routeSlug} onClose={closeOverlay} />
         </Suspense>
       )}
       {hubMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <ServicesHubOverlay
             open={hubOpen}
             slug={hubRoute ? hubCat : lastHubCat.current}
@@ -428,12 +449,12 @@ function HomePage() {
         </Suspense>
       )}
       {contactMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <ContactOverlay open={contactOpen} onClose={closeOverlay} />
         </Suspense>
       )}
       {caseMounted && (
-        <Suspense fallback={null}>
+        <Suspense fallback={<PageLoading />}>
           <CaseStudyOverlay open={caseStudyOpen} slug={routeSlug} onClose={closeOverlay} />
         </Suspense>
       )}

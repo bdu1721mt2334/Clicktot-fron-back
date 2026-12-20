@@ -29,7 +29,14 @@ export function useShutterStage(open, _barCount, onEscape) {
   useEffect(() => {
     if (stage !== "opening") return undefined;
     markOpening(true);
-    return () => markOpening(false);
+    // safety net: if the opening animation's "finished" signal never arrives (the page was re-opened while it
+    // was still on screen, or the phone skipped frames), it still counts as open after a moment – otherwise
+    // every next page waited 4 s stacked on top of this one and the site felt stuck
+    const t = setTimeout(() => setStage((s) => (s === "opening" ? "idle" : s)), 1400);
+    return () => {
+      clearTimeout(t);
+      markOpening(false);
+    };
   }, [stage]);
 
   // the home page underneath stays paused while it is hidden; it wakes as soon as the page starts shrinking

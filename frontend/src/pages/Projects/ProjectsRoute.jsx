@@ -1,6 +1,7 @@
 // Purpose: The /projects page on its own (no home-page section). The home Projects slider and Key Facts were
 //   removed; the navbar's "Projects" tab, breadcrumbs, footer and "Explore our work" still open this page.
 import { lazy, Suspense, useCallback, useState } from "react";
+import PageLoading from "@/components/PageLoading/PageLoading";
 import { usePathname, navigate } from "@/lib/router";
 
 const AllProjects = lazy(() => import("@/pages/Projects/AllProjects"));
@@ -13,7 +14,7 @@ export default function ProjectsRoute() {
   const closeAll = useCallback(() => navigate("/"), []);
   if (!allEver) return null;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<PageLoading />}>
       <AllProjects open={allOpen} onClose={closeAll} />
     </Suspense>
   );
