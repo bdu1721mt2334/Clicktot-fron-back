@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Site-wide scroll text fade-in & fade-out hook (runs once per element).
 import { useEffect } from "react";
 
@@ -23,7 +24,7 @@ export function attachTextFade(root, { skipVisible = false } = {}) {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return () => {};
   // phones / tablets: text is simply shown. Waiting for each paragraph's "in view" signal (and re-checking the
   // whole page after every change) made inner pages open with missing text on a busy phone.
-  if (window.matchMedia?.("(pointer: coarse)").matches) return () => {};
+  if (PHONE_STILL) return () => {};
 
   // phones use a shorter stagger.
   // Cheap on purpose: only opacity + translate, no blur and no per-scroll JavaScript.

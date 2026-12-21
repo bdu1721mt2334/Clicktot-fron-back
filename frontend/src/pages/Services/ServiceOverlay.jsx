@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the ServiceOverlay pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -76,7 +77,7 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
   }, [open]);
 
   // while growing open, pages being left underneath wait for it
-  const growing = open && !settled;
+  const growing = !PHONE_STILL && open && !settled;
   useEffect(() => {
     if (!growing) return undefined;
     markOpening(true);
@@ -141,7 +142,7 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
   const color = current ? current.color : "#c6f35c";
   // grow out of the clicked card / service word (home ring, services page); from the navbar, menus and
   // typed links: the light navigation fade + rise
-  const grow = !!rect && !fromNav;
+  const grow = !PHONE_STILL && !!rect && !fromNav;
 
   const toServices = { label: "Services", onClick: () => navigate("/service") };
   // a service with its own headline shows a short path (Home / Services): its name is on the picture
@@ -166,19 +167,19 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
           custom={handoffRef.current}
           variants={{
             gone: (handoff) =>
-              handoff
+                PHONE_STILL || handoff
                 ? { opacity: 0, transition: { duration: 0 } }
                 : grow
                   ? { clipPath: from, transition: { duration: CLOSE_S, ease: REVEAL_EASE } }
                   : { opacity: 0, y: NAV_RISE * 0.5, transition: { duration: NAV_OUT_S, ease: [0.4, 0, 1, 1] } },
           }}
-          initial={grow ? { clipPath: from, backgroundColor: bgEnd } : { clipPath: to, opacity: 0, y: NAV_RISE, backgroundColor: bgEnd }}
+          initial={PHONE_STILL ? false : grow ? { clipPath: from, backgroundColor: bgEnd } : { clipPath: to, opacity: 0, y: NAV_RISE, backgroundColor: bgEnd }}
           animate={{
             clipPath: to,
             opacity: 1,
             y: 0,
             backgroundColor: bgEnd,
-            transition: grow
+            transition: PHONE_STILL ? { duration: 0 } : grow
               ? { duration: REVEAL_S, ease: REVEAL_EASE, backgroundColor: { duration: 0 } }
               : { duration: NAV_IN_S, ease: NAV_EASE, backgroundColor: { duration: 0 } },
           }}
@@ -198,7 +199,7 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
             />
           )}
           {/* the clicked label stays put while the page grows around it, then fades */}
-          {rect && !fromNav && (
+          {grow && (
             <motion.div
               className="pointer-events-none absolute inline-flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#10291a]"
               style={{ zIndex: 6, left: rect.left, top: rect.top, width: rect.width, height: rect.height }}
@@ -222,7 +223,7 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
             {/* switching service: new page content fades in from the top */}
             <motion.div
               key={current.slug}
-              initial={{ opacity: 0 }}
+              initial={PHONE_STILL ? false : { opacity: 0 }}
               animate={{ opacity: 1, transition: { duration: 0.35 } }}
             >
               {/* Home / Services / <folder> / <service> – each step clickable, the folder reopens itself */}

@@ -297,7 +297,7 @@ export default function ServicesShowcase({ category = null }) {
       const base = isWin ? 0 : scroller.getBoundingClientRect().top;
       const secTop = section.getBoundingClientRect().top - base;
       const y = -secTop; // how far the section has been scrolled past the top of the view
-      const pre = clamp01((now - entryStart) / ENTRY_MS);
+      const pre = PHONE_STILL ? 1 : clamp01((now - entryStart) / ENTRY_MS);
       const key = `${y.toFixed(1)}|${pre.toFixed(3)}|${viewH}`;
       if (key !== lastKey) {
         lastKey = key;

@@ -9,7 +9,7 @@ import ScrollTop from "@/components/ScrollTop/ScrollTop";
 import ScrollRail from "@/components/ScrollRail/ScrollRail";
 import { startScroll, scrollToTarget, jumpTo } from "@/lib/scroll";
 import PageLoading from "@/components/PageLoading/PageLoading";
-import PageCurtain from "@/components/PageCurtain/PageCurtain";
+import { PHONE_STILL } from "@/lib/perf";
 import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
 import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
 import { findHubCategory } from "@/pages/ServicesHub/servicesHubData";
@@ -19,6 +19,8 @@ const REST_H_KEY = "ct-home-rest-h";
 const REST_VH_GUESS = 8.1; // first visit only: rough height of the home sections, in viewport heights
 const loadHomeRest = () => import("./HomeRest");
 const HomeRest = lazy(loadHomeRest);
+const MobileAbout = lazy(() => import("@/pages/About/AboutClicktots"));
+const MobileProjects = lazy(() => import("@/pages/Projects/AllProjects"));
 
 // Inner pages are separate chunks (prefetched while idle after interaction, never during initial load).
 const loaders = {
@@ -201,7 +203,9 @@ function HomePage() {
   // there). With Blog / Case Study / Career… open on top they wait, so that page opens without the phone also
   // building ~1,700 home elements behind it. Once built they stay.
   const restShown = useRef(false);
-  const homeSide = /^\/?$|^\/(about|projects)(\/|$)/i.test(pathname);
+  const mobileAbout = PHONE_STILL && /^\/about\/?$/i.test(pathname);
+  const mobileProjects = PHONE_STILL && /^\/projects?\/?$/i.test(pathname);
+  const homeSide = PHONE_STILL ? pathname === "/" : /^\/?$|^\/(about|projects)(\/|$)/i.test(pathname);
   const showRest = restReady && (homeSide || restShown.current);
   if (showRest) restShown.current = true;
   useLocation(); // re-render on ?query changes too (/service?category=…)
@@ -290,7 +294,14 @@ function HomePage() {
     };
     const onFirst = () => idle(() => warmNow(800));
     EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }));
-    const onMenu = () => warmNow(450); // after the menu's own opening animation
+    const onMenu = () => {
+      if (PHONE_STILL && !navigator.connection?.saveData) {
+        // Start the common routes together, before the visitor chooses a link.
+        [loaders.blog, () => import("@/pages/About/AboutClicktots"),
+          () => import("@/pages/Projects/AllProjects")].forEach(load => load().catch(() => {}));
+      }
+      warmNow(450);
+    }; // after the menu's own opening animation
     window.addEventListener("clicktots:warm-pages", onMenu);
     const onLoad = () => setTimeout(() => idle(() => warmNow()), 3500);
     if (document.readyState === "complete") onLoad();
@@ -406,8 +417,7 @@ function HomePage() {
       {/* Day / Dark mode switch: one fixed button, same place on every page */}
       {/* the day / night switch lives in the navbar row (last item) on every screen size */}
 
-      {/* page change: logo curtain until the next page and its first pictures are ready */}
-      <PageCurtain />
+
 
       {/* Back-to-top: progress ring + arrow, same on every page */}
       <ScrollTop />
@@ -436,6 +446,18 @@ function HomePage() {
       )}
       </div>
 
+      {/* Mobile routes load independently of the long home page. */}
+      {mobileAbout && (
+        <Suspense fallback={<PageLoading />}>
+          <MobileAbout open instant showLabel={false} onClose={closeOverlay}
+            onExploreWork={() => navigate("/projects")} />
+        </Suspense>
+      )}
+      {mobileProjects && (
+        <Suspense fallback={<PageLoading />}>
+          <MobileProjects open onClose={closeOverlay} />
+        </Suspense>
+      )}
       {serviceMounted && (
         <Suspense fallback={<PageLoading />}>
           <ServiceOverlay service={service} onClose={closeService} onNavigate={openService} backToHub={serviceBackToHub} />

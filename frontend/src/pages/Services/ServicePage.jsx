@@ -348,7 +348,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                     />
 
                     <motion.div
-                      initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+                      initial={PHONE_STILL ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
                       animate={{
                         opacity: 1,
                         y: 0,

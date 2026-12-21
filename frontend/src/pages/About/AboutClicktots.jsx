@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the AboutClicktots pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -29,7 +30,8 @@ function insetFromRect(r) {
 }
 
 // instant: the shutter bars are covering the screen, so the page simply appears / disappears (no growing wipe)
-export default function AboutClicktots({ open, originRect, onClose, onExploreWork, instant = false, showLabel = true }) {
+export default function AboutClicktots({ open, originRect, onClose, onExploreWork, instant: requestedInstant = false, showLabel = true }) {
+  const instant = PHONE_STILL || requestedInstant;
   const scrollRef = useRef(null);
   const contentRef = useRef(null);
   const [settled, setSettled] = useState(false);
@@ -47,7 +49,7 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
     return () => clearTimeout(t);
   }, [open]);
   // while growing open, pages being left underneath wait for it
-  const growing = open && !settled;
+  const growing = !instant && open && !settled;
   useEffect(() => {
     if (!growing) return undefined;
     markOpening(true);
@@ -165,7 +167,7 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
               animate={{ opacity: 0, transition: { duration: REVEAL_S * 0.55, delay: REVEAL_S * 0.12, ease: [0.4, 0, 0.2, 1] } }}
             />
           )}
-          {originRect && showLabel && (
+          {grow && (
             <motion.div
               className="pointer-events-none absolute inline-flex items-center justify-center gap-1.5 md:gap-2 text-[12.5px] md:text-xs lg:text-sm font-semibold uppercase tracking-wider text-[#10291a] whitespace-nowrap"
               style={{

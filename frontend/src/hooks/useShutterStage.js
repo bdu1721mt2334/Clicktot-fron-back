@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Page state machine shared by the Blog, Career, Case Study, Services and Projects overlays.
 //   hidden → opening → idle → closing (back to home: shrink into the button) | handoff (to another inner page:
 //   stay put under the next page for a moment) → hidden.
@@ -10,11 +11,18 @@ import { afterHandoff, markOpening, goingToAnotherPage } from "@/lib/pageReveal"
 const OPEN_STAGES = new Set(["opening", "idle"]);
 
 export function useShutterStage(open, _barCount, onEscape) {
-  const [stage, setStage] = useState("hidden");
+  const [animatedStage, setStage] = useState("hidden");
+  // Avoid an empty render and an animation callback on mobile.
+  const stage = PHONE_STILL && open ? "idle" : animatedStage;
   const mounted = stage !== "hidden";
   const contentOn = mounted;
 
   useEffect(() => {
+    if (PHONE_STILL) {
+      if (open) setStage("idle");
+      else if (stage === "idle") setStage(goingToAnotherPage() ? "handoff" : "hidden");
+      return;
+    }
     if (open && !OPEN_STAGES.has(stage)) setStage("opening");
     else if (!open && OPEN_STAGES.has(stage)) setStage(goingToAnotherPage() ? "handoff" : "closing");
   }, [open, stage]);

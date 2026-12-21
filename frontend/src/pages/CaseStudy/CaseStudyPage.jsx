@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Case Study page (/case-study) – intro ported from the IronStride HTML / CSS / JS source, then the grid.
 //   Intro (GSAP, same timings as the source):
 //     1. preloader: "Case Study" letters roll inside the rounded window, the white bar fills with a stutter
@@ -42,7 +43,7 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
     if (!el) return undefined;
     // phones skip the "Case Study" preloader: the page opens straight on the finished hero (faster on mobile)
     const reduced =
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 767px)").matches;
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches || PHONE_STILL;
     let cancelled = false;
 
     /* No scrolling while the intro runs: the preloader covers the first screen of the page, and scrolling

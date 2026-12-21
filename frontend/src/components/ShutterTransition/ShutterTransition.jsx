@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the ShutterTransition components module, keeping this responsibility separate for maintainability.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import PageLoading from "@/components/PageLoading/PageLoading";
@@ -207,7 +208,7 @@ export default function ShutterTransition({ color = "#D2D2D2" }) {
         />
       </motion.div>
 
-      {aboutEver && (
+      {!PHONE_STILL && aboutEver && (
         <Suspense fallback={<PageLoading />}>
           <AboutClicktots
             open={aboutOpen}

@@ -203,5 +203,14 @@ html[data-touch] .click-chrome-glyph {
   filter: none !important;
 }
 
-/* phones: BlurReveal text fades in by itself (no JavaScript timing), so it can never stay invisible */
-@keyframes ctBrIn { from { opacity: 0; transform: translate3d(0, 6px, 0); } to { opacity: 1; transform: none; } }
+/* The mobile first frame is readable even if animations are paused. */
+html[data-instant-pages] .ab :is(.abx-h1 .abx-w, .abx-intro, .abx-hero-cta, .abx-photo-tag, .abx-rv),
+html[data-instant-pages] :is(.cn-pass, .cn-map, .cn-hero h1, .cn-hero p, .ss-in) {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+html[data-instant-pages] .cs-iron [data-text-anim] { visibility: visible; }
+html[data-instant-pages] .cs-iron :is(.preloader-mask, .preloader-progress-bar) { display: none; }

@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the BlurReveal components module, keeping this responsibility separate for maintainability.
 import { Fragment, useRef } from "react";
 import { useInView } from "motion/react";
@@ -22,17 +23,8 @@ export default function BlurReveal({
   const ref = useRef(null);
   const reduceMotion = usePrefersReducedMotion();
   const inView = useInView(ref, { once, margin: "0px 0px -12% 0px" });
-  // phones: no waiting for "in view" (on a busy phone that left whole pages blank for seconds) –
-  // a short CSS fade starts the moment the text exists and runs even while the phone is busy
-  const shown = reduceMotion || inView || PERF.coarse;
-  // phones: quick, near-simultaneous fade so text never leaves a page looking empty on a slow phone
-  const phone = PERF.coarse;
-  const step = phone ? 0.012 : stagger ?? (by === "char" ? 0.035 : 0.05);
-  if (phone) {
-    duration = Math.min(duration, 0.45);
-    delay = Math.min(delay, 0.1);
-    y = Math.min(y, 8);
-  }
+  const shown = reduceMotion || inView;
+  const step = stagger ?? (by === "char" ? 0.035 : 0.05);
   // words between ** and ** are shown in bold
   const plain = String(text).replace(/\*\*/g, "");
   let bold = false;
@@ -48,10 +40,7 @@ export default function BlurReveal({
       <span
         key={key}
         aria-hidden="true"
-        style={PERF.coarse ? {
-          display: "inline-block",
-          animation: reduceMotion ? "none" : `ctBrIn .35s ${EASE} ${Math.min(d, 0.15)}s both`,
-        } : {
+        style={PHONE_STILL ? { display: "inline-block" } : {
           display: "inline-block",
           opacity: shown ? 1 : 0,
           filter: shown || !safeBlur ? "none" : `blur(${safeBlur}px)`,

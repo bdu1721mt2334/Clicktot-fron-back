@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Code-split below-the-fold home page sections (including AboutReveal) so the hero paints with minimal initial JS and CSS.
 import { startTransition, useEffect, useRef, useState } from "react";
 import NoiseProblem from "@/components/NoiseProblem/NoiseProblem";
@@ -99,7 +100,7 @@ export default function HomeRest({ reduced, theme = "light" }) {
       <AboutReveal />
       <ShutterTransition color={orbitColor} />
       {/* the /projects page itself stays (navbar "Projects", "Explore our work") */}
-      <ProjectsRoute />
+      {!PHONE_STILL && <ProjectsRoute />}
       {/* Key Facts + the Projects slider were removed: straight on to the orbit */}
       {stage >= 2 && <RingGallery overlapTop={false} />}
 

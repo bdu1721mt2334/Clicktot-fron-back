@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: The navigation transition for inner pages opened from the navbar / menus / footer / breadcrumbs.
 //   Opening: the page fades in while rising a few pixels. Leaving for another inner page: it simply stays
 //   under the new page until that one is in (no flash of the home page). Back to home: it fades out.
@@ -7,6 +8,7 @@ import { NAV_EASE, NAV_IN_S, NAV_OUT_S, NAV_RISE } from "@/lib/pageReveal";
 
 export default function PageReveal({ stage, onDone, children }) {
   const reduced = useReducedMotion();
+  if (PHONE_STILL) return <div className="absolute inset-0" inert={stage === "handoff"}>{children}</div>;
   const closing = stage === "closing";
   const active = stage === "opening" || stage === "idle";
   const rise = reduced ? 0 : NAV_RISE;
