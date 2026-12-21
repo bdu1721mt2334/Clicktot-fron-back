@@ -88,7 +88,7 @@ export default function Website() {
   const confirm = async () => {
     setErr(''); setNote(''); setBusy(true);
     try {
-      const r = await api('/site-settings', { method: 'PUT', body: { hiddenRoles: roles, homeServices: services } });
+      const r = await api('/site-settings', { method: 'PUT', body: { hiddenRoles: roles, homeServices: services }, toast: 'Website updated. Changes show within about a minute.' });
       setData({ ...data, ...r });
       setNote('Saved. The website shows these changes within about a minute.');
     } catch (e) { setErr(e.message); }

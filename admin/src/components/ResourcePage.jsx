@@ -21,7 +21,7 @@ export default function ResourcePage({ path, title, statuses, columns, fields, e
   const confirmDelete = async () => {
     setDelBusy(true); setDelErr('');
     try {
-      await api(`/${path}/${del._id}/delete`, { method: 'POST' });
+      await api(`/${path}/${del._id}/delete`, { method: 'POST', toast: 'Deleted.' });
       if (sel?._id === del._id) setSel(null);
       setDel(null);
       if (data?.items.length === 1 && f.page > 1) set('page', f.page - 1); else load();
@@ -126,7 +126,7 @@ function Drawer({ item, path, statuses, fields, resume, onClose, onChange }) {
 
         <div className="card space-y-2">
           <label htmlFor="drawer-status" className="block text-xs font-semibold uppercase tracking-wide text-mute">Status</label>
-          <select id="drawer-status" className="input" value={item.status} disabled={busy} onChange={(e) => act(() => api(`/${path}/${item._id}`, { method: 'PATCH', body: { status: e.target.value } }))}>
+          <select id="drawer-status" className="input" value={item.status} disabled={busy} onChange={(e) => act(() => api(`/${path}/${item._id}`, { method: 'PATCH', body: { status: e.target.value }, toast: `Status changed to ${e.target.value}.` }))}>
             {statuses.map((s) => <option key={s}>{s}</option>)}
           </select>
           <ErrorNote e={err} />
@@ -138,7 +138,7 @@ function Drawer({ item, path, statuses, fields, resume, onClose, onChange }) {
             <ul className="space-y-2">{item.notes.map((n, i) => <li key={i} className="rounded-lg bg-chalk p-3 text-[15px]">{n.text}<div className="mt-1 text-xs text-mute">{n.by} · {fmt(n.at)}</div></li>)}</ul>
           )}
           <textarea className="input" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add an internal note" />
-          <button className="btn w-full" disabled={busy || !note.trim()} onClick={() => act(async () => { const u = await api(`/${path}/${item._id}/notes`, { method: 'POST', body: { text: note } }); setNote(''); return u; })}>Add note</button>
+          <button className="btn w-full" disabled={busy || !note.trim()} onClick={() => act(async () => { const u = await api(`/${path}/${item._id}/notes`, { method: 'POST', toast: 'Note added.', body: { text: note } }); setNote(''); return u; })}>Add note</button>
         </div>
       </aside>
     </div>

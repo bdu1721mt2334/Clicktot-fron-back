@@ -7,7 +7,7 @@ export default function Emails() {
   const q = useDebounced(f.q);
   const load = useCallback(() => api(`/emails?${qs({ ...f, q, limit: 20 })}`).then(setData).catch((e) => setErr(e.message)), [q, f.status, f.page]); // eslint-disable-line
   useEffect(() => { load(); }, [load]);
-  const retry = async (id) => { try { await api(`/emails/${id}/retry`, { method: 'POST' }); load(); } catch (e) { setErr(e.message); } };
+  const retry = async (id) => { try { await api(`/emails/${id}/retry`, { method: 'POST', toast: 'Email will be sent again.' }); load(); } catch (e) { setErr(e.message); } };
   return (
     <div className="space-y-6">
       <h1 className="page-title">Email log</h1>

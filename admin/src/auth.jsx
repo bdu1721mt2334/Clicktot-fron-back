@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
+import { ok } from './toast.js';
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
@@ -63,8 +64,9 @@ export function AuthProvider({ children }) {
     await signOut(fb);
     if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Sign-in failed (server answered ${res.status}). Check that the backend is running and read its terminal.`);
     await refresh();
+    ok('Signed in. Welcome back!');
   };
-  const logout = async () => { try { await api('/auth/logout', { method: 'POST' }); } catch { } setUser(null); };
+  const logout = async () => { try { await api('/auth/logout', { method: 'POST', toast: 'You are signed out.' }); } catch { } setUser(null); };
 
   // Sends a Firebase password-reset email. (Was referenced in the context value + Login.jsx but never defined.)
   const resetPassword = async (email) => {

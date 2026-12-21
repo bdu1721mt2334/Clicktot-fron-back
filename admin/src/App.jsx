@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './auth.jsx';
 import { Spinner } from './components/ui.jsx';
+import { ToastContainer } from 'react-toastify/unstyled';
 
 const Login = lazy(() => import('./pages/Login.jsx'));
 const Layout = lazy(() => import('./components/Layout.jsx'));
@@ -35,5 +36,10 @@ function Gate() {
   );
 }
 export default function App() {
-  return <AuthProvider><Suspense fallback={<Spinner full />}><Gate /></Suspense></AuthProvider>;
+  return (
+    <AuthProvider>
+      <Suspense fallback={<Spinner full />}><Gate /></Suspense>
+      <ToastContainer position="top-right" theme="colored" autoClose={5000} newestOnTop closeOnClick pauseOnHover style={{ top: 76 }} />
+    </AuthProvider>
+  );
 }

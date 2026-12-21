@@ -14,7 +14,7 @@ export default function Users() {
   const create = async () => {
     setNote(''); setBusy(true);
     await run(async () => {
-      const r = await api('/users', { method: 'POST', body: inv });
+      const r = await api('/users', { method: 'POST', body: inv, toast: 'User created.' });
       setNote(r.firebase === 'existing'
         ? `${r.email} already had a login. It now uses the password you set, and they can sign in.`
         : `${r.email} can sign in now. No email was sent, so give them the password yourself.`);
@@ -51,11 +51,11 @@ export default function Users() {
             <tbody>{items.map((u) => (
               <tr key={u._id} >
                 <td>{u.email}</td>
-                <td><select className="input w-36" value={u.role} onChange={(e) => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { role: e.target.value } }))}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></td>
+                <td><select className="input w-36" value={u.role} onChange={(e) => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { role: e.target.value }, toast: `Role changed to ${e.target.value}.` }))}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></td>
                 <td><Badge v={u.status} /></td><td className="text-mute">{fmt(u.lastLoginAt)}</td>
                 <td className="space-x-2 whitespace-nowrap">
-                  <button className="btn-ghost" disabled={u.email === me.email} onClick={() => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { status: u.status === 'active' ? 'disabled' : 'active' } }))}>{u.status === 'active' ? 'Disable' : 'Enable'}</button>
-                  <button className="btn-ghost" disabled={!u.uid} onClick={() => run(() => api(`/users/${u._id}/revoke`, { method: 'POST' }))}>Revoke sessions</button>
+                  <button className="btn-ghost" disabled={u.email === me.email} onClick={() => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { status: u.status === 'active' ? 'disabled' : 'active' }, toast: u.status === 'active' ? `${u.email} is disabled.` : `${u.email} is enabled.` }))}>{u.status === 'active' ? 'Disable' : 'Enable'}</button>
+                  <button className="btn-ghost" disabled={!u.uid} onClick={() => run(() => api(`/users/${u._id}/revoke`, { method: 'POST', toast: 'Sessions revoked: they must sign in again.' }))}>Revoke sessions</button>
                 </td>
               </tr>))}</tbody></table>)}
       </div>

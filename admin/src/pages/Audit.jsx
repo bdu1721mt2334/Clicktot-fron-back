@@ -34,7 +34,7 @@ export default function Audit() {
   const purge = async () => {
     setBusy(true); setErr(''); setNote('');
     try {
-      const r = await api('/audit/purge', { method: 'POST', body: { days } });
+      const r = await api('/audit/purge', { method: 'POST', body: { days }, toast: 'Old audit logs removed.' });
       setNote(`Deleted ${r.deleted} log entries older than ${days} days.`);
       setPage(1); setTick((t) => t + 1);
     } catch (e) { setErr(e.message); } finally { setBusy(false); setAsk(false); }
