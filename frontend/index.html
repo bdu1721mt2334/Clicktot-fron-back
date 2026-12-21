@@ -27,6 +27,41 @@
     </style>
   </head>
   <body>
+    <!-- Phone-only first paint and subsequent route cover. No scroll lock. -->
+    <style>
+      #ct-entry { display:none }
+      @media (max-width:767px), (pointer:coarse) and (max-height:500px) and (max-width:960px) {
+        #ct-entry:not([hidden]) { position:fixed; inset:0; z-index:10060; display:grid; place-items:center;
+          pointer-events:none; background:#1c1917; isolation:isolate; }
+        #ct-entry div { position:relative; overflow:hidden; isolation:isolate; display:grid; place-items:center;
+          background:#24211f; color:white; width:fit-content; min-width:min(48vw,190px);
+          max-width:82vw; min-height:50px; border-radius:50px; padding:0 22px; box-sizing:border-box; }
+        #ct-entry div::before { content:""; position:absolute; inset:0; background:white;
+          transform-origin:left; animation:ctFill 1.85s cubic-bezier(.15,.7,.22,1) both; }
+        #ct-entry span { font:600 15px/1.2 system-ui,sans-serif; text-align:center; color:white;
+          padding:9px 0; mix-blend-mode:difference; animation:ctRoll .28s ease-out both; }
+        #ct-entry.ct-entry-out { opacity:0; transition:opacity .16s ease-out }
+        #ct-entry.ct-entry-out div::before { animation:none; transform:scaleX(1) }
+        @keyframes ctFill { from {transform:scaleX(.18)} 50% {transform:scaleX(.83)} to {transform:scaleX(.97)} }
+        @keyframes ctRoll { from {transform:translateY(55%);opacity:.4} to {transform:none;opacity:1} }
+      }
+      @media (prefers-reduced-motion:reduce) {
+        #ct-entry div::before, #ct-entry span { animation:none !important }
+      }
+    </style>
+    <div id="ct-entry" role="status" aria-live="polite" hidden><div><span></span></div></div>
+    <script>
+      (() => {
+        if (!matchMedia("(max-width:767px), (pointer:coarse) and (max-height:500px) and (max-width:960px)").matches) return;
+        const el = document.getElementById("ct-entry");
+        const key = location.pathname.split("/")[1].toLowerCase();
+        const names = {"":"Home",blog:"Blog",about:"About Us",projects:"Projects",career:"Career",
+          contact:"Contact","case-study":"Case Study",service:"Services",services:"Services"};
+        el.querySelector("span").textContent = Object.prototype.hasOwnProperty.call(names,key) ? names[key] : "ClickTots";
+        el.hidden = false;
+        setTimeout(() => { if (!el.dataset.mounted) el.hidden = true }, 2800);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

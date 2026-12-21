@@ -72,7 +72,7 @@ function CaseStudyContent({ slug, onClose }) {
     <div className={`absolute inset-0 transition-colors duration-300 ${isDark ? "text-white" : "text-[#121110]"}`}>
       {/* same animated background as Career */}
       <PageBackground theme={theme} scrollRef={scrollRef} />
-      <div ref={scrollRef} data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
+      <div ref={scrollRef} data-entry-page="case-study" data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
         <PageCrumbs items={item ? [HOME, CRUMB.casestudy, { label: item.title }] : [HOME, CRUMB.casestudy]} />
         <div ref={contentRef}>
           {item ? (

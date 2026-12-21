@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: The picture in the top-right of a service page's hero. When the page was opened from a ring
 // card (or the hover preview of a service word), that same picture flies from where it was clicked into
 // this spot while the page reveals around it, and lands as the hero text finishes appearing.
@@ -42,7 +43,8 @@ export default function HeroImage({ service }) {
   const fallback = SERVICE_CARDS.find((c) => c.category === service.category);
   const src = origin?.src || service.image || fallback?.image;
   const title = origin?.title || (service.image ? service.name : fallback?.title) || service.tagline;
-  const [flying] = useState(() => !!origin?.rect && !prefersReduced());
+  const [mobile] = useState(phoneView);
+  const [flying] = useState(() => !mobile && !!origin?.rect && !prefersReduced());
   const [landed, setLanded] = useState(!flying);
   const [flyerOn, setFlyerOn] = useState(flying);
 
@@ -137,11 +139,11 @@ export default function HeroImage({ service }) {
         className={`relative w-full overflow-hidden rounded-[28px] aspect-[16/10] lg:aspect-[6/5] ${landed ? "border border-black/10 bg-[#e4e4e0]" : ""}`}
         style={{ boxShadow: landed ? `0 40px 80px -40px ${service.color}` : "none" }}
         // without a flight the picture simply eases in with the text
-        initial={flying ? false : { opacity: 0, y: 24, scale: 0.97, filter: "blur(10px)" }}
+        initial={mobile || flying ? false : { opacity: 0, y: 24, scale: 0.97, filter: "blur(10px)" }}
         animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: 1, ease: EASE, delay: 0.75 } }}
       >
         <img
-          ref={imgRef}
+          ref={imgRef} fetchPriority={mobile ? "high" : undefined} decoding={mobile ? "async" : undefined}
           src={src}
           alt=""
           draggable={false}
@@ -153,7 +155,7 @@ export default function HeroImage({ service }) {
             bottom-right a slowly spinning ring of text around an arrow (the service + its promise),
             bottom-left the little rocket the scroll story launches from (data-rk-origin). */}
         <motion.div
-          initial={{ opacity: 0, y: -10 }}
+          initial={mobile ? false : { opacity: 0, y: -10 }}
           animate={landed ? { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: flying ? 0.05 : 1.1 } } : {}}
           className="hi-tag"
         >
@@ -161,7 +163,7 @@ export default function HeroImage({ service }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.4 }}
+          initial={mobile ? false : { opacity: 0, scale: 0.4 }}
           animate={landed ? { opacity: 1, scale: 1, transition: { duration: 0.7, ease: EASE, delay: flying ? 0.3 : 1.4 } } : {}}
           className="hi-rocket"
           style={{ "--c": service.color }}

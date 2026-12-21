@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: the shared-picture animation between the case-study grid and a case-study page.
 //   Forward:  grid tile → openCase() remembers the tile's picture + place → the detail page flies it into its frame.
 //   Back:     detail frame → closeCase() remembers the frame's place → the grid flies it back into its own tile.
@@ -18,10 +19,10 @@ let homecoming = null; // detail → grid
 export function openCase(item, imgEl, { replace = false, delay = 0 } = {}) {
   const r = imgEl?.getBoundingClientRect?.();
   const go = () => {
-    flight = r && r.width > 4 ? { src: item.image, rect: r, crop: tileCrop(item.offsetY), t: performance.now() } : null;
+    flight = !phoneView() && r && r.width > 4 ? { src: item.image, rect: r, crop: tileCrop(item.offsetY), t: performance.now() } : null;
     navigate(`/case-study/${item.slug}`, { replace });
   };
-  if (delay > 0) setTimeout(go, delay);
+  if (!phoneView() && delay > 0) setTimeout(go, delay);
   else go();
 }
 
@@ -36,7 +37,7 @@ export const takeFlight = () => {
 export function closeCase(item, frameEl) {
   const r = frameEl?.getBoundingClientRect?.();
   // only when the frame is (at least partly) on screen – otherwise the grid just fades back in
-  homecoming = r && r.width > 4 && r.bottom > 0 && r.top < window.innerHeight ? { slug: item.slug, src: item.image, rect: r, crop: tileCrop(item.offsetY), t: performance.now() } : null;
+  homecoming = !phoneView() && r && r.width > 4 && r.bottom > 0 && r.top < window.innerHeight ? { slug: item.slug, src: item.image, rect: r, crop: tileCrop(item.offsetY), t: performance.now() } : null;
   navigate("/case-study", { replace: true });
 }
 

@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: The Career overlay (/career and /career/<slug>), matching BlogOverlay's 5-bar shutter transition.
 //   - Shared animated inner-page background (PageBackground); theme follows the site-wide switch.
 //   - OPEN: card flips to front, the role image flies from the card to the top of the role page.
@@ -80,7 +81,7 @@ function CareerContent({ slug, onClose }) {
     (nextSlug, origin) => {
       const sc = scrollRef.current;
       if (sc) listScroll.current = sc.scrollTop;
-      if (!origin || !origin.rect || reduced) {
+      if (phoneView() || !origin || !origin.rect || reduced) {
         navigate(`/career/${nextSlug}`);
         return;
       }
@@ -106,7 +107,7 @@ function CareerContent({ slug, onClose }) {
   /* ---------- BACK: role page -> card ---------- */
   const startReturn = useCallback(
     (origin) => {
-      if (!origin || !origin.rect || reduced) {
+      if (phoneView() || !origin || !origin.rect || reduced) {
         navigate("/career");
         return;
       }
@@ -150,7 +151,7 @@ function CareerContent({ slug, onClose }) {
 
       <div
         ref={scrollRef}
-        data-lenis-prevent
+        data-entry-page="career" data-lenis-prevent
         className="absolute inset-0 z-10 overflow-x-hidden overflow-y-auto overscroll-contain"
       >
         <PageCrumbs items={role ? [HOME, CRUMB.career, { label: role.title }] : [HOME, CRUMB.career]} />

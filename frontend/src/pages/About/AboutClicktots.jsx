@@ -146,7 +146,7 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
 
           <motion.div
             ref={scrollRef}
-            data-lenis-prevent
+            data-entry-page="about" data-lenis-prevent
             className="absolute inset-0 overflow-y-auto overscroll-contain"
             initial={{ scale: grow ? 1.06 : 1 }}
             animate={{ scale: 1, transition: { duration: instant ? 0 : REVEAL_S, ease: REVEAL_EASE } }}

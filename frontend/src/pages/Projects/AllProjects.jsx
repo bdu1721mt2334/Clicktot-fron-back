@@ -132,7 +132,7 @@ function ProjectsPageContent({ onClose, onOpenProject, selected, onCloseProject,
       {/* data-lenis-prevent: the page's smooth-scroll must not hijack this inner scroller */}
       <div
         ref={scrollRef}
-        data-lenis-prevent
+        data-entry-page="projects" data-lenis-prevent
         className="absolute inset-0 overflow-y-auto overscroll-contain"
       >
         <div ref={contentRef}>

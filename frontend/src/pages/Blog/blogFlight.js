@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: Hand the clicked cover picture (and where it was on screen) from the blog list to the article,
 // so the article can fly that same picture into its hero – the same idea as the service pages.
 import { navigate } from "@/lib/router";
@@ -7,7 +8,7 @@ let flight = null;
 /** open a post: remember the clicked picture, then go to /blog/<slug> */
 export function openPost(post, imgEl) {
   const r = imgEl?.getBoundingClientRect?.();
-  flight = r && r.width > 4 ? { src: post.cover, rect: r, t: performance.now() } : null;
+  flight = !phoneView() && r && r.width > 4 ? { src: post.cover, rect: r, t: performance.now() } : null;
   navigate(`/blog/${post.slug}`);
 }
 

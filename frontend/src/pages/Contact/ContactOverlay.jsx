@@ -33,7 +33,7 @@ function ContactContent({ onClose }) {
   return (
     <div className={`absolute inset-0 transition-colors duration-300 ${theme === "dark" ? "text-white" : "text-[#121110]"}`}>
       <PageBackground theme={theme} scrollRef={scrollRef} />
-      <div ref={scrollRef} data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-none">
+      <div ref={scrollRef} data-entry-page="contact" data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-none">
         <PageCrumbs items={[HOME, CRUMB.contact]} />
         <div>
           <ContactPage />

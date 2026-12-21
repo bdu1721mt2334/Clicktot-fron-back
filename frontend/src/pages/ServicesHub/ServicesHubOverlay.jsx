@@ -51,7 +51,7 @@ function HubContent({ category, covered, onClose, closeCategory }) {
   return (
     <div className={`absolute inset-0 transition-colors duration-300 ${isDark ? "text-white" : "text-[#121110]"}`}>
       <PageBackground theme={theme} scrollRef={scrollRef} />
-      <div ref={scrollRef} data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
+      <div ref={scrollRef} data-entry-page="service" data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
         {/* inside an open folder the page has been scrolled down to the folders, so the path is pinned under
             the navbar there (Home / Services / Digital Marketing); on the folders page it scrolls with the page */}
         <PageCrumbs

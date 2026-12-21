@@ -215,7 +215,7 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
           {/* data-lenis-prevent: the site's smooth scroll must not hijack this inner scroller */}
           <motion.div
             ref={scrollRef}
-            data-lenis-prevent
+            data-entry-page="detail" data-lenis-prevent
             className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain"
             initial={{ scale: grow ? 1.06 : 1 }}
             animate={{ scale: 1, transition: { duration: REVEAL_S, ease: REVEAL_EASE } }}

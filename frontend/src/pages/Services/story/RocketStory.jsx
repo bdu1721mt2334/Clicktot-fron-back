@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: The rocket story of a service page – a scroll-driven "short film" with real 3D models.
 //
 //   1. Launch    – the rocket in the hero picture becomes the 3D space shuttle and lifts off (dotted trail);
@@ -806,7 +807,7 @@ export default function RocketStory({ service, story }) {
     };
 
     const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 200));
-    const idleId = idle(() => root.querySelectorAll("img").forEach((img) => img.decode?.().catch(() => {})));
+    const idleId = phoneView() ? null : idle(() => root.querySelectorAll("img").forEach((img) => img.decode?.().catch(() => {})));
 
     layout();
     deactivate();
@@ -826,7 +827,7 @@ export default function RocketStory({ service, story }) {
       cancelAnimationFrame(raf);
       clearTimeout(t1);
       clearTimeout(idle3d);
-      (window.cancelIdleCallback || clearTimeout)(idleId);
+      if (idleId != null) (window.cancelIdleCallback || clearTimeout)(idleId);
       deactivate();
       if (document.documentElement.dataset.navDarkOverride) {
         delete document.documentElement.dataset.navDarkOverride;
@@ -1145,7 +1146,7 @@ const TeamPhoto = memo(function TeamPhoto({ service, s, holo, alt }) {
   return (
     <div className="lp" style={{ "--c": service.color }}>
       <figure className="lp-photo">
-        <img src={s?.image} alt={alt} decoding="async" draggable={false} />
+        <img src={s?.image} fetchPriority={phoneView() ? "low" : undefined} alt={alt} decoding="async" draggable={false} />
       </figure>
       <div className="lp-holo" aria-hidden="true">
         <span className="lp-beam" />

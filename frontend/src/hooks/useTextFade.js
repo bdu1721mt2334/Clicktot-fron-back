@@ -34,7 +34,7 @@ export function attachMobileFade(root, home = false) {
       // the CSS transition in either direction, including a reversed swipe.
       if (!first.has(target)) {
         first.add(target);
-        if (isIntersecting) target.animate?.([{ opacity: 0.62 }, { opacity: 1 }],
+        if (isIntersecting && !document.querySelector("#ct-entry:not([hidden])")) target.animate?.([{ opacity: 0.62 }, { opacity: 1 }],
           { duration: 280, easing: "ease-out" });
       }
       target.classList.toggle("ct-copy-edge", !isIntersecting);
