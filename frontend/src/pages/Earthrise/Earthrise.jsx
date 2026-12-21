@@ -1,4 +1,4 @@
-import { MobileWords } from "@/components/MobileEntry";
+import { MobileWords, phoneView } from "@/components/MobileEntry";
 // Purpose: Implement the Earthrise pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -43,6 +43,8 @@ export function Earthrise() {
   const clickBladeRef = useRef(null);
   const clickGlowRef = useRef(null);
 
+  const surfaces = useRef(new Map());
+  const mobile = useRef(false);
   const sparksRef = useRef([]);
   const burstFiredRef = useRef(false);
   const clickImpulseRef = useRef(0);
@@ -56,8 +58,14 @@ export function Earthrise() {
     if (reducedRef.current) return;
     const canvas = clickCanvasRef.current;
     if (!canvas) return;
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const low = mobile.current && PERF.tier === 'low';
+    const size = low && surfaces.current.get(canvas);
+    const w = size ? size.w : canvas.clientWidth;
+    const h = size ? size.h : canvas.clientHeight;
+    if (low) {
+      count = Math.ceil(count / 2);
+      wakeLoop();
+    }
     if (!w || !h) return;
 
     const palette = ['#ffffff', '#bae6fd', '#7dd3fc', '#60a5fa', '#fef3c7'];
@@ -94,7 +102,7 @@ export function Earthrise() {
   };
 
   const handlePointerMove = (e) => {
-    if (reducedRef.current) return;
+    if (reducedRef.current || (mobile.current && PERF.tier === 'low' && e.pointerType === 'touch')) return;
     const el = clickBrandRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -138,11 +146,22 @@ export function Earthrise() {
     const targets = [dustRef.current, clickCanvasRef.current].filter(Boolean);
     if (!targets.length) return;
     const sync = () => {
-      const dpr = dpr2d();
+      mobile.current = phoneView();
+      const low = mobile.current && PERF.tier === 'low';
+      const dpr = low ? 1 : dpr2d();
+      // Batch layout reads before resizing either bitmap. Reuse these
+      // measurements for the entire swipe, including the automatic burst.
       for (const c of targets) {
-        c.width = Math.round(c.clientWidth * dpr);
-        c.height = Math.round(c.clientHeight * dpr);
+        surfaces.current.set(c, { w: c.clientWidth, h: c.clientHeight });
       }
+      for (const c of targets) {
+        const { w, h } = surfaces.current.get(c);
+        const width = Math.round(w * dpr);
+        const height = Math.round(h * dpr);
+        if (c.width !== width) c.width = width;
+        if (c.height !== height) c.height = height;
+      }
+      if (low) wakeLoop();
     };
     sync();
     const ro = new ResizeObserver(sync);
@@ -161,6 +180,12 @@ export function Earthrise() {
       x: rand(), y: rand(), r: 0.4 + rand() * 1.6, s: 0.3 + rand(), a: 0.2 + rand() * 0.6,
       tw: 0.6 + rand() * 1.8, ph: rand() * Math.PI * 2, sw: 0.004 + rand() * 0.008,
     }));
+    const word1 = titleRef.current?.querySelector('.title-word-1');
+    const word2 = titleRef.current?.querySelector('.title-word-2');
+    let lastDustTime = -Infinity;
+    let lastDustSize;
+    let lastHover;
+    let lastReduced;
     let lastP = -1;
     let lastTime = 0;
     let clock = 0;
@@ -173,11 +198,17 @@ export function Earthrise() {
       keepLoopAlive(on);
     };
 
+    const previous = {};
+    let low = false;
     const set = (name, y, scale = 1, opacity = 1) => {
       const el = layerRefs.current[name];
       if (!el) return;
-      el.style.transform = `translate3d(0, ${y}vh, 0) scale(${scale})`;
-      el.style.opacity = String(opacity);
+      const prev = previous[name];
+      if (!low || !prev || prev.y !== y || prev.scale !== scale) {
+        el.style.transform = `translate3d(0, ${y}vh, 0) scale(${scale})`;
+      }
+      if (!low || !prev || prev.opacity !== opacity) el.style.opacity = String(opacity);
+      if (low) previous[name] = { y, scale, opacity };
     };
 
     const off = onFrame((time) => {
@@ -192,12 +223,29 @@ export function Earthrise() {
         return;
       }
 
-      // Dust drifts every frame while it's visible.
+      const wasLow = low;
+      low = mobile.current && PERF.tier === 'low';
+      const modeChanged = low !== wasLow || lastReduced !== reducedRef.current;
+      lastReduced = reducedRef.current;
+      if (wasLow && !low) {
+        canvas.style.transform = '';
+        for (const name of ORDER) delete previous[name];
+      }
       const veil = 1 - range(p, 0, 0.18);
-      setAlive(veil > 0.001 && !reducedRef.current && !document.hidden);
-      if (veil > 0.001) {
-        const w = canvas.clientWidth;
-        const h = canvas.clientHeight;
+      const moving = Math.abs(p - lastP) >= 0.00005;
+      const interacting = sparksRef.current.length > 0 || clickImpulseRef.current > 0;
+      setAlive(((veil > 0.001 && !reducedRef.current) || (low && interacting)) && !document.hidden);
+
+      // On budget phones, slide the dust bitmap every frame. Only the slow
+      // drift and twinkle need a fresh raster, at most 24 times per second.
+      const size = low && surfaces.current.get(canvas);
+      if (veil > 0.001 && (!low || modeChanged || size !== lastDustSize ||
+          (!reducedRef.current && time - lastDustTime >= 1000 / 24))) {
+        const w = size ? size.w : canvas.clientWidth;
+        const h = size ? size.h : canvas.clientHeight;
+        const dustDt = low && lastDustSize ? Math.min(0.1, (time - lastDustTime) / 1000) : dt;
+        lastDustTime = time;
+        lastDustSize = size;
         const dpr = canvas.width / Math.max(1, w);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, w, h);
@@ -205,16 +253,16 @@ export function Earthrise() {
         const still = reducedRef.current;
         for (const m of motes) {
           if (!still) {
-            m.x += 0.014 * m.s * dt;
-            m.y -= 0.01 * m.s * dt;
+            m.x += 0.014 * m.s * dustDt;
+            m.y -= 0.01 * m.s * dustDt;
             if (m.x > 1) m.x -= 1;
             if (m.y < 0) m.y += 1;
           }
           const sway = still ? 0 : Math.sin(clock * 0.7 + m.ph) * m.sw;
           const twinkle = still ? 1 : 0.55 + 0.45 * Math.sin(clock * m.tw + m.ph);
-          ctx.globalAlpha = m.a * veil * twinkle;
+          ctx.globalAlpha = m.a * (low ? 1 : veil) * twinkle;
           ctx.beginPath();
-          ctx.arc((m.x + sway) * w, (m.y - p * 0.6) * h, m.r * (1 + p * 4), 0, Math.PI * 2);
+          ctx.arc((m.x + sway) * w, (m.y - (low ? 0 : p * 0.6)) * h, m.r * (1 + p * 4), 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.globalAlpha = 1;
@@ -222,11 +270,12 @@ export function Earthrise() {
 
       // Render live "Click" spark particle physics every frame
       const fxCanvas = clickCanvasRef.current;
-      if (fxCanvas) {
+      if (fxCanvas && (!low || sparksRef.current.length)) {
         const fxCtx = fxCanvas.getContext('2d');
         if (fxCtx) {
-          const fw = fxCanvas.clientWidth;
-          const fh = fxCanvas.clientHeight;
+          const fxSize = low && surfaces.current.get(fxCanvas);
+          const fw = fxSize ? fxSize.w : fxCanvas.clientWidth;
+          const fh = fxSize ? fxSize.h : fxCanvas.clientHeight;
           const dpr = fxCanvas.width / Math.max(1, fw);
           fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
           fxCtx.clearRect(0, 0, fw, fh);
@@ -252,6 +301,10 @@ export function Earthrise() {
           fxCtx.globalAlpha = 1;
         }
       }
+
+      const hoverChanged = lastHover !== hoverStateRef.current;
+      lastHover = hoverStateRef.current;
+      if (low && !moving && !modeChanged && !hoverChanged && !clickImpulseRef.current) return;
 
       // Smoothly decay interactive click impulse + drive magnetic hover on "Click"
       if (clickImpulseRef.current > 0.001) {
@@ -290,6 +343,8 @@ export function Earthrise() {
         }
 
         const start = 0.12 + idx * 0.018;
+        if (low && !modeChanged && !hoverChanged &&
+            ((p <= start && lastP <= start) || (p >= start + 0.12 && lastP >= start + 0.12))) return;
         const reelT = easeOutCubic(range(p, start, start + 0.12));
         const reelY = lerp(52, 0, reelT);
         const reelRotX = lerp(-85, 0, reelT);
@@ -306,19 +361,22 @@ export function Earthrise() {
         el.style.filter = PERF.coarse || PERF.tier === 'low' ? 'none' : `blur(${(1 - reelT) * 9}px)`;
       });
 
-      if (Math.abs(p - lastP) < 0.00005) return;
+      if (!moving && !(modeChanged && (low || wasLow))) return;
+      const prevP = lastP;
       lastP = p;
 
       const exit = range(p, 0.7, 1);
       const settle = easeOutCubic(range(p, 0, 0.5));
 
       // Veil clears upward.
-      if (veilRef.current) {
+      const updateVeil = !low || modeChanged || p < 0.18 || prevP < 0.18;
+      if (updateVeil && veilRef.current) {
         veilRef.current.style.opacity = String(veil);
         veilRef.current.style.transform = `translate3d(0, ${-range(p, 0, 0.18) * 24}vh, 0) scale(${1 + range(p, 0, 0.18) * 0.25})`;
       }
-      if (canvas) {
-        canvas.style.opacity = String(veil);
+      if (updateVeil) {
+        canvas.style.opacity = String(low ? veil * veil : veil);
+        if (low) canvas.style.transform = `translate3d(0, ${-Math.min(p, 0.18) * 60}%, 0)`;
       }
 
       // Far → near layers.
@@ -346,12 +404,10 @@ export function Earthrise() {
       const tOut = range(p, 0.42, 0.52);
       const title = titleRef.current;
 
-      if (title) {
+      if (title && (!low || modeChanged || (p < 0.52 && p > 0.08) ||
+          (prevP < 0.52 && prevP > 0.08))) {
         title.style.opacity = String(tIn * (1 - tOut));
         title.style.transform = `translate3d(0, ${-p * 6}vh, 0)`;
-
-        const word1 = title.querySelector('.title-word-1');
-        const word2 = title.querySelector('.title-word-2');
 
         const progress1 = easeOutCubic(range(p, 0.08, 0.20));
         const progress2 = easeOutCubic(range(p, 0.12, 0.24));

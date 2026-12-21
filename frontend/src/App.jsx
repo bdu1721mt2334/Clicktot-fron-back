@@ -9,6 +9,7 @@ import ScrollTop from "@/components/ScrollTop/ScrollTop";
 import ScrollRail from "@/components/ScrollRail/ScrollRail";
 import { startScroll, scrollToTarget, jumpTo } from "@/lib/scroll";
 import PageLoading from "@/components/PageLoading/PageLoading";
+import { budgetPhone, whenHeroQuiet } from "@/lib/heroIdle";
 import { PHONE_STILL } from "@/lib/perf";
 import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
 import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
@@ -71,7 +72,10 @@ function HomePage() {
   // Mount below-the-fold chunk on first user scroll/interaction or deep-link (keeps initial LCP & main thread ultra-fast)
   const [restReady, setRestReady] = useState(false);
   useEffect(() => {
+    if (restReady) return;
     let done = false;
+    let cancelWait;
+    let fallback;
     // (a tap is not a reason: tapping the menu used to build the whole home page while the next page opened)
     const EVENTS = ["scroll", "wheel", "keydown"];
     const go = (urgent) => {
@@ -81,7 +85,14 @@ function HomePage() {
       if (urgent) setRestReady(true);
       else startTransition(() => setRestReady(true));
     };
-    const now = () => go(false);
+    const now = () => {
+      clearTimeout(fallback);
+      if (!budgetPhone()) return go(false);
+      EVENTS.forEach((e) => window.removeEventListener(e, now));
+      // Start the download on the first swipe, but keep React off that swipe.
+      loadHomeRest().catch(() => {});
+      cancelWait = whenHeroQuiet(() => go(false), 1.6);
+    };
     if (
       window.scrollY > 10 ||
       window.location.hash ||
@@ -91,10 +102,13 @@ function HomePage() {
       return undefined;
     }
     EVENTS.forEach((e) => window.addEventListener(e, now, { passive: true }));
+    if (budgetPhone()) fallback = setTimeout(now, 12000);
     return () => {
+      clearTimeout(fallback);
+      cancelWait?.();
       EVENTS.forEach((e) => window.removeEventListener(e, now));
     };
-  }, []);
+  }, [restReady]);
 
   // Don't wait for the first scroll: once the hero has painted and the browser is idle, download the rest of the
   // home page (one chunk) plus the hero's other layer images, then mount it in a low-priority transition. By the
@@ -109,6 +123,9 @@ function HomePage() {
         if (cancelled) return;
         // (the hero's pictures are already loaded by the hero itself – no second copy is fetched here)
         const chunk = loadHomeRest().catch(() => { });
+        // On budget phones the first effect handles the swipe. Only warm the
+        // module here, without a second listener racing the quiet period.
+        if (budgetPhone()) return;
         const mountRest = () =>
           chunk.then(() => {
             if (cancelled) return;

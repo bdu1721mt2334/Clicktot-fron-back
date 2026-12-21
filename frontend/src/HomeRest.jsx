@@ -1,3 +1,4 @@
+import { budgetPhone, whenHeroQuiet } from "@/lib/heroIdle";
 import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Code-split below-the-fold home page sections (including AboutReveal) so the hero paints with minimal initial JS and CSS.
 import { startTransition, useEffect, useRef, useState } from "react";
@@ -62,6 +63,7 @@ function WorkCover({ reduced, theme, children }) {
    one big step was a single 0.5 s freeze ("Total Blocking Time"). Anything that needs the whole page right away
    (a #link, a reload half-way down, the visitor already scrolling) skips straight to the last step. */
 const LAST = 4;
+const HERO_PIN_SCREENS = 3.4; // 440lvh Earthrise minus the sticky screen
 const idle = (fn) =>
   window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: 700 }) : setTimeout(fn, 120);
 
@@ -70,14 +72,24 @@ export default function HomeRest({ reduced, theme = "light" }) {
   // the About bars close in the orbit's own background colour, so the Services orbit continues the same page
   const orbitColor = theme === "dark" ? "#0d1118" : "#e9e6df";
 
-  const [stage, setStage] = useState(() =>
-    typeof window === "undefined" || reduced || location.hash || window.scrollY > 10 ? LAST : 1
-  );
+  const [stage, setStage] = useState(() => {
+    if (typeof window === "undefined" || reduced || location.hash) return LAST;
+    const threshold = budgetPhone() ? window.innerHeight * HERO_PIN_SCREENS : 10;
+    return window.scrollY > threshold ? LAST : 1;
+  });
   // About / Projects (or any page) open on top: the rest waits until the visitor is back on the home page,
   // so the page that is opening does not have to share the phone with it
   const onHome = usePathname().replace(/\/+$/, "") === "";
   useEffect(() => {
     if (stage >= LAST || !onHome) return undefined;
+    // Keep the existing staged render during the pinned hero. A scroll
+    // used to force all four stages into one frame, even on the first swipe.
+    if (budgetPhone()) {
+      return whenHeroQuiet(() => {
+        const urgent = location.hash || window.scrollY >= window.innerHeight * HERO_PIN_SCREENS;
+        startTransition(() => setStage(s => urgent ? LAST : Math.min(LAST, s + 1)));
+      }, HERO_PIN_SCREENS);
+    }
     let id = 0;
     const all = () => setStage(LAST);
     const next = () => {
