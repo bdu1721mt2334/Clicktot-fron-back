@@ -8,7 +8,7 @@
 //                  their own row as the page scrolls to it (the slot keeps a faint ghost). Scroll back up and they return.
 //   The flying cards live in one absolutely-positioned layer that covers the whole section: their start (stack) and end
 //   (grid slot) positions are measured from placeholder elements, so the landing is pixel-exact at any screen size.
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PHONE_STILL } from "@/lib/perf";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate, setNavRect } from "@/lib/router";
@@ -207,12 +207,16 @@ export default function ServicesShowcase({ category = null }) {
   /* ── a shared /service/<category> link (or the menu): land on that category's row ── */
   const catSlug = category?.slug || null;
   const firstLink = useRef(true);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!catSlug) return undefined;
     const k = cats.findIndex((c) => c.slug === catSlug);
     if (k < 0) return undefined;
     const first = firstLink.current;
     firstLink.current = false;
+    if (PHONE_STILL) {
+      goRow(k, true);
+      return undefined;
+    }
     const t = setTimeout(() => goRow(k, first), first ? 450 : 0);
     return () => clearTimeout(t);
   }, [catSlug, cats, goRow]);

@@ -18,6 +18,60 @@ const hasOwnMotion = (el) => {
   return !!el.querySelector(":scope > span[aria-hidden='true'], :scope .rg-rise");
 };
 
+// Observe whole text blocks, including nodes added by lazy routes. No scroll handler,
+// layout measurements, delayed word timers or hidden initial state.
+export function attachMobileFade(root, home = false) {
+  if (!PHONE_STILL || !root || typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
+  const selector = "h1,h2,h3,h4,h5,p,blockquote,figcaption,dt,dd,[data-mobile-copy]";
+  const skip = "nav,footer,.ft,svg,.sr-only,[hidden],.rk,.preloader-progress-bar,.preloader-mask,form,[aria-hidden=true]";
+  const observed = new Set();
+  const first = new WeakSet();
+  const io = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!observed.has(target)) continue;
+      // On the first paint start readable, then brighten. Later crossings use
+      // the CSS transition in either direction, including a reversed swipe.
+      if (!first.has(target)) {
+        first.add(target);
+        if (isIntersecting) target.animate?.([{ opacity: 0.62 }, { opacity: 1 }],
+          { duration: 280, easing: "ease-out" });
+      }
+      target.classList.toggle("ct-copy-edge", !isIntersecting);
+      target.classList.toggle("ct-copy-in", isIntersecting);
+    }
+  }, { root: home ? null : root, rootMargin: "-10% 0px -7% 0px" });
+  const each = (node, fn) => {
+    if (node.nodeType !== 1) return;
+    if (node.matches(selector)) fn(node);
+    node.querySelectorAll(selector).forEach(fn);
+  };
+  function add(el) {
+    if (observed.has(el) || el.closest(skip) || el.parentElement?.closest(selector)) return;
+    if (home && (!el.closest(".ct-home-flow") || el.closest("header,[data-text-fade=off], .ct-home-flow > :first-child"))) return;
+    observed.add(el);
+    io.observe(el);
+  }
+  function remove(el) {
+    if (!observed.delete(el)) return;
+    io.unobserve(el);
+    el.classList.remove("ct-copy-in", "ct-copy-edge");
+  }
+  each(root, add);
+  const changes = new MutationObserver(records => {
+    for (const record of records) {
+      record.removedNodes.forEach(node => each(node, remove));
+      record.addedNodes.forEach(node => each(node, add));
+    }
+  });
+  changes.observe(root, {childList:true, subtree:true});
+  return () => {
+    changes.disconnect();
+    io.disconnect();
+    observed.forEach(remove);
+  };
+}
+
 /** Attach continuous fade-in to every text element inside `root` (now and added later). */
 export function attachTextFade(root, { skipVisible = false } = {}) {
   if (!root || typeof IntersectionObserver === "undefined") return () => {};
@@ -97,6 +151,7 @@ export function attachTextFade(root, { skipVisible = false } = {}) {
 export function useTextFade(reduced) {
   useEffect(() => {
     if (reduced) return undefined;
+    if (PHONE_STILL) return attachMobileFade(document.getElementById("root"), true);
     return attachTextFade(document.getElementById("root"), { skipVisible: false });
   }, [reduced]);
 }

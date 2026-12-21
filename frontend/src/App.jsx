@@ -261,6 +261,17 @@ function HomePage() {
 
   // Fetch every inner page ahead of time (see below)
   useEffect(() => {
+    // Mobile loads the requested page on demand. Do not parse every other
+    // route in the middle of the visitor's first swipe.
+    if (PHONE_STILL) {
+      const warmMenu = () => {
+        if (navigator.connection?.saveData) return;
+        [loaders.blog, () => import("@/pages/About/AboutClicktots"),
+          () => import("@/pages/Projects/AllProjects")].forEach(load => load().catch(() => {}));
+      };
+      window.addEventListener("clicktots:warm-pages", warmMenu, { once: true });
+      return () => window.removeEventListener("clicktots:warm-pages", warmMenu);
+    }
     const EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"];
     // Every page's code is fetched ahead, one after another, so a tap in the menu opens the page at once
     // (on a phone network, waiting for a page's code after the tap looked like the site was stuck).
@@ -294,14 +305,7 @@ function HomePage() {
     };
     const onFirst = () => idle(() => warmNow(800));
     EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true, once: true }));
-    const onMenu = () => {
-      if (PHONE_STILL && !navigator.connection?.saveData) {
-        // Start the common routes together, before the visitor chooses a link.
-        [loaders.blog, () => import("@/pages/About/AboutClicktots"),
-          () => import("@/pages/Projects/AllProjects")].forEach(load => load().catch(() => {}));
-      }
-      warmNow(450);
-    }; // after the menu's own opening animation
+    const onMenu = () => warmNow(450); // after the menu's own opening animation
     window.addEventListener("clicktots:warm-pages", onMenu);
     const onLoad = () => setTimeout(() => idle(() => warmNow()), 3500);
     if (document.readyState === "complete") onLoad();

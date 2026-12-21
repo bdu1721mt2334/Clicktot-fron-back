@@ -60,7 +60,7 @@ export default function BlurReveal({
   const lines = String(text).split("\n");
 
   return (
-    <Tag ref={ref} className={cn(className)}>
+    <Tag ref={ref} data-mobile-copy={PHONE_STILL ? "" : undefined} className={cn(className)}>
       <span className="sr-only">{plain.split("\n").join(" ")}</span>
       {lines.map((line, li) => {
         const words = line.split(" ").filter(Boolean);

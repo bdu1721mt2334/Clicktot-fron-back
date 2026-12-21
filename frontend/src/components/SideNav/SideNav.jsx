@@ -1,3 +1,4 @@
+import { PHONE_STILL } from "@/lib/perf";
 // Purpose: The animated side navigation drawer opened by the menu icon. Day / night aware (follows the site theme),
 // with a circular reveal from the menu button, staggered numbered links, a drill-down Services panel and a
 // built-in day/night switch.
@@ -77,6 +78,11 @@ export function SideNav({
   // reset the drill-down once the drawer has closed
   useEffect(() => {
     if (open) return undefined;
+    if (PHONE_STILL) {
+      setLevel("root");
+      setCatSlug(null);
+      return undefined;
+    }
     const t = setTimeout(() => {
       setLevel("root");
       setCatSlug(null);
@@ -110,6 +116,8 @@ export function SideNav({
 
   const title = level === "services" ? "Services" : activeCat?.name || "Services";
 
+  // A closing backdrop must not receive the first swipe on the new page.
+  if (PHONE_STILL && !open) return null;
   return createPortal(
     <MotionConfig reducedMotion="user">
       <AnimatePresence>

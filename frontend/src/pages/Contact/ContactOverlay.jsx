@@ -4,7 +4,8 @@ import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
 import { useShutterStage } from "@/hooks/useShutterStage";
-import { attachTextFade } from "@/hooks/useTextFade";
+import { PHONE_STILL } from "@/lib/perf";
+import { attachMobileFade, attachTextFade } from "@/hooks/useTextFade";
 import useSiteTheme from "@/hooks/useSiteTheme";
 import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
@@ -17,7 +18,7 @@ function ContactContent({ onClose }) {
   const [theme] = useSiteTheme();
 
   // text fades in as it comes into view
-  useEffect(() => attachTextFade(scrollRef.current, { skipVisible: false }), []);
+  useEffect(() => PHONE_STILL ? attachMobileFade(scrollRef.current) : attachTextFade(scrollRef.current, { skipVisible: false }), []);
 
   // Native scrolling (no smoothing). The footer is position:fixed, so pass its wheel on to the page.
   useEffect(() => {

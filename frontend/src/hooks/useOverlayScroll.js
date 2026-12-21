@@ -6,7 +6,8 @@
 //   itself, so the wheel works everywhere on the page. With reduced motion (no Lenis) a small forwarder does it.
 import { useEffect } from "react";
 import Lenis from "lenis";
-import { PERF } from "@/lib/perf";
+import { PHONE_STILL } from "@/lib/perf";
+import { attachMobileFade } from "./useTextFade";
 
 export function useOverlayScroll(scrollRef, contentRef, deps = []) {
   useEffect(() => {
@@ -21,20 +22,20 @@ export function useOverlayScroll(scrollRef, contentRef, deps = []) {
     const ro = new ResizeObserver(setVh);
     ro.observe(wrapper);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (PHONE_STILL || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const stopFade = attachMobileFade(wrapper);
       const onWheel = (e) => {
         if (e.target.closest?.(".ft")) wrapper.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
       };
       wrapper.addEventListener("wheel", onWheel, { passive: true });
       return () => {
+        stopFade();
         ro.disconnect();
         wrapper.removeEventListener("wheel", onWheel);
       };
     }
 
-    // phones / tablets: the browser's own momentum scrolling is smoother (and cheaper) than JS-driven smoothing,
-    // and there is no wheel to forward. Every page that reads wrapper.__lenis already falls back to native scroll.
-    if (PERF.coarse) return () => ro.disconnect();
+
 
     // a softer lerp + slightly lighter wheel = the glide of the home page (services, paths, blog, career …)
     const lenis = new Lenis({ wrapper, content, lerp: 0.085, wheelMultiplier: 0.9, touchMultiplier: 1.2, smoothWheel: true, autoRaf: true });

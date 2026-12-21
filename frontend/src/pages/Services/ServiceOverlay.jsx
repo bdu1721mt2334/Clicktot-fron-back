@@ -111,9 +111,9 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
 
   // switching to another service starts at the top of its page
   const slug = current ? current.slug : "";
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: 0 });
-  }, [slug]);
+  useLayoutEffect(() => {
+    if (open && scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [open, slug]);
 
   /* smooth (Lenis) scrolling inside the service page – the site's own Lenis is stopped while it's open.
      The instance is kept on the scroller (__lenis) so the rocket story's step rail can scroll with it. */
