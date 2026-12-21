@@ -1,4 +1,3 @@
-import MobileEntry from "@/components/MobileEntry";
 // Purpose: Compose the home page sections and coordinate navigation, shared scrolling, and service overlays.
 import { useState, useCallback, useEffect, useRef, lazy, Suspense, startTransition } from "react";
 import { Navbar } from "@/components/Navbar/Navbar";
@@ -414,8 +413,6 @@ function HomePage() {
 
   return (
     <div className="relative min-h-screen bg-[#05070c] text-[#10291a] selection:bg-[#0a84ff] selection:text-white font-sans antialiased overflow-x-clip">
-      <MobileEntry path={pathname} service={service?.crumb || service?.name}
-        category={hubRoute ? findHubCategory(hubCat)?.name : null} />
       {/* Navbar: shown immediately on first paint */}
       <Navbar
         isRevealed={revealed}

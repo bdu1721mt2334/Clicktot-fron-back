@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: One blog post, full screen, at /blog/<slug>.
 //   - The cover you clicked in the list FLIES into the article hero (same glide as the service pages:
 //     left/top/width/height so the photo never stretches), while the title reveals word by word.
@@ -140,7 +141,7 @@ export default function BlogArticle({ post, scrollRef }) {
           ))}
         </h1>
         <motion.p className="ba-lede" initial={PHONE_STILL ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0, transition: { delay: delayBase + 0.35, duration: 0.8, ease: EASE } }}>
-          {post.summary}
+          <MobileWords>{post.summary}</MobileWords>
         </motion.p>
 
         <div ref={coverRef} className="ba-cover" style={{ opacity: landed ? 1 : 0 }}>

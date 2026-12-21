@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: Implement the Earthrise pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -554,13 +555,13 @@ export function Earthrise() {
               className="ct-home-h1 font-telemetry text-label font-bold text-white/90 uppercase"
               style={{ fontSize: '0.95rem', fontSynthesis: 'weight', fontSynthesisWeight: 'auto', textShadow: '0 1px 10px rgba(0, 6, 18, 0.85)' }}
             >
-              {hero.kicker}
+              <MobileWords>{hero.kicker}</MobileWords>
             </h1>
             <p
               className="mt-3 px-4 font-hero text-[13.5px] sm:text-[1.15rem] font-bold tracking-[0.2em] sm:tracking-[0.46em] text-white uppercase"
               style={{ fontSynthesis: 'weight', fontSynthesisWeight: 'auto', textShadow: '0 2px 14px rgba(0, 6, 18, 0.9)' }}
             >
-              {hero.prompt}
+              <MobileWords>{hero.prompt}</MobileWords>
             </p>
             <span aria-hidden="true" className="mt-6 inline-block animate-bounce font-bold text-white/85 motion-reduce:animate-none">
               ↓

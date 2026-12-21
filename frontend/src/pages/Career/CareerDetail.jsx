@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: Job detail & application form view (/career/:slug, e.g. /career/web-developer).
 //   NEW: when opened from a card, `flying` is true while the role image glides up from the card.
 //   The page frame is already here, the image lands in it, then the role text fades in.
@@ -182,7 +183,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
               <BlurReveal key={flying ? "wait" : "go"} text={role.title} by="word" delay={0.05} />
             </h1>
 
-            <p className="ct-lead ct-soft mt-4 max-w-2xl">{role.shortSummary}</p>
+            <p className="ct-lead ct-soft mt-4 max-w-2xl"><MobileWords>{role.shortSummary}</MobileWords></p>
           </motion.div>
         </div>
 

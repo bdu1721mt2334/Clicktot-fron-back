@@ -213,7 +213,7 @@ html[data-instant-pages] :is(.cn-pass, .cn-map, .cn-hero h1, .cn-hero p, .ss-in)
   filter: none;
 }
 html[data-instant-pages] .cs-iron [data-text-anim] { visibility: visible; }
-html[data-instant-pages] .cs-iron :is(.preloader-mask, .preloader-progress-bar) { display: none; }
+html[data-instant-pages] .cs-iron .hero-img img { transform:none; will-change:auto; }
 
 /* Keep the scrolling surface above the background in WebKit. */
 @media (max-width:767px), (pointer:coarse) and (max-height:500px) and (max-width:960px) {

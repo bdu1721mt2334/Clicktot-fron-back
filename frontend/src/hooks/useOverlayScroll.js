@@ -4,13 +4,15 @@
 //   Browsers do NOT chain wheel scrolling from a fixed element into the scroller behind it, so with plain native
 //   scrolling the page stops responding whenever the pointer is over the footer. Lenis listens on the wrapper
 //   itself, so the wheel works everywhere on the page. With reduced motion (no Lenis) a small forwarder does it.
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import Lenis from "lenis";
 import { PHONE_STILL } from "@/lib/perf";
 import { attachMobileFade } from "./useTextFade";
 
+const useEntryEffect = PHONE_STILL ? useLayoutEffect : useEffect;
+
 export function useOverlayScroll(scrollRef, contentRef, deps = []) {
-  useEffect(() => {
+  useEntryEffect(() => {
     const wrapper = scrollRef.current;
     const content = contentRef?.current || wrapper?.firstElementChild;
     if (!wrapper || !content) return undefined;

@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The /service page's main showcase, scroll-driven but NOT pinned (it runs on the overlay's own scroller).
 //   1. hero      → headline + "Take free audit" / "Explore" on the left, the five service cards fanned in a stack on the right
 //   2. explore   → "Five core disciplines built to scale your brand." – as you scroll, the five stacked cards fly DOWN out of
@@ -131,12 +132,12 @@ function Intro({ onAudit, onExplore }) {
         <span>· {HUB_SERVICES.length} capabilities, one growth system</span>
       </div>
       <h1 className="ss-h2 ss-in ct-h1" style={{ "--i": 1 }}>
-        Services built to <span>grow your brand.</span>
+        <MobileWords>Services built to</MobileWords>{" "}<span><MobileWords>grow your brand.</MobileWords></span>
       </h1>
-      <p className="ss-lede ss-in ct-lead" style={{ "--i": 2 }}>
+      <p className="ss-lede ss-in ct-lead" style={{ "--i": 2 }}><MobileWords>
         From predictive SEO and performance media to brand systems and AI-ready web engineering, explore every
         capability we ship.
-      </p>
+      </MobileWords></p>
       <div className="ss-ctas ss-in" style={{ "--i": 3 }}>
         <LiquidDyeButton label="Take Free Audit" arrow="→" size="md" buttonWidth={196} buttonHeight={46} onClick={onAudit} />
         <LiquidDyeButton label="Explore" arrow="↓" size="md" buttonWidth={156} buttonHeight={46} onClick={onExplore} />
@@ -496,8 +497,8 @@ export default function ServicesShowcase({ category = null }) {
             <p className="ss-eyebrow">
               {pad(i + 1)} / {pad(N)} · Individual services
             </p>
-            <h2 className="ss-h3 ct-h2">{cat.name}</h2>
-            <p className="ss-lede ct-p">{cat.blurb}</p>
+            <h2 className="ss-h3 ct-h2"><MobileWords>{cat.name}</MobileWords></h2>
+            <p className="ss-lede ct-p"><MobileWords>{cat.blurb}</MobileWords></p>
             <ServiceList cat={cat} image={images[i]} onOpen={openService} />
           </div>
         </article>

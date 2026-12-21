@@ -1,5 +1,5 @@
 // Purpose: The Contact overlay (/contact). Same transition, background, breadcrumbs and footer as Blog.
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
@@ -13,12 +13,14 @@ import Footer from "@/components/Footer/Footer";
 import { navigate } from "@/lib/router";
 import ContactPage from "./ContactPage";
 
+const useEntryEffect = PHONE_STILL ? useLayoutEffect : useEffect;
+
 function ContactContent({ onClose }) {
   const scrollRef = useRef(null);
   const [theme] = useSiteTheme();
 
   // text fades in as it comes into view
-  useEffect(() => PHONE_STILL ? attachMobileFade(scrollRef.current) : attachTextFade(scrollRef.current, { skipVisible: false }), []);
+  useEntryEffect(() => PHONE_STILL ? attachMobileFade(scrollRef.current) : attachTextFade(scrollRef.current, { skipVisible: false }), []);
 
   // Native scrolling (no smoothing). The footer is position:fixed, so pass its wheel on to the page.
   useEffect(() => {

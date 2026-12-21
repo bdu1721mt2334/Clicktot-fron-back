@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The About page – wave-cut hero, four animated stat cards, "What we do", a pinned "How we work" stage
 // (wave rail + animated scene per step), then Awards & Milestones and the footer.
 // The animated background and smooth scrolling come from AboutClicktots (same background as Projects / Blogs / Career).
@@ -417,9 +418,9 @@ function Hero() {
                 </span>
               ))}
             </h1>
-            <p className="abx-intro ct-lead">
+            <p className="abx-intro ct-lead"><MobileWords>
               We are a digital marketing agency in Chennai. We help brands get found, get noticed and get chosen, with strategy, creative and performance marketing that work together instead of in silos.
-            </p>
+            </MobileWords></p>
             <div ref={ctaRef} className="abx-hero-cta">
               <LiquidDyeButton label="Let's connect" size="md" buttonWidth={190} buttonHeight={46} arrow="↗" onClick={talk} />
             </div>
@@ -548,11 +549,11 @@ function WhatWeDo({ sectionRef }) {
         <div className="abx-what-head">
           <Reveal>
             <p className="abx-eyebrow">What we do</p>
-            <h2 className="abx-h2 ct-h2">One team for strategy, creative and performance.</h2>
+            <h2 className="abx-h2 ct-h2"><MobileWords>One team for strategy, creative and performance.</MobileWords></h2>
           </Reveal>
-          <Reveal as="p" delay={0.1} className="abx-lead ct-p">
+          <Reveal as="p" delay={0.1} className="abx-lead ct-p"><MobileWords>
             Most agencies hand your brand from one specialist to the next. We keep everyone in the same room, so the plan, the creative and the numbers all point the same way, and your brand gets found, noticed and chosen.
-          </Reveal>
+          </MobileWords></Reveal>
         </div>
 
         <div className="abx-pillars">
@@ -564,8 +565,8 @@ function WhatWeDo({ sectionRef }) {
                 </span>
                 <span className="abx-no">{p.n}</span>
               </div>
-              <h3 className="ct-h3">{p.title}</h3>
-              <p className="ct-p">{p.text}</p>
+              <h3 className="ct-h3"><MobileWords>{p.title}</MobileWords></h3>
+              <p className="ct-p"><MobileWords>{p.text}</MobileWords></p>
               <div className="abx-chips">{p.tags.map((t) => <span key={t} className="abx-chip">{t}</span>)}</div>
             </Reveal>
           ))}

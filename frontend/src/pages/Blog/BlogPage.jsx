@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 import { phoneView } from "@/components/MobileEntry";
 // Purpose: The Blog page (list).
 //   1. Hero    – headline (sans + italic serif), a rotating "search the journal" topic line, and the latest
@@ -231,7 +232,7 @@ function Row({ post, flip, n, onOpen }) {
           </a>
         </motion.h3>
         <motion.p variants={txt} className="bl-row-p">
-          {post.summary}
+          <MobileWords>{post.summary}</MobileWords>
         </motion.p>
         <motion.div variants={txt} className="mt-2 inline-block">
           <a className="bl-read-link" href={`/blog/${post.slug}`} onClick={open}>
@@ -421,10 +422,10 @@ export default function BlogPage({ scrollRef, onBeforeOpen }) {
         </motion.p>
         <h1 id="bl-title" className="bl-h1">
           <motion.span className="bl-h1-a" initial={PHONE_STILL ? false : { opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.2, duration: 1, ease: EASE } }}>
-            Fresh ideas for growth.
+            <MobileWords>Fresh ideas for growth.</MobileWords>
           </motion.span>
           <motion.span className="bl-h1-b bl-serif" initial={PHONE_STILL ? false : { opacity: 0, y: 30, filter: "blur(10px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: { delay: 0.38, duration: 1, ease: EASE } }}>
-            Straight from our team.
+            <MobileWords>Straight from our team.</MobileWords>
           </motion.span>
         </h1>
         <SearchBar value={query} onChange={onSearch} onSubmit={scrollToList} />
@@ -442,7 +443,7 @@ export default function BlogPage({ scrollRef, onBeforeOpen }) {
           {q ? `${list.length} result${list.length === 1 ? "" : "s"} for “${query.trim()}”` : `All articles · ${POSTS.length}`}
         </motion.p>
         <motion.h2 id="bl-all" className="bl-h2 bl-serif" {...fadeHead}>
-          Fresh reads. Zero fluff.
+          <MobileWords>Fresh reads. Zero fluff.</MobileWords>
         </motion.h2>
         {list.length === 0 && (
           <p className="bl-empty" role="status">

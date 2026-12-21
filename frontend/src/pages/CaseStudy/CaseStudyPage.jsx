@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Case Study page (/case-study) – intro ported from the IronStride HTML / CSS / JS source, then the grid.
 //   Intro (GSAP, same timings as the source):
@@ -38,6 +39,7 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
   const root = useRef(null);
 
   useLayoutEffect(() => {
+    if (PHONE_STILL) return undefined;
     setupGsap();
     const el = root.current;
     if (!el) return undefined;
@@ -226,6 +228,7 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
       <div className="cs-container">
         <header className="header" aria-hidden="true" />
 
+        {!PHONE_STILL && <>
         <div className="preloader-progress-bar" data-text-fade="off">
           <div className="preloader-bg" />
           <div className="preloader-logo">
@@ -235,6 +238,7 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
           </div>
         </div>
         <div className="preloader-mask" />
+        </>}
 
         <section className="hero-section" data-text-fade="off">
           <div className="wrapper">
@@ -250,14 +254,12 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
                   </p>
                   <div className="divider" />
                   <h1 className="ct-h1" data-text-anim="headerAnimation" aria-label="Case Study">
-                    Case
-                    <br />
-                    Study
+                  <MobileWords>Case</MobileWords><br /><MobileWords>Study</MobileWords>
                   </h1>
-                  <p className="hero-lede ct-lead" data-text-anim="bodyAnimation">
+                  <p className="hero-lede ct-lead" data-text-anim="bodyAnimation"><MobileWords>
                     Behind every result is a working session like this one: real data on the table, a clear goal and a
                     team that owns the outcome.
-                  </p>
+                  </MobileWords></p>
                 </div>
 
                 {/* just a small scroll button – keeps the people in the photo clear */}
@@ -274,7 +276,7 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
           <div className="wrapper">
             <div className="cs-work-head">
               <p className="cs-work-k">Selected work · {CASE_STUDIES.length} stories</p>
-              <h2 className="cs-work-h ct-h2">Problems we solved, and what changed after.</h2>
+              <h2 className="cs-work-h ct-h2"><MobileWords>Problems we solved, and what changed after.</MobileWords></h2>
               <p className="cs-work-p">Point at a story to bring it forward. Open it for the full brief, the plan and the results.</p>
             </div>
             <div data-text-fade="off">

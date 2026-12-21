@@ -1,3 +1,4 @@
+import { MobileWords } from "@/components/MobileEntry";
 // Purpose: one case study (/case-study/<slug>).
 //   The picture clicked in the grid flies from its tile to the front (fixed "flyer" → the hero frame), then
 //   the text fades in: meta, the title word by word (blur → sharp), the summary, and every section below
@@ -112,7 +113,7 @@ export default function CaseStudyDetail({ item, scrollRef }) {
           ))}
         </h1>
         <motion.p className="csd-lede ct-lead" {...fadeUp(d0 + 0.4)}>
-          {item.summary}
+          <MobileWords>{item.summary}</MobileWords>
         </motion.p>
         <motion.ul className="csd-tags" {...fadeUp(d0 + 0.55)}>
           {item.services.map((s) => (
