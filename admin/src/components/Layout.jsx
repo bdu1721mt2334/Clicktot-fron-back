@@ -11,11 +11,12 @@ const NAV = [
     ['/emails', 'Email log', 'emails', ['super_admin', 'hr', 'sales']],
   ] },
   { group: 'Admin', items: [
+    ['/website', 'Website', 'website', ['super_admin']],
     ['/users', 'Users and roles', 'users', ['super_admin']],
     ['/audit', 'Audit log', 'audit', ['super_admin']],
   ] },
 ];
-const TITLES = { '/': 'Overview', '/enquiries': 'Enquiries', '/applications': 'Applications', '/emails': 'Email log', '/users': 'Users and roles', '/audit': 'Audit log' };
+const TITLES = { '/': 'Overview', '/enquiries': 'Enquiries', '/applications': 'Applications', '/emails': 'Email log', '/users': 'Users and roles', '/audit': 'Audit log', '/website': 'Website' };
 const roleLabel = (r) => ({ super_admin: 'Super admin', hr: 'HR', sales: 'Sales' }[r] || r);
 
 export default function Layout() {

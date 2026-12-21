@@ -75,6 +75,20 @@ export const CAREER_ROLES = {
   'seo-growth-lead': 'SEO & Organic Growth Lead',
   'social-content-strategist': 'Social Media & Content Strategist',
 };
+// The 10 home-page service cards (frontend: src/pages/Services/servicesData.js → SERVICE_CARDS).
+// id = the card title in lower-case-with-dashes; the website uses the same rule.
+export const HOME_SERVICE_CARDS = {
+  'predictive-analytics': 'Predictive Analytics',
+  'algorithmic-social': 'Algorithmic Social',
+  'full-stack-web-dev': 'Full-Stack Web Dev',
+  'technical-ai-seo': 'Technical & AI SEO',
+  'generative-content': 'Generative Content',
+  'growth-strategy': 'Growth Strategy',
+  'google-meta-ppc': 'Google & Meta PPC',
+  'e-commerce-scaling': 'E-Commerce Scaling',
+  'video-motion-ads': 'Video & Motion Ads',
+  'cro-ai-chat-funnels': 'CRO & AI Chat Funnels',
+};
 export const ROLES = ['super_admin', 'hr', 'sales'];
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'qualified', 'won', 'lost', 'spam'];
 export const APPLICATION_STATUSES = ['new', 'reviewing', 'shortlisted', 'interview', 'offered', 'hired', 'rejected'];

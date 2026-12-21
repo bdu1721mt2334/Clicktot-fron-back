@@ -6,6 +6,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate } from "@/lib/router";
 import { SERVICE_CARDS, serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
 import { servicePathFor } from "@/pages/Services/serviceRoutes";
+import { useSiteSettings, cardId } from "@/lib/siteSettings";
 import "./RingGallery.css";
 import { useOrbitRefs, OrbitHud, orbitHeaderBottom, updateOrbit } from "./orbit/Orbit";
 
@@ -77,10 +78,17 @@ export default function RingGallery({ overlapTop = true }) {
   slideOverRef.current = overlapTop;
   const reduced = useReducedMotion();
 
+  // cards hidden in the admin panel (Website page) are left out; the ring keeps its 10 places,
+  // so the visible cards fill them in turn
+  const { hiddenServices } = useSiteSettings();
+  const SHOWN = useMemo(() => {
+    const list = SERVICE_CARDS.filter((c) => !hiddenServices.includes(cardId(c.title)));
+    return list.length ? list : SERVICE_CARDS;
+  }, [hiddenServices]);
   const CARDS = useMemo(
     () =>
       Array.from({ length: COUNT }, (_, i) => {
-        const c = SERVICE_CARDS[i % SERVICE_CARDS.length];
+        const c = SHOWN[i % SHOWN.length];
         const svc = serviceByCategory(c.category);
         return {
           title: svc.name,
@@ -94,7 +102,7 @@ export default function RingGallery({ overlapTop = true }) {
           video: c.video,
         };
       }),
-    []
+    [SHOWN]
   );
 
   const cardAt = useCallback((slot) => CARDS[mod(FIRST_OFFSET - slot, COUNT)], [CARDS]);

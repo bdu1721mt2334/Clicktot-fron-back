@@ -74,8 +74,18 @@ const auditSchema = new Schema({
 for (const op of ['updateOne', 'updateMany', 'findOneAndUpdate', 'findOneAndDelete', 'deleteOne', 'deleteMany', 'replaceOne'])
   auditSchema.pre(op, () => { throw new Error('Audit logs are append-only'); });
 
+// Website controls set in the admin panel (one document, _id "site"): which career cards and
+// home-page service cards are hidden. Hidden lists, so anything new shows by default.
+const siteSettingsSchema = new Schema({
+  _id: { type: String, default: 'site' },
+  hiddenRoles: { type: [String], default: [] },
+  hiddenServices: { type: [String], default: [] },
+  updatedBy: String,
+}, { timestamps: true, versionKey: false });
+
 export const Enquiry = model('Enquiry', enquirySchema);
 export const Application = model('Application', applicationSchema);
 export const AdminUser = model('AdminUser', adminUserSchema);
 export const EmailLog = model('EmailLog', emailLogSchema);
 export const AuditLog = model('AuditLog', auditSchema);
+export const SiteSettings = model('SiteSettings', siteSettingsSchema);

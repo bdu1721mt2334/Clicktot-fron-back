@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin, Clock } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { CAREER_ROLES } from "./careerData";
+import { useSiteSettings } from "@/lib/siteSettings";
 
 const CARD_W = 296;
 const CARD_H = 414;
@@ -899,15 +900,25 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
 });
 
 export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMeasured }) {
+  // career cards hidden in the admin panel (Website page) are left out
+  const { hiddenRoles } = useSiteSettings();
+  const roles = useMemo(() => {
+    const shown = CAREER_ROLES.filter((r) => !hiddenRoles.includes(r.slug));
+    const list = shown.length ? shown : CAREER_ROLES;
+    // number the cards that are showing ("1 / 3" …)
+    return list.map((r, i) => ({ ...r, cardNumber: `${i + 1} / ${list.length}` }));
+  }, [hiddenRoles]);
   const stageRef = useRef(null);
   const cardHandlesRef = useRef({});
 
-  const [currentIndex, setCurrentIndex] = useState(() => lastDeckIndex);
+  const [rawIndex, setCurrentIndex] = useState(() => lastDeckIndex);
+  // if the admin hid cards while one further along was open, stay within the cards that remain
+  const currentIndex = rawIndex < roles.length ? rawIndex : 0;
   const [slideDir, setSlideDir] = useState(1);
   const [box, setBox] = useState({ w: 960, h: 600 });
   const [applyCursor, setApplyCursor] = useState(null);
 
-  const count = CAREER_ROLES.length;
+  const count = roles.length;
   const twoUp = box.w >= 700;
 
   useEffect(() => {
@@ -965,8 +976,8 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
       ]
     : [{ idx: currentIndex, x: cx }];
 
-  const primaryRole = CAREER_ROLES[currentIndex];
-  const secondaryRole = twoUp ? CAREER_ROLES[(currentIndex + 1) % count] : null;
+  const primaryRole = roles[currentIndex];
+  const secondaryRole = twoUp ? roles[(currentIndex + 1) % count] : null;
 
   /* Coming back from a role page: report where the first visible card's image sits */
   useEffect(() => {
@@ -999,7 +1010,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
 
   const handleMore = useCallback(
     (slug) => {
-      const idx = CAREER_ROLES.findIndex((r) => r.slug === slug);
+      const idx = roles.findIndex((r) => r.slug === slug);
       if (idx >= 0) lastDeckIndex = idx;
       const handle = cardHandlesRef.current[slug];
       if (handle?.flipToFrontAndLaunch) {
@@ -1082,7 +1093,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
         <div className="absolute inset-0">
           <AnimatePresence initial={false} custom={slideDir}>
             {slots.map(({ idx, x }) => {
-              const item = CAREER_ROLES[idx];
+              const item = roles[idx];
               return (
                 <HangingRoleCard
                   key={item.slug}
@@ -1119,7 +1130,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
       {/* Dots + Direct "More Details" Actions */}
       <div className="flex flex-col items-center gap-4 -mt-2">
         <div className="ct-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 backdrop-blur-md">
-          {CAREER_ROLES.map((item, idx) => {
+          {roles.map((item, idx) => {
             const isShown = idx === currentIndex || (twoUp && idx === (currentIndex + 1) % count);
             return (
               <button

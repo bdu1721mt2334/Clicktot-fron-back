@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
-import { Enquiry, Application } from '../models/index.js';
+import { Enquiry, Application, SiteSettings } from '../models/index.js';
 import { CAREER_ROLES } from '../config/env.js';
 import { enquiryLimiter, applicationLimiter, hashIp } from '../middleware/security.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
@@ -13,6 +13,18 @@ import { validateResume, scanResume, storeEncrypted, deleteStored, safeFileName,
 const r = Router();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_RESUME_BYTES, files: 1, fields: 12, fieldSize: 8 * 1024 } });
+
+// What the website should hide (set in the admin panel → Website). Read by every visitor, so it is tiny and cached briefly.
+r.get('/site-settings', async (_req, res) => {
+  try {
+    const s = await SiteSettings.findById('site').lean();
+    res.set('Cache-Control', 'public, max-age=30');
+    res.json({ hiddenRoles: s?.hiddenRoles || [], hiddenServices: s?.hiddenServices || [] });
+  } catch (e) {
+    console.error('site-settings read failed', e.message);
+    res.json({ hiddenRoles: [], hiddenServices: [] }); // never break the website: show everything
+  }
+});
 
 r.post('/enquiries', enquiryLimiter, verifyTurnstile, validate(enquirySchema), async (req, res) => {
   const d = req.body;
