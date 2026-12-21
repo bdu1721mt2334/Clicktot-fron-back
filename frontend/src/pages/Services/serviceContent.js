@@ -81,6 +81,7 @@ export const SERVICE_CONTENT = {
     ],
   },
   "performance-marketing": {
+    finale: { title: "Your campaigns are live", text: "Clear goals, smart budgets and ads that keep getting better." },
     headline: "Ads that work as hard as you do.",
     tagline: "Reach the right people. Spend with purpose. Grow with data.",
     intro:
@@ -88,50 +89,65 @@ export const SERVICE_CONTENT = {
     phases: [
       {
         mission: "Identifying your growth coordinates",
-        line: "Every successful mission starts with knowing where to go.",
         title: "Goals & Audience Discovery",
-        text:
-          "As a **Google Ads Agency**, we begin by understanding your business objectives, ideal customers and advertising goals to build campaigns with a clear direction.",
+        how: [
+          "Understand your **business goals**",
+          "Find your **ideal customers**",
+          "Set clear **advertising goals**",
+        ],
+        gives: "Clear goals and a campaign direction.",
         result: "Clear goals",
         badge: "Know Your Audience",
         team: ["Growth Strategist"],
       },
       {
         mission: "Mapping your advertising orbit",
-        line: "The right route makes every investment count.",
         title: "Channel & Budget Strategy",
-        text:
-          "We identify the platforms, campaign formats and advertising opportunities best suited to your goals. Every budget is planned with purpose, precision and performance in mind.",
+        how: [
+          "Pick the right **ad platforms**",
+          "Choose the best **campaign formats**",
+          "Plan your **ad budget** with purpose",
+        ],
+        gives: "A channel plan and a budget plan.",
         result: "Budget plan",
         badge: "Plan Your Ad Budget",
         team: ["Media Planner"],
       },
       {
         mission: "Creating your campaign universe",
-        line: "Great targeting gets attention. Great creativity earns action.",
         title: "Creative & Ad Development",
-        text:
-          "We develop compelling advertising creatives and persuasive messaging that connect with your audience, communicate your brand's value and encourage meaningful engagement.",
+        how: [
+          "Design **ad creatives** that get attention",
+          "Write **messages** that show your brand's value",
+          "Encourage people to **take action**",
+        ],
+        gives: "Ads and messages, ready to run.",
         result: "Ready-to-run ads",
         badge: "Ads That Get Action",
         team: ["Creative Designer"],
       },
       {
         mission: "Launching your campaign mission",
-        line: "Time to turn strategy into action.",
         title: "Campaign Launch & Management",
-        text:
-          "As a **Google Ads Management Company**, we manage campaign execution, monitor performance and make data-led adjustments to keep your advertising moving in the right direction.",
+        how: [
+          "**Launch** your campaigns",
+          "Watch **performance** every day",
+          "Make **data-led changes** to keep results on track",
+        ],
+        gives: "Live campaigns, managed by our Google Ads Management Company team.",
         result: "Live campaigns",
         badge: "Launch Your Campaign",
         team: ["Campaign Manager"],
       },
       {
         mission: "Accelerating your growth trajectory",
-        line: "The mission doesn't stop at launch. That's where the real growth begins.",
         title: "Optimise, Measure & Scale",
-        text:
-          "We continuously analyse campaign data, identify opportunities and refine advertising strategies to improve performance, reduce wasted spend and maximise returns.",
+        how: [
+          "Check **campaign data** often",
+          "Cut **wasted spend**",
+          "Grow what works for **bigger returns**",
+        ],
+        gives: "Campaign reports and ongoing improvements.",
         result: "Ongoing growth",
         badge: "Scale Your Results",
         team: ["Performance Analyst"],
