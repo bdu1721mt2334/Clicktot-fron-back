@@ -74,12 +74,13 @@ const auditSchema = new Schema({
 for (const op of ['updateOne', 'updateMany', 'findOneAndUpdate', 'findOneAndDelete', 'deleteOne', 'deleteMany', 'replaceOne'])
   auditSchema.pre(op, () => { throw new Error('Audit logs are append-only'); });
 
-// Website controls set in the admin panel (one document, _id "site"): which career cards and
-// home-page service cards are hidden. Hidden lists, so anything new shows by default.
+// Website controls set in the admin panel (one document, _id "site"):
+//  - hiddenRoles: career cards that are hidden (anything new shows by default)
+//  - homeServices: the services (max 10) shown in the home page service orbit; empty = the default 10
 const siteSettingsSchema = new Schema({
   _id: { type: String, default: 'site' },
   hiddenRoles: { type: [String], default: [] },
-  hiddenServices: { type: [String], default: [] },
+  homeServices: { type: [String], default: [] },
   updatedBy: String,
 }, { timestamps: true, versionKey: false });
 

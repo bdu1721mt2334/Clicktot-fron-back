@@ -75,20 +75,36 @@ export const CAREER_ROLES = {
   'seo-growth-lead': 'SEO & Organic Growth Lead',
   'social-content-strategist': 'Social Media & Content Strategist',
 };
-// The 10 home-page service cards (frontend: src/pages/Services/servicesData.js → SERVICE_CARDS).
-// id = the card title in lower-case-with-dashes; the website uses the same rule.
-export const HOME_SERVICE_CARDS = {
-  'predictive-analytics': 'Predictive Analytics',
-  'algorithmic-social': 'Algorithmic Social',
-  'full-stack-web-dev': 'Full-Stack Web Dev',
-  'technical-ai-seo': 'Technical & AI SEO',
-  'generative-content': 'Generative Content',
-  'growth-strategy': 'Growth Strategy',
-  'google-meta-ppc': 'Google & Meta PPC',
-  'e-commerce-scaling': 'E-Commerce Scaling',
-  'video-motion-ads': 'Video & Motion Ads',
-  'cro-ai-chat-funnels': 'CRO & AI Chat Funnels',
+// The 20 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
+// are shown in the home page service orbit, chosen in the admin panel (Website page).
+export const SITE_SERVICES = {
+  'seo': 'Search Engine Optimization (SEO)',
+  'online-reputation-management': 'Online Reputation Management',
+  'performance-marketing': 'Performance Marketing',
+  'whatsapp-marketing': 'WhatsApp Marketing',
+  'email-marketing': 'Email Marketing',
+  'social-media-marketing': 'Social Media Marketing',
+  'content-marketing': 'Content Marketing',
+  'influencer-marketing': 'Influencer Marketing',
+  'video-production': 'Video Production',
+  'logo-design': 'Logo Design',
+  'graphic-design': 'Graphic Design',
+  'ui-ux-design': 'UI/UX Design',
+  'packaging-design': 'Packaging Design',
+  'business-card-design': 'Business Card Design',
+  'brochure-design': 'Brochure Design',
+  'corporate-identity-branding': 'Corporate Identity & Branding',
+  'website-development': 'Website Development',
+  'ecommerce-website-development': 'E-commerce Website Development',
+  'web-application-development': 'Web Application Development',
+  'app-development': 'App Development',
 };
+export const HOME_SERVICES_MAX = 10;
+// shown until the admin saves a choice (the website has the same list)
+export const DEFAULT_HOME_SERVICES = [
+  'seo', 'performance-marketing', 'social-media-marketing', 'website-development', 'content-marketing',
+  'ecommerce-website-development', 'video-production', 'ui-ux-design', 'logo-design', 'whatsapp-marketing',
+];
 export const ROLES = ['super_admin', 'hr', 'sales'];
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'qualified', 'won', 'lost', 'spam'];
 export const APPLICATION_STATUSES = ['new', 'reviewing', 'shortlisted', 'interview', 'offered', 'hired', 'rejected'];

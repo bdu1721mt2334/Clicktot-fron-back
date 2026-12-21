@@ -6,7 +6,8 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate } from "@/lib/router";
 import { SERVICE_CARDS, serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
 import { servicePathFor } from "@/pages/Services/serviceRoutes";
-import { useSiteSettings, cardId } from "@/lib/siteSettings";
+import { useSiteSettings, DEFAULT_HOME_SERVICES } from "@/lib/siteSettings";
+import { findHubService } from "@/pages/ServicesHub/servicesHubData";
 import "./RingGallery.css";
 import { useOrbitRefs, OrbitHud, orbitHeaderBottom, updateOrbit } from "./orbit/Orbit";
 
@@ -49,6 +50,15 @@ const SERVICES = {
   Marketing: { color: "#FB923C", n: "5" },
 };
 
+// which word of the sentence each service belongs to (hub category → ring category)
+const RING_CATEGORY = {
+  "predictive-seo-aeo": () => "SEO",
+  "predictive-ppc": () => "Marketing",
+  "content-engine": () => "Marketing",
+  "ai-websites": () => "Websites",
+  "brand-systems": (slug) => (slug === "ui-ux-design" || slug === "graphic-design" ? "Design" : "Branding"),
+};
+
 const EYEBROW = "The autonomous growth stack";
 const SENTENCE = [
   "Clicktots", "engineers", { cat: "Websites", text: "AI-ready websites" }, "that", "convert,",
@@ -78,28 +88,30 @@ export default function RingGallery({ overlapTop = true }) {
   slideOverRef.current = overlapTop;
   const reduced = useReducedMotion();
 
-  // cards hidden in the admin panel (Website page) are left out; the ring keeps its 10 places,
-  // so the visible cards fill them in turn
-  const { hiddenServices } = useSiteSettings();
+  // the services shown here (max 10) are chosen in the admin panel (Website page); each card opens that
+  // service's own page. The ring always has 10 places, so with fewer services they fill the places in turn.
+  const { homeServices } = useSiteSettings();
   const SHOWN = useMemo(() => {
-    const list = SERVICE_CARDS.filter((c) => !hiddenServices.includes(cardId(c.title)));
-    return list.length ? list : SERVICE_CARDS;
-  }, [hiddenServices]);
+    const pick = (ids) => ids.map((id) => findHubService(id)).filter(Boolean);
+    const list = pick(homeServices);
+    return list.length ? list : pick(DEFAULT_HOME_SERVICES);
+  }, [homeServices]);
   const CARDS = useMemo(
     () =>
       Array.from({ length: COUNT }, (_, i) => {
-        const c = SHOWN[i % SHOWN.length];
-        const svc = serviceByCategory(c.category);
+        const s = SHOWN[i % SHOWN.length];
+        const cat = RING_CATEGORY[s.category] ? RING_CATEGORY[s.category](s.slug) : "Marketing";
+        const page = serviceByCategory(cat);
         return {
-          title: svc.name,
+          title: page.name, // the group it belongs to
           n: i + 1,
-          category: c.category,
-          label: c.title.toUpperCase(),
-          image: c.image,
-          color: svc.color,
+          category: cat, // colour + highlight when its word in the sentence above is hovered
+          label: s.name.toUpperCase(),
+          image: s.image,
+          color: page.color,
           on: "#0A0E11",
-          path: servicePathFor(c.service), // the card's own service page, e.g. /service/marketing/seo
-          video: c.video,
+          path: servicePathFor(s.slug), // this service's own page
+          video: null,
         };
       }),
     [SHOWN]

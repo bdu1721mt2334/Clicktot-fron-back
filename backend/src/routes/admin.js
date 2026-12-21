@@ -3,7 +3,7 @@ import mongoose from 'mongoose';
 const T = mongoose.trusted; // server-built operators (inputs are zod-validated / regex-escaped): allowed through sanitizeFilter
 import { z } from 'zod';
 import { Enquiry, Application, AdminUser, EmailLog, AuditLog, SiteSettings } from '../models/index.js';
-import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, CAREER_ROLES, HOME_SERVICE_CARDS } from '../config/env.js';
+import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, CAREER_ROLES, SITE_SERVICES, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
 import { firebaseAuth } from '../config/firebase.js';
 import { requireAuth, requirePerm, requireRole, can } from '../middleware/auth.js';
 import { idParam, text } from '../middleware/validate.js';
@@ -164,29 +164,34 @@ r.get('/analytics', async (req, res) => {
 // ---- Users & audit (Super Admin only) ----
 const sa = requireRole('super_admin');
 
-// ---- Website controls: show / hide career cards and home-page service cards (Super Admin only) ----
+// ---- Website controls: career cards on/off, and which services (max 10) the home page orbit shows (Super Admin only) ----
 const catalog = () => ({
   roles: Object.entries(CAREER_ROLES).map(([id, title]) => ({ id, title })),
-  services: Object.entries(HOME_SERVICE_CARDS).map(([id, title]) => ({ id, title })),
+  services: Object.entries(SITE_SERVICES).map(([id, title]) => ({ id, title })),
+  maxHomeServices: HOME_SERVICES_MAX,
+});
+const settingsOut = (s) => ({
+  hiddenRoles: s?.hiddenRoles || [],
+  homeServices: s?.homeServices?.length ? s.homeServices : DEFAULT_HOME_SERVICES,
+  updatedAt: s?.updatedAt, updatedBy: s?.updatedBy,
 });
 r.get('/site-settings', sa, async (_req, res) => {
   const s = await SiteSettings.findById('site').lean();
-  res.json({ ...catalog(), hiddenRoles: s?.hiddenRoles || [], hiddenServices: s?.hiddenServices || [], updatedAt: s?.updatedAt, updatedBy: s?.updatedBy });
+  res.json({ ...catalog(), ...settingsOut(s) });
 });
 const siteSchema = z.object({
   hiddenRoles: z.array(z.enum(Object.keys(CAREER_ROLES))).max(50),
-  hiddenServices: z.array(z.enum(Object.keys(HOME_SERVICE_CARDS))).max(50),
+  homeServices: z.array(z.enum(Object.keys(SITE_SERVICES))).min(1, 'Pick at least one service for the home page.').max(HOME_SERVICES_MAX, `Pick at most ${HOME_SERVICES_MAX} services for the home page.`),
 }).strict();
 r.put('/site-settings', sa, async (req, res) => {
   const p = siteSchema.safeParse(req.body);
-  if (!p.success) return res.status(400).json({ error: 'Invalid selection' });
+  if (!p.success) return res.status(400).json({ error: p.error.issues[0]?.message?.startsWith('Pick') ? p.error.issues[0].message : 'Invalid selection' });
   const hiddenRoles = [...new Set(p.data.hiddenRoles)];
-  const hiddenServices = [...new Set(p.data.hiddenServices)];
+  const homeServices = [...new Set(p.data.homeServices)];
   if (hiddenRoles.length >= Object.keys(CAREER_ROLES).length) return res.status(400).json({ error: 'Keep at least one career card visible.' });
-  if (hiddenServices.length >= Object.keys(HOME_SERVICE_CARDS).length) return res.status(400).json({ error: 'Keep at least one home-page service card visible.' });
-  const doc = await SiteSettings.findByIdAndUpdate('site', { hiddenRoles, hiddenServices, updatedBy: req.admin.email }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
-  await audit(req, 'site.update', 'site', 'site', { hiddenRoles, hiddenServices });
-  res.json({ ok: true, hiddenRoles: doc.hiddenRoles, hiddenServices: doc.hiddenServices, updatedAt: doc.updatedAt, updatedBy: doc.updatedBy });
+  const doc = await SiteSettings.findByIdAndUpdate('site', { hiddenRoles, homeServices, updatedBy: req.admin.email }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+  await audit(req, 'site.update', 'site', 'site', { hiddenRoles, homeServices });
+  res.json({ ok: true, ...settingsOut(doc) });
 });
 r.get('/users', sa, async (_req, res) => res.json({ items: await AdminUser.find().sort({ createdAt: 1 }).lean() }));
 const createUserSchema = z.object({

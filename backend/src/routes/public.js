@@ -19,10 +19,10 @@ r.get('/site-settings', async (_req, res) => {
   try {
     const s = await SiteSettings.findById('site').lean();
     res.set('Cache-Control', 'public, max-age=30');
-    res.json({ hiddenRoles: s?.hiddenRoles || [], hiddenServices: s?.hiddenServices || [] });
+    res.json({ hiddenRoles: s?.hiddenRoles || [], homeServices: s?.homeServices || [] });
   } catch (e) {
     console.error('site-settings read failed', e.message);
-    res.json({ hiddenRoles: [], hiddenServices: [] }); // never break the website: show everything
+    res.json({ hiddenRoles: [], homeServices: [] }); // never break the website: the default cards show
   }
 });
 
