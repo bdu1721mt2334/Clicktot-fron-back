@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: The Blog page (list).
 //   1. Hero    – headline (sans + italic serif), a rotating "search the journal" topic line, and the latest
 //                10 posts on a slowly turning 3D ring. Hover slows the ring. Then a clear "Scroll to explore".
@@ -78,12 +79,14 @@ function SearchBar({ value, onChange, onSubmit }) {
 
 /* ── the latest 10 posts on a slowly turning 3D ring ── */
 function Ring({ posts, scrollRef, onOpen }) {
+  const [mobile] = useState(phoneView);
   const stageRef = useRef(null);
   const ringRef = useRef(null);
   const cardRefs = useRef([]);
   const hover = useRef(false);
 
   useEffect(() => {
+    if (mobile) return undefined;
     const stage = stageRef.current;
     const ring = ringRef.current;
     if (!stage || !ring) return undefined;
@@ -152,12 +155,12 @@ function Ring({ posts, scrollRef, onOpen }) {
       io.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, [posts, scrollRef]);
+  }, [posts, scrollRef, mobile]);
 
   return (
     <motion.div
       ref={stageRef}
-      className="bl-ring-stage"
+      className={mobile ? "bl-ring-stage bl-swipe" : "bl-ring-stage"}
       initial={PHONE_STILL ? false : { opacity: 0, y: 60 }}
       animate={{ opacity: 1, y: 0, transition: { delay: 0.75, duration: 1.2, ease: EASE } }}
       onMouseEnter={() => (hover.current = true)}
@@ -177,7 +180,7 @@ function Ring({ posts, scrollRef, onOpen }) {
             aria-label={`${p.title} – ${formatDate(p.date)}`}
           >
             <span className="bl-rcard-img">
-              <img src={p.cover} alt="" loading="lazy" decoding="async" draggable={false} />
+              <img src={p.cover} alt="" loading={mobile && i < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
             </span>
             <span className="bl-rcard-meta">
               <b>{p.tag}</b> · {formatDate(p.date)}
@@ -207,7 +210,7 @@ function Row({ post, flip, n, onOpen }) {
     <motion.article
       className={`bl-row ${flip ? "is-flip" : ""}`}
       initial={PHONE_STILL ? false : "hide"}
-      whileInView="show"
+      animate={phoneView() ? "show" : undefined} whileInView={phoneView() ? undefined : "show"}
       viewport={{ once: true, amount: 0.2 }}
       variants={{ show: { transition: { staggerChildren: 0.09 } } }}
     >

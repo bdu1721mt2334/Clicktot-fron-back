@@ -1686,3 +1686,6 @@
 @media (max-width: 899px) and (max-height: 600px) {
   .rk-text { font-size: 12px; line-height: 1.4; }
 }
+.rk-static .rk-result.is-on { position:relative; inset:auto; margin:42px auto 0; transform:none;
+  width:100%; height:auto; max-height:none; overflow:visible; }
+.rk-static .rk-result-actions { flex-wrap:wrap; }

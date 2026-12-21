@@ -1,6 +1,7 @@
 // Purpose: Implement the ServicePage pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
-import { PHONE_STILL } from "@/lib/perf";
+import { phoneView } from "@/components/MobileEntry";
+import { PERF, PHONE_STILL } from "@/lib/perf";
 import { motion } from "motion/react";
 import { Check, Plus } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
@@ -200,8 +201,13 @@ export default function ServicePage({ service, onClose, onNavigate }) {
   /* The rocket story is heavy (hundreds of elements + the 3D scene). Mount it only after the opening
      animation has finished (or the moment the visitor tries to scroll), so the click → page → flying
      picture stays perfectly smooth. Until then an empty block keeps the page the same height. */
-  const [storyOn, setStoryOn] = useState(false);
+  // Avoid inserting a multi-screen spacer that gets replaced on the first swipe.
+  const [mobileStory] = useState(phoneView);
+  const [simpleSteps] = useState(() => mobileStory && (PERF.tier === "low" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches));
+  const [storyOn, setStoryOn] = useState(mobileStory);
   useEffect(() => {
+    if (mobileStory) return;
     setStoryOn(false);
     let done = false;
     const go = () => {
@@ -224,6 +230,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
      reaches the bottom of the screen. */
   const pinRef = useRef(null);
   useEffect(() => {
+    if (simpleSteps) return;
     const pin = pinRef.current;
     if (!pin) return undefined;
     const update = () => {
@@ -263,7 +270,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
       {/* ── top bar (right side is left free for the floating close button) ── */}
       {/* hero + story: the hero is pinned while the story panel scrolls over it */}
       <div className="relative">
-        <div ref={pinRef} className="sticky z-[1]" style={{ top: 0 }}>
+        <div ref={pinRef} className={simpleSteps ? "relative" : "sticky z-[1]"} style={{ top: 0 }}>
           <div className="relative flex min-h-[calc(100*var(--ov-vh,1svh))] flex-col overflow-hidden">
             {/* Hero cosmic space backdrop matched to Earthrise & RocketStory: fades out as rocket launches */}
             <div
@@ -386,7 +393,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
 
             {/* clear "scroll" prompt at the bottom of the hero – fades away as soon as the visitor scrolls */}
             {story && (
-              <div data-rk-cue className="rk-cue" style={{ "--c": service.color }} aria-hidden="true">
+              <div data-rk-cue className={simpleSteps ? "hidden" : "rk-cue"} style={{ "--c": service.color }} aria-hidden="true">
                 <div className="rk-cue-body">
                   <span className="rk-cue-mouse">
                     <i />
@@ -408,7 +415,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
         {/* ── rocket story: the process, told by a rocket flying through space ── */}
         {story ? (
           storyOn ? (
-            <RocketStory key={service.slug} service={service} story={story} />
+            <RocketStory simpleSteps={simpleSteps} key={service.slug} service={service} story={story} />
           ) : (
             <div aria-hidden="true" style={{ height: `calc(${100 + storyScreens(service.flow.length) * 100} * var(--ov-vh, 1svh))`, marginTop: "calc(-100 * var(--ov-vh, 1svh))", marginBottom: 0 }} />
           )

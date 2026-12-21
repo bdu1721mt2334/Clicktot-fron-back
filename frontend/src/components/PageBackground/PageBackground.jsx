@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: Shared animated background for the inner pages (Career, Case Study, Blog, Projects).
 //   Layer 1: soft top spotlight, two slow drifting glows and a faint blueprint grid (pageBackground.css).
 //   Layer 2: the "crew" constellation canvas – stars link up into a network and reach out to the cursor.
@@ -19,7 +20,7 @@ export default function PageBackground({ theme = "dark", scrollRef, tintA, tintB
         <div className="pg-blob pg-blob--b" />
         <div className="pg-grid" />
       </div>
-      <SpaceBackdrop variant="crew" scrollRef={scrollRef} theme={theme} />
+      {!phoneView() && <SpaceBackdrop variant="crew" scrollRef={scrollRef} theme={theme} />}
     </>
   );
 }

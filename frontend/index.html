@@ -35,14 +35,14 @@
           pointer-events:none; background:#1c1917; isolation:isolate; }
         #ct-entry div { position:relative; overflow:hidden; isolation:isolate; display:grid; place-items:center;
           background:#24211f; color:white; width:fit-content; min-width:min(48vw,190px);
-          max-width:82vw; min-height:50px; border-radius:50px; padding:0 22px; box-sizing:border-box; }
+          max-width:82vw; min-height:50px; border-radius:999px; -webkit-clip-path:inset(0 round 999px); clip-path:inset(0 round 999px); padding:0 22px; box-sizing:border-box; }
         #ct-entry div::before { content:""; position:absolute; inset:0; background:white;
-          transform-origin:left; animation:ctFill 1.85s cubic-bezier(.15,.7,.22,1) both; }
+          border-radius:999px; min-width:50px; right:auto; width:100%; animation:ctFill .7s cubic-bezier(.15,.7,.22,1) both; }
         #ct-entry span { font:600 15px/1.2 system-ui,sans-serif; text-align:center; color:white;
-          padding:9px 0; mix-blend-mode:difference; animation:ctRoll .28s ease-out both; }
-        #ct-entry.ct-entry-out { opacity:0; transition:opacity .16s ease-out }
-        #ct-entry.ct-entry-out div::before { animation:none; transform:scaleX(1) }
-        @keyframes ctFill { from {transform:scaleX(.18)} 50% {transform:scaleX(.83)} to {transform:scaleX(.97)} }
+          position:relative; padding:9px 0; mix-blend-mode:difference; animation:ctRoll .28s ease-out both; }
+        #ct-entry.ct-entry-out { opacity:0; transition:opacity .12s ease-out }
+        #ct-entry.ct-entry-out div::before { animation:none; width:100% }
+        @keyframes ctFill { from {width:50px} to {width:100%} }
         @keyframes ctRoll { from {transform:translateY(55%);opacity:.4} to {transform:none;opacity:1} }
       }
       @media (prefers-reduced-motion:reduce) {

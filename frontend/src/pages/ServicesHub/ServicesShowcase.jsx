@@ -156,8 +156,8 @@ function Intro({ onAudit, onExplore }) {
 }
 
 export default function ServicesShowcase({ category = null }) {
-  const reduced = useReducedMotion();
   const phone = usePhone();
+  const reduced = useReducedMotion() || phone;
   const cats = HUB_CATEGORIES;
   const images = useMemo(() => CARD_IMAGES, []);
 
@@ -483,7 +483,7 @@ export default function ServicesShowcase({ category = null }) {
             <span ref={(el) => (framePhRefs.current[i] = el)} className="ss-row-frame">
               {reduced ? (
                 <>
-                  <img src={images[i]} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <img src={images[i]} alt={cat.name} loading={phone && i < 2 ? "eager" : "lazy"} decoding="async" draggable={false} />
                   <span className="ss-no">{pad(i + 1)}</span>
                   <span className="ss-pill">{cat.short}</span>
                 </>

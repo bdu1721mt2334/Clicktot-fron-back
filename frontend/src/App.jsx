@@ -265,13 +265,19 @@ function HomePage() {
     // Mobile loads the requested page on demand. Do not parse every other
     // route in the middle of the visitor's first swipe.
     if (PHONE_STILL) {
-      const warmMenu = () => {
+      // Begin the selected import on finger-down, without competing with
+      // three unrelated downloads when the drawer is opened.
+      const warmTarget = e => {
         if (navigator.connection?.saveData) return;
-        [loaders.blog, () => import("@/pages/About/AboutClicktots"),
-          () => import("@/pages/Projects/AllProjects")].forEach(load => load().catch(() => {}));
+        const id = e.target.closest?.("[data-warm]")?.dataset.warm;
+        const pick = {blogs:loaders.blog, career:loaders.career, contact:loaders.contact,
+          casestudy:loaders.case, hub:loaders.hub, service:loaders.service,
+          about:()=>import("@/pages/About/AboutClicktots"),
+          projects:()=>import("@/pages/Projects/AllProjects")};
+        if (id && Object.prototype.hasOwnProperty.call(pick,id)) pick[id]().catch(()=>{});
       };
-      window.addEventListener("clicktots:warm-pages", warmMenu, { once: true });
-      return () => window.removeEventListener("clicktots:warm-pages", warmMenu);
+      window.addEventListener("pointerdown", warmTarget, {passive:true});
+      return () => window.removeEventListener("pointerdown", warmTarget);
     }
     const EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"];
     // Every page's code is fetched ahead, one after another, so a tap in the menu opens the page at once

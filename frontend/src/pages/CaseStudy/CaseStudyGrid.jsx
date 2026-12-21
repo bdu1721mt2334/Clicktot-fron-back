@@ -1,3 +1,4 @@
+import { phoneView } from "@/components/MobileEntry";
 // Purpose: the 3 × 3 case-study grid on /case-study — the "Dynamic Grid Gallery" (Originkit / useLayouts, MIT),
 //   ported from the Framer component into a plain React component:
 //   the tile you point at takes the stage (its row and column grow, the others give way), the picture eases in
@@ -139,7 +140,7 @@ export default function CaseStudyGrid({ onOpen }) {
                 src={item.image}
                 alt={item.title}
                 draggable={false}
-                loading="eager"
+                loading={phoneView() && i > 1 ? "lazy" : "eager"} decoding="async"
                 style={{ objectPosition: tileCrop(item.offsetY) }}
               />
               <div className="csg-shade csg-shade--rest" style={{ opacity: on ? 0 : 1 }} />

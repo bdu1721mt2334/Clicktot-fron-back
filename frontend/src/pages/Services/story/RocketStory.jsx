@@ -91,7 +91,7 @@ function timeline(count) {
 /* deterministic pseudo-random */
 const rng = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-export default function RocketStory({ service, story }) {
+export default function RocketStory({ service, story, simpleSteps = false }) {
   const flow = service.flow;
   const count = flow.length;
   const T = useMemo(() => timeline(count), [count]);
@@ -173,7 +173,7 @@ export default function RocketStory({ service, story }) {
   const [has3d, setHas3d] = useState(false);
   const [no3d, setNo3d] = useState(false); // 3D failed (no WebGL…): only then show the 2D rocket
   const [reduced] = useState(
-    () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    () => simpleSteps || (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches),
   );
 
   /* 14-inch laptops (short desktop viewports): the result card's two buttons shrink so both always fit on screen */
@@ -853,6 +853,43 @@ export default function RocketStory({ service, story }) {
 
   const openExpertForm = () => window.dispatchEvent(new Event("clicktots:talk"));
   const scrollPast = () => goTo(T.total + 0.6);
+  const result = (done, next) => (
+        <div className={`rk-result ${service.phases ? "is-phase" : ""} ${done ? "is-on" : ""}`} aria-hidden={!done}>
+          <p className="rk-eyebrow">
+            Mission accomplished · {service.name}
+          </p>
+          <h2 className="rk-result-h ct-h2">{story.finale.title}</h2>
+          <p className="rk-result-p">{story.finale.text}</p>
+          <p className="rk-result-label">What you have at the end</p>
+          <ol className="rk-result-list">
+            {flow.map((st, i) => (
+              <li key={st.title}>
+                <span className="rk-result-n">{`Phase ${i + 1}`}</span>
+                <span>{st.result || st.gives}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="rk-result-actions">
+            <LiquidDyeButton
+              label="Start your mission"
+              size={compactBtns ? "sm" : "md"}
+              buttonWidth={compactBtns ? 168 : 210}
+              buttonHeight={compactBtns ? 38 : 44}
+              onClick={openExpertForm}
+              tabIndex={done ? 0 : -1}
+            />
+            <LiquidDyeButton
+              label="See what's included"
+              size={compactBtns ? "sm" : "md"}
+              buttonWidth={compactBtns ? 168 : 210}
+              buttonHeight={compactBtns ? 38 : 44}
+              arrow="↓"
+              onClick={next}
+              tabIndex={done ? 0 : -1}
+            />
+          </div>
+        </div>
+  );
 
   /* ── reduced motion: the steps as a simple list ── */
   if (reduced) {
@@ -868,10 +905,11 @@ export default function RocketStory({ service, story }) {
           {flow.map((step, i) => (
             <li key={step.title}>
               <StepCard step={step} s={story.steps[i]} i={i} total={count} own={!!service.phases} />
-              <TeamPhoto service={service} s={story.steps[i]} holo={story.holo} alt={`${step.title} – ${service.name}`} />
+              <TeamPhoto deferred={simpleSteps && i > 0} service={service} s={story.steps[i]} holo={story.holo} alt={`${step.title} – ${service.name}`} />
             </li>
           ))}
         </ol>
+        {simpleSteps && result(true, e => e.currentTarget.closest(".rk-static")?.parentElement?.nextElementSibling?.scrollIntoView({block:"start"}))}
       </section>
     );
   }
@@ -1018,42 +1056,7 @@ export default function RocketStory({ service, story }) {
         ))}
 
         {/* the result, once the flag is up */}
-        <div className={`rk-result ${service.phases ? "is-phase" : ""} ${done ? "is-on" : ""}`} aria-hidden={!done}>
-          <p className="rk-eyebrow">
-            Mission accomplished · {service.name}
-          </p>
-          <h2 className="rk-result-h ct-h2">{story.finale.title}</h2>
-          <p className="rk-result-p">{story.finale.text}</p>
-          <p className="rk-result-label">What you have at the end</p>
-          <ol className="rk-result-list">
-            {flow.map((st, i) => (
-              <li key={st.title}>
-                <span className="rk-result-n">{`Phase ${i + 1}`}</span>
-                <span>{st.result || st.gives}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="rk-result-actions">
-            <LiquidDyeButton
-              label="Start your mission"
-              size={compactBtns ? "sm" : "md"}
-              buttonWidth={compactBtns ? 168 : 210}
-              buttonHeight={compactBtns ? 38 : 44}
-              onClick={openExpertForm}
-              tabIndex={done ? 0 : -1}
-            />
-            <LiquidDyeButton
-              label="See what's included"
-              size={compactBtns ? "sm" : "md"}
-              buttonWidth={compactBtns ? 168 : 210}
-              buttonHeight={compactBtns ? 38 : 44}
-              arrow="↓"
-              onClick={scrollPast}
-              tabIndex={done ? 0 : -1}
-            />
-          </div>
-        </div>
-
+        {result(done, scrollPast)}
         {/* progress bar + stage rail (the "Mission · …" pill was removed – the breadcrumb already says where you are) */}
         <div ref={chromeRef} className="rk-chrome" style={{ opacity: 0 }}>
           <div className="rk-bar" aria-hidden="true">
@@ -1141,12 +1144,12 @@ const StepCard = memo(function StepCard({ step, s, i, total, own }) {
 });
 
 /** the team at work: a photo of the step (people + laptop), hologram tiles floating over it, the team below */
-const TeamPhoto = memo(function TeamPhoto({ service, s, holo, alt }) {
+const TeamPhoto = memo(function TeamPhoto({ service, s, holo, alt, deferred }) {
   const Icon = s?.icon;
   return (
     <div className="lp" style={{ "--c": service.color }}>
       <figure className="lp-photo">
-        <img src={s?.image} fetchPriority={phoneView() ? "low" : undefined} alt={alt} decoding="async" draggable={false} />
+        <img src={s?.image} loading={deferred ? "lazy" : undefined} fetchPriority={phoneView() ? "low" : undefined} alt={alt} decoding="async" draggable={false} />
       </figure>
       <div className="lp-holo" aria-hidden="true">
         <span className="lp-beam" />

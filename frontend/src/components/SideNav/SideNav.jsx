@@ -222,6 +222,7 @@ export function SideNav({
                           <motion.li key={item.id} custom={i} variants={rowVariants} initial="hidden" animate="show" exit="exit">
                             <button
                               type="button"
+                              data-warm={item.id}
                               className={`sn-link${active ? " is-active" : ""}`}
                               onClick={(e) => {
                                 if (item.hasSub) {
@@ -283,7 +284,7 @@ export function SideNav({
                       <motion.li custom={categories.length - 2} variants={rowVariants} initial="hidden" animate="show">
                         <button
                           type="button"
-                          className="sn-link sn-link--all"
+                          data-warm="hub" className="sn-link sn-link--all"
                           onClick={(e) => onOpenPath?.("/service", e.currentTarget, { state: { hubCat: "all" } })}
                         >
                           <span className="sn-label">
@@ -311,7 +312,7 @@ export function SideNav({
                         <motion.li key={svc.slug} custom={i - 3} variants={rowVariants} initial="hidden" animate="show">
                           <button
                             type="button"
-                            className="sn-link sn-link--svc"
+                            data-warm="service" className="sn-link sn-link--svc"
                             style={{ "--cat": activeCat.color || "#0A84FF" }}
                             onClick={(e) => onOpenPath?.(svc.path, e.currentTarget)}
                           >
@@ -328,7 +329,7 @@ export function SideNav({
                       <motion.li custom={activeCat.services.length - 2} variants={rowVariants} initial="hidden" animate="show">
                         <button
                           type="button"
-                          className="sn-link sn-link--all"
+                          data-warm="hub" className="sn-link sn-link--all"
                           onClick={(e) => onOpenPath?.("/service", e.currentTarget, { state: { hubCat: activeCat.slug } })}
                         >
                           <span className="sn-label">

@@ -1004,3 +1004,13 @@
   /* list: no browser bar (dots + page address) over the pictures */
   .bl-frame-bar { display: none; }
 }
+
+/* Native horizontal scroll. The article links stay in layout before JS runs. */
+.bl-ring-stage.bl-swipe { height:auto; min-width:0; perspective:none; }
+.bl-swipe .bl-ring { position:relative; inset:auto; display:flex; gap:14px; width:100%; height:auto;
+  overflow-x:auto; padding:4px 0 14px; scroll-snap-type:x proximity; transform-style:flat; will-change:auto; }
+.bl-swipe .bl-rcard { position:relative; inset:auto; flex:0 0 82%; width:82%; min-width:0;
+  scroll-snap-align:start; backface-visibility:visible; transform-style:flat; color:inherit; }
+.bl-swipe .bl-rcard-meta {color:inherit}
+.bl-swipe .bl-ring-floor {display:none}
+.bl-swipe .bl-rcard-img {box-shadow:none}

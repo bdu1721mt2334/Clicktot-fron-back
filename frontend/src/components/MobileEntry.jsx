@@ -49,7 +49,7 @@ export default function MobileEntry({ path, service, category }) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const controller = new AbortController();
     const {signal} = controller;
-    const started = performance.now();
+    let imageDeadline;
     let frame, retry, finish, exit, page, closing = false;
     const titleNode = cover.querySelector("span");
     titleNode.textContent = title;
@@ -68,26 +68,26 @@ export default function MobileEntry({ path, service, category }) {
         const r = el.getBoundingClientRect();
         if (!r.width || r.bottom < 0 || r.top > innerHeight) continue;
         el.animate?.([{ opacity: 0.48 }, { opacity: 1 }],
-          {duration: 300, delay: 165 + count++ * 24, easing: "ease-out", fill: "backwards"});
+          {duration: 300, delay: 120 + count++ * 15, easing: "ease-out", fill: "backwards"});
       }
     };
     const reveal = () => {
       if (closing || signal.aborted) return;
       closing = true;
-      clearTimeout(timeout);
+      clearTimeout(timeout); clearTimeout(imageDeadline);
       controller.abort();
       clearTimeout(retry);
-      clearTimeout(finish);
+      cancelAnimationFrame(finish);
       cancelAnimationFrame(frame);
       if (reduced) { cover.hidden = true; return; }
       fadeCopy();
       cover.className = "ct-entry-out";
-      exit = setTimeout(() => { cover.hidden = true; }, 165);
+      exit = setTimeout(() => { cover.hidden = true; }, 120);
     };
     // A swipe should work immediately, including while the last picture decodes.
     const skip = () => { if (page && !closing) reveal(); };
     for (const event of ["touchmove","wheel"]) window.addEventListener(event,skip,{passive:true,signal});
-    const timeout = setTimeout(reveal, 2000);
+    const timeout = setTimeout(reveal, 1100);
     const check = () => {
       if (closing || signal.aborted) return;
       page = document.querySelector('[data-entry-page="' + id + '"]');
@@ -96,17 +96,18 @@ export default function MobileEntry({ path, service, category }) {
         return;
       }
       const images = firstImages(page,id);
-      const tasks = images.map(img => ready(img,signal));
-      if (document.fonts?.ready) tasks.push(document.fonts.ready);
+      const tasks = images.filter(img => !img.complete).map(img => ready(img,signal));
+      // Wait only for visible images. Text uses swap fonts and must never queue behind other faces.
+      imageDeadline = setTimeout(reveal, 280);
       Promise.allSettled(tasks).then(() => {
         if (closing || signal.aborted) return;
-        finish = setTimeout(reveal, Math.max(0,(reduced ? 0 : 420) - (performance.now()-started)));
+        finish = requestAnimationFrame(reveal);
       });
     };
     frame = requestAnimationFrame(check);
     return () => {
       controller.abort();
-      clearTimeout(timeout); clearTimeout(retry); clearTimeout(finish); clearTimeout(exit);
+      clearTimeout(timeout); clearTimeout(imageDeadline); clearTimeout(retry); cancelAnimationFrame(finish); clearTimeout(exit);
       cancelAnimationFrame(frame);
       cover.hidden = true;
     };

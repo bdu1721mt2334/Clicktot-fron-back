@@ -30,15 +30,14 @@ export function attachMobileFade(root, home = false) {
   const io = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!observed.has(target)) continue;
-      // On the first paint start readable, then brighten. Later crossings use
-      // the CSS transition in either direction, including a reversed swipe.
-      if (!first.has(target)) {
-        first.add(target);
-        if (isIntersecting && !document.querySelector("#ct-entry:not([hidden])")) target.animate?.([{ opacity: 0.62 }, { opacity: 1 }],
-          { duration: 280, easing: "ease-out" });
-      }
-      target.classList.toggle("ct-copy-edge", !isIntersecting);
-      target.classList.toggle("ct-copy-in", isIntersecting);
+      // An observer should never decide whether content is readable. Animate
+      // only real crossings. A delayed observer always leaves normal text.
+      const before = first.has(target);
+      first.add(target);
+      if (!before || !document.getElementById("ct-entry")?.hidden) continue;
+      const from = isIntersecting ? .58 : 1;
+      const to = isIntersecting ? 1 : .58;
+      target.animate?.([{opacity:from},{opacity:to}], {duration:190,easing:"ease-out"});
     }
   }, { root: home ? null : root, rootMargin: "-10% 0px -7% 0px" });
   const each = (node, fn) => {
@@ -55,7 +54,7 @@ export function attachMobileFade(root, home = false) {
   function remove(el) {
     if (!observed.delete(el)) return;
     io.unobserve(el);
-    el.classList.remove("ct-copy-in", "ct-copy-edge");
+    first.delete(el);
   }
   each(root, add);
   const changes = new MutationObserver(records => {

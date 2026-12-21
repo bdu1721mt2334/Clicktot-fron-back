@@ -215,11 +215,10 @@ html[data-instant-pages] :is(.cn-pass, .cn-map, .cn-hero h1, .cn-hero p, .ss-in)
 html[data-instant-pages] .cs-iron [data-text-anim] { visibility: visible; }
 html[data-instant-pages] .cs-iron :is(.preloader-mask, .preloader-progress-bar) { display: none; }
 
-/* A visible first frame even before IntersectionObserver runs. */
-@media (prefers-reduced-motion: no-preference) {
-  html[data-instant-pages] body .ct-copy-in,
-  html[data-instant-pages] body .ct-copy-edge {
-    transition: opacity 220ms ease-out !important;
-  }
-  html[data-instant-pages] body .ct-copy-edge { opacity: .32 !important; }
+/* Keep the scrolling surface above the background in WebKit. */
+@media (max-width:767px), (pointer:coarse) and (max-height:500px) and (max-width:960px) {
+  [role="dialog"] [data-entry-page] { z-index:1; isolation:isolate; }
+  .pg-blob { filter:none; background:radial-gradient(closest-side, var(--pg-blob-a), transparent); }
+  .pg-blob--b { background:radial-gradient(closest-side, var(--pg-blob-b), transparent); }
+  .pg-bg ~ canvas { display:none; }
 }
