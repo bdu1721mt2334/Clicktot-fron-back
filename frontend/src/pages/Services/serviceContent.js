@@ -1287,50 +1287,65 @@ export const SERVICE_CONTENT = {
     phases: [
       {
         mission: "Mission launch",
-        line: "Before take-off, we check every system.",
         title: "SEO Audit",
-        text:
-          "As an experienced **SEO Company in Chennai**, we examine your website from the ground up to identify technical issues, search visibility gaps and opportunities for growth.",
+        how: [
+          "Check your website **from the ground up**",
+          "Find **technical issues**",
+          "Spot **search visibility gaps** and chances to grow",
+        ],
+        gives: "A full SEO audit from an experienced SEO Company in Chennai.",
         result: "SEO audit",
         badge: "Check Every System",
         team: ["SEO Analyst"],
       },
       {
         mission: "Charting the search galaxy",
-        line: "Every discovery begins with the right coordinates.",
         title: "Keyword & Audience Research",
-        text:
-          "We uncover what your audience is searching for, how they search and what makes them choose a brand. Our **Local SEO Services** help businesses strengthen their presence in location-based searches and connect with nearby customers.",
+        how: [
+          "Find what your **audience searches for**",
+          "Learn what makes them **choose a brand**",
+          "Grow your reach in **local searches** with our **Local SEO Services**",
+        ],
+        gives: "A keyword map and an audience profile.",
         result: "Keyword map",
         badge: "Find The Right Keywords",
         team: ["Keyword Researcher"],
       },
       {
         mission: "Navigating the technical orbit",
-        line: "A strong digital presence needs a solid foundation.",
         title: "Technical & On-Page Optimisation",
-        text:
-          "Our **On-Page SEO Services** refine every important element of your website, making it easier for search engines to understand your pages and for visitors to find what they need.",
+        how: [
+          "Improve every important page with **On-Page SEO Services**",
+          "Help **search engines** understand your pages",
+          "Help **visitors** find what they need",
+        ],
+        gives: "A faster, cleaner, search-ready website.",
         result: "Optimised website",
         badge: "Build A Strong Base",
         team: ["Technical SEO Specialist"],
       },
       {
         mission: "Building your digital constellation",
-        line: "Make your brand a star in its industry.",
         title: "Content & Authority Building",
-        text:
-          "From informative blogs to product-focused content, we create meaningful digital experiences. Our **Ecommerce SEO Services** help online stores improve product discoverability, strengthen category pages and attract shoppers with genuine buying intent.",
+        how: [
+          "Create helpful **blogs** and **product content**",
+          "Strengthen **category pages** with **Ecommerce SEO Services**",
+          "Attract shoppers who are **ready to buy**",
+        ],
+        gives: "Content that builds trust and authority.",
         result: "Content & authority",
         badge: "Become A Star",
         team: ["Content Strategist"],
       },
       {
         mission: "Tracking your search trajectory",
-        line: "Every ranking tells a story.",
         title: "Track, Report & Grow",
-        text:
-          "We monitor your rankings, traffic and enquiries, share clear reports and keep refining your **SEO strategy** so your brand keeps climbing and stays easy to find.",
+        how: [
+          "Track your **rankings, traffic** and **enquiries**",
+          "Share **clear reports**",
+          "Keep improving your **SEO strategy**",
+        ],
+        gives: "Monthly reports and ongoing growth.",
         result: "Ongoing growth",
         badge: "Track Your Growth",
         team: ["SEO Analyst"],

@@ -386,6 +386,15 @@ export const TEAM = {
   },
 };
 
+/** services that have their own phase pictures: public/services/steps/<slug>/phase-<n>.webp
+ *  (any service not listed here keeps its group's shared step pictures) */
+const OWN_PICS = new Set([
+  "seo", "online-reputation-management", "performance-marketing", "whatsapp-marketing", "email-marketing",
+  "website-development", "social-media-marketing", "content-marketing", "influencer-marketing",
+  "logo-design", "graphic-design", "packaging-design", "business-card-design", "brochure-design",
+  "corporate-identity-branding", "ui-ux-design",
+]);
+
 /** the story of a service, with the team layer merged into every step */
 export const storyFor = (service) => {
   if (!service) return null;
@@ -400,6 +409,7 @@ export const storyFor = (service) => {
     stages: team.stages || [],
     steps: base.steps.map((st, i) => {
       const step = { ...st, ...(team.steps?.[i] || {}) };
+      if (OWN_PICS.has(service.slug)) step.image = `/services/steps/${service.slug}/phase-${i + 1}.webp`;
       const p = service.phases?.[i]; // the service's own text (serviceContent.js)
       return p ? { ...step, mission: p.mission, short: p.badge, line: p.line, text: p.text || null, how: p.how || null, team: p.team, story: null, ai: null } : step;
     }),
