@@ -1346,50 +1346,65 @@ export const SERVICE_CONTENT = {
     phases: [
       {
         mission: "Understanding your users",
-        line: "Every great design starts with the people who use it.",
         title: "User Research & Discovery",
-        text:
-          "We learn about your business goals, listen to your users and study how they behave, so every design decision is based on **real user needs**.",
+        how: [
+          "Understand your **business goals**",
+          "Listen to **your users**",
+          "Study how people **use your product**",
+        ],
+        gives: "Clear user insights to guide every design choice.",
         result: "User insights",
         badge: "Know Your Users",
         team: ["UX Researcher"],
       },
       {
         mission: "Mapping the user journey",
-        line: "A clear path makes every visit easier.",
         title: "Information Architecture & User Flows",
-        text:
-          "We organise your content and plan how users move from one screen to the next, creating **simple user flows** that help people find what they need quickly.",
+        how: [
+          "Organise your **content** clearly",
+          "Plan how users move **between screens**",
+          "Build **simple user flows**",
+        ],
+        gives: "A site map and user flows.",
         result: "User flows",
         badge: "Plan The Journey",
         team: ["UX Designer"],
       },
       {
         mission: "Sketching the blueprint",
-        line: "See the idea before it is built.",
         title: "Wireframes & Prototypes",
-        text:
-          "We create **wireframes** and **clickable prototypes** that show the layout and flow of every screen, so you can test ideas early and share feedback before development begins.",
+        how: [
+          "Create **wireframes** for every screen",
+          "Build **clickable prototypes**",
+          "Test ideas **early** and share feedback",
+        ],
+        gives: "Wireframes and a clickable prototype.",
         result: "Prototype",
         badge: "See It Early",
         team: ["Interaction Designer"],
       },
       {
         mission: "Designing the experience",
-        line: "Good looks that are easy to use.",
         title: "Visual UI Design",
-        text:
-          "Our **UI/UX Design Services** bring your brand to life with clean layouts, clear typography and consistent colours, designed for **mobiles, tablets and desktops**.",
+        how: [
+          "Bring **your brand** to every screen",
+          "Use clean **layouts, fonts and colours**",
+          "Design for **mobiles, tablets and desktops**",
+        ],
+        gives: "Final screen designs for every device.",
         result: "Final screens",
         badge: "Every Screen Ready",
         team: ["UI Designer"],
       },
       {
         mission: "Preparing for take-off",
-        line: "Every screen is checked before launch.",
         title: "Usability Testing & Handover",
-        text:
-          "We test the designs with real users, fix anything that feels confusing and hand over **ready-to-build design files** and guidelines to your development team.",
+        how: [
+          "Test designs with **real users**",
+          "Fix anything that feels **confusing**",
+          "Hand over **ready-to-build files**",
+        ],
+        gives: "Tested designs and guidelines for your developers.",
         result: "Ready designs",
         badge: "Ready To Build",
         team: ["Design Lead"],
