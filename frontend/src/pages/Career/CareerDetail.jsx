@@ -1,9 +1,9 @@
-import { MobileWords } from "@/components/MobileEntry";
 // Purpose: Job detail & application form view (/career/:slug, e.g. /career/web-developer).
 //   NEW: when opened from a card, `flying` is true while the role image glides up from the card.
 //   The page frame is already here, the image lands in it, then the role text fades in.
 //   Back buttons: "Back to All Careers" (top) and "Back to role details" (inside the form).
 import { useEffect, useRef, useState } from "react";
+import { notifyPromise } from "@/lib/notify";
 import { PHONE_STILL } from "@/lib/perf";
 import { getTurnstileToken } from "@/lib/turnstile";
 import { motion, AnimatePresence } from "motion/react";
@@ -107,8 +107,15 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
       fd.append("resume", resumeFile);
       const token = await getTurnstileToken();
       if (token) fd.append("turnstileToken", token);
-      const res = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/applications`, { method: "POST", body: fd });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Request failed (${res.status})`);
+      const send = fetch(`${import.meta.env.VITE_API_URL || ""}/api/applications`, { method: "POST", body: fd }).then(async (res) => {
+        if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Request failed (${res.status})`);
+      });
+      await notifyPromise(send, {
+        loading: "Uploading your application…",
+        success: "Application submitted!",
+        successText: `Thanks for applying for ${role.title}. Our HR team will review it and get back to you.`,
+        error: "Couldn’t submit your application",
+      });
       setSubmitted(true);
     } catch (err) {
       setSubmitError(err.message || "That didn’t go through. Please try again.");
@@ -183,7 +190,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
               <BlurReveal key={flying ? "wait" : "go"} text={role.title} by="word" delay={0.05} />
             </h1>
 
-            <p className="ct-lead ct-soft mt-4 max-w-2xl"><MobileWords>{role.shortSummary}</MobileWords></p>
+            <p className="ct-lead ct-soft mt-4 max-w-2xl">{role.shortSummary}</p>
           </motion.div>
         </div>
 

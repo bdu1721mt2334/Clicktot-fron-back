@@ -1,6 +1,6 @@
-import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The Contact page: "launch window" hero, the enquiry form, then the contact details.
 import { useEffect, useRef, useState } from "react";
+import { notifyPromise } from "@/lib/notify";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { CONTACT } from "@/components/Footer/Footer";
 import { NAV_SERVICE_GROUPS } from "@/pages/ServicesHub/servicesHubData";
@@ -74,7 +74,14 @@ export default function ContactPage() {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setStatus("busy");
     try {
-      setStatus(await sendLead(data, CONTACT.email));
+      setStatus(
+        await notifyPromise(sendLead(data, CONTACT.email), {
+          loading: "Sending your message…",
+          success: "Message sent!",
+          successText: "Thanks for reaching out. Our team will get back to you soon.",
+          error: "Couldn’t send your message",
+        })
+      );
     } catch {
       setStatus("error");
     }
@@ -97,8 +104,8 @@ export default function ContactPage() {
   return (
     <main className="cn ct-container">
       <header className="cn-hero">
-        <h1 className="ct-h1"><MobileWords>Your launch window is open</MobileWords></h1>
-        <p className="ct-lead"><MobileWords>Fill in your boarding pass. We reply within one business day.</MobileWords></p>
+        <h1 className="ct-h1">Your launch window is open</h1>
+        <p className="ct-lead">Fill in your boarding pass. We reply within one business day.</p>
       </header>
 
       <form className={`cn-pass${status === "sent" ? " is-sent" : ""}`} onSubmit={onSubmit} onChange={onType}>

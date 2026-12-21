@@ -1,5 +1,6 @@
 // Purpose: Header with Clicktots logo, left-aligned animated drill-down Menu bar, LiquidDyeButton CTA, and ThemeButton.
 import { useEffect, useRef, useState } from "react";
+import { notifyPromise } from "@/lib/notify";
 import { createPortal } from "react-dom";
 import { usePathname, navigate, setNavRect } from "@/lib/router";
 import { onFrame, getScrollY } from "@/lib/scroll";
@@ -54,7 +55,12 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
     setBusy(true);
     setError("");
     try {
-      await sendLead(Object.fromEntries(new FormData(e.currentTarget)));
+      await notifyPromise(sendLead(Object.fromEntries(new FormData(e.currentTarget))), {
+        loading: "Sending your request…",
+        success: "Request sent!",
+        successText: "Our experts will contact you soon.",
+        error: "Couldn’t send your request",
+      });
       onSubmitted();
     } catch (err) {
       setError(err.message || "That didn’t go through. Please try again.");
