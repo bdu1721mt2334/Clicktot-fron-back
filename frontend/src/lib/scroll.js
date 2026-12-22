@@ -64,6 +64,9 @@ const step = (timestamp) => {
     inFrame = false;
   }
 
+  // A subscriber may have called wakeLoop() during this tick. Reuse its
+  // pending frame instead of starting another chain of callbacks.
+  if (rafId || paused) return;
   const lenisActive = Boolean(lenis && (lenis.isScrolling || Math.abs(lenis.velocity || 0) > 0.01));
   if (moved || lenisActive || activeAlways > 0) {
     idleFrames = 0;

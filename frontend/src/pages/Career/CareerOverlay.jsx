@@ -16,6 +16,7 @@ import CareerDetail from "./CareerDetail";
 import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
 import useSiteTheme from "@/hooks/useSiteTheme";
+import { phoneView } from "@/components/MobileEntry";
 import { useCareerRoles, findRole } from "@/lib/careerRoles";
 import "./career.css";
 
@@ -81,7 +82,7 @@ function CareerContent({ slug, onClose }) {
     (nextSlug, origin) => {
       const sc = scrollRef.current;
       if (sc) listScroll.current = sc.scrollTop;
-      if (!origin || !origin.rect || reduced) {
+      if (phoneView() || !origin || !origin.rect || reduced) {
         navigate(`/career/${nextSlug}`);
         return;
       }
@@ -107,7 +108,7 @@ function CareerContent({ slug, onClose }) {
   /* ---------- BACK: role page -> card ---------- */
   const startReturn = useCallback(
     (origin) => {
-      if (!origin || !origin.rect || reduced) {
+      if (phoneView() || !origin || !origin.rect || reduced) {
         navigate("/career");
         return;
       }
@@ -151,7 +152,7 @@ function CareerContent({ slug, onClose }) {
 
       <div
         ref={scrollRef}
-        data-lenis-prevent
+        data-entry-page="career" data-lenis-prevent
         className="absolute inset-0 z-10 overflow-x-hidden overflow-y-auto overscroll-contain"
       >
         <PageCrumbs items={role ? [HOME, CRUMB.career, { label: role.title }] : [HOME, CRUMB.career]} />

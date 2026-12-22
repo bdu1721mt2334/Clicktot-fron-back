@@ -1,7 +1,7 @@
 // Purpose: Render the scroll-driven 3D work showcase and its live project video cards.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { PERF, dprGL } from "@/lib/perf";
+import { PERF, dprGL, androidPhone } from "@/lib/perf";
 import { onFrame, scrollToTarget, scrollRect } from "@/lib/scroll";
 
 /* ------------------------------------------------------------------ *
@@ -78,7 +78,44 @@ void main(){
   gl_FragColor=vec4(mix(c,vec3(1.),edge*.1),a);
 }`;
 
+// Keep one native video decoder. Do not download a clip until it is played.
+function WorkPlayer() {
+  const [index, select] = useState(0);
+  const video = useRef(null);
+  const [title, path] = WORK[index];
+  useEffect(() => {
+    if (!window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.current?.pause();
+    });
+    observer.observe(video.current);
+    return () => observer.disconnect();
+  }, [index]);
+  return (
+    <section id="c-work" className="wm-root" aria-label="Our work in motion">
+      <style>{css}</style>
+      <div className="wm-track" style={{ height: "165vh" }}>
+        <div className="wm-stage wm-player">
+          <h2>Our Work in Motion</h2>
+          <video ref={video} key={path} controls playsInline preload="none" src={R2 + path} aria-label={title} />
+          <div className="wm-controls">
+            <button type="button" aria-label="Previous project" onClick={() => select((index + WORK.length - 1) % WORK.length)}>←</button>
+            <span aria-live="polite">{index + 1} / {WORK.length} · {title}</span>
+            <button type="button" aria-label="Next project" onClick={() => select((index + 1) % WORK.length)}>→</button>
+          </div>
+          <a href="/projects">View all work ↗</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function WorkInMotion() {
+  const [simple, setSimple] = useState(androidPhone);
+  return simple ? <WorkPlayer /> : <WorkRibbon onFailure={() => setSimple(true)} />;
+}
+
+function WorkRibbon({ onFailure }) {
   const reduced = useReducedMotion();
   const trackRef = useRef(null);
   const stageRef = useRef(null);
@@ -446,7 +483,7 @@ export function WorkInMotion() {
         }
         renderer.dispose();
       };
-    });
+    }).catch(() => { if (!disposed) onFailure(); });
 
     return () => {
       io?.disconnect();
@@ -505,6 +542,13 @@ export function WorkInMotion() {
 const css = `
 .wm-root{--wm-bg:#0a0a0b;--wm-ink:#f4f1ea;--wm-mid:#8d8b86;--wm-line:rgba(244,241,234,.14);position:relative;width:100%;background:var(--wm-bg);color:var(--wm-ink);overflow-x:clip}
 .wm-track{position:relative}
+.wm-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:4vw}
+.wm-player h2{font-size:clamp(21px,6vw,44px);letter-spacing:-.04em}
+.wm-player video,.wm-controls{width:min(100%,680px)}
+.wm-player video{aspect-ratio:16/9;max-height:42vh;background:#191d23;border-radius:14px}
+.wm-controls{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.wm-controls button{height:46px;width:46px;border:1px solid #72767c;border-radius:50%;font-size:22px}
+.wm-player a{text-decoration:underline;text-underline-offset:5px}
 .wm-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--wm-bg)}
 .wm-hl{position:absolute;left:0;right:0;font-weight:400;font-size:clamp(30px,4.6vw,92px);line-height:1;letter-spacing:-.05em;white-space:nowrap;text-align:center;will-change:transform}
 /* "OUR WORK" sits above the caption and "IN MOTION" below it, so the caption never covers a word */

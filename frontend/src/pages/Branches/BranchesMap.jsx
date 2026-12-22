@@ -8,7 +8,7 @@ import { onFrame, scrollRect } from "@/lib/scroll";
 import { clamp, range, lerp, easeOutCubic } from "@/lib/math";
 import { SPACE_CSS, STREAKS, ROCKS, FAR_STARS, NEAR_STARS, Stars, MOON_BG, MOON_PLACEHOLDER, flightGeometry } from "@/pages/Awards/RocketJourney";
 import { useNear } from "@/hooks/useNear";
-import { dpr2d } from "@/lib/perf";
+import { androidPhone, dpr2d } from "@/lib/perf";
 import { drawLand, drawRegion, drawCountry, boundsOf } from "./mapCanvas";
 import { INDIA_HUBS, GLOBAL_HOPS, HUB_BY_ID, VIEW, WORLD, FRAME_INDIA, FRAME_INDIA_PHONE, REGION, worldXY } from "./branchesData";
 
@@ -427,7 +427,8 @@ export default function BranchesMap() {
           const w = Math.min(b.x1, V.x + V.w) - x0, h = Math.min(b.y1, V.y + V.h) - y0;
           if (!cv || w <= 0 || h <= 0) return;
           Object.assign(cv.style, { left: `${(x0 - V.x) * G.ws}px`, top: `${(y0 - V.y) * G.ws}px`, width: `${w * G.ws}px`, height: `${h * G.ws}px` });
-          const k = Math.min(G.ws * scale, 3072 / w, 3072 / h); // backing pixels per map unit, capped for phones
+          const limit = androidPhone ? 1536 : 3072;
+          const k = Math.min(G.ws * scale, limit / w, limit / h); // backing pixels per map unit, capped for phones
           cv.width = Math.ceil(w * k);
           cv.height = Math.ceil(h * k);
           const ctx = cv.getContext("2d");

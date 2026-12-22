@@ -102,7 +102,7 @@ function HomePage() {
       return undefined;
     }
     EVENTS.forEach((e) => window.addEventListener(e, now, { passive: true }));
-    if (budgetPhone()) fallback = setTimeout(now, 12000);
+    if (budgetPhone()) fallback = setTimeout(now, 2200);
     return () => {
       clearTimeout(fallback);
       cancelWait?.();

@@ -131,10 +131,13 @@ export function createRobotScene(canvas, { getProgress } = {}) {
   const onVisibility = () => loopOn();
   document.addEventListener("visibilitychange", onVisibility);
 
+  let lastDraw = -Infinity;
   function drawLoop(now) {
     raf = 0;
     if (!running) return;
     raf = requestAnimationFrame(drawLoop);
+    if (!firstFrameCb && now - lastDraw < PERF.frameMs - 1) return;
+    lastDraw = now;
     fit();
     const target = clamp(progressFn() || 0, 0, 2);
     const moving = Math.abs(target - smoothedP) > 0.002 || Math.abs(pointerX - mouseX) + Math.abs(pointerY - mouseY) > 0.004;

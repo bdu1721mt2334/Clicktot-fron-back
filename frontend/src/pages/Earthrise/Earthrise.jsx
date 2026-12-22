@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { clamp, easeOutCubic, lerp, pinProgress, range } from '@/lib/math';
 import { onFrame, keepLoopAlive, wakeLoop } from '@/lib/scroll';
-import { PERF, dpr2d } from '@/lib/perf';
+import { PERF, dpr2d, androidPhone } from '@/lib/perf';
 
 const STAGE_VH = 440;
 
@@ -146,7 +146,7 @@ export function Earthrise() {
     const targets = [dustRef.current, clickCanvasRef.current].filter(Boolean);
     if (!targets.length) return;
     const sync = () => {
-      mobile.current = phoneView();
+      mobile.current = androidPhone || phoneView();
       const low = mobile.current && PERF.tier === 'low';
       const dpr = low ? 1 : dpr2d();
       // Batch layout reads before resizing either bitmap. Reuse these
@@ -164,6 +164,10 @@ export function Earthrise() {
       if (low) wakeLoop();
     };
     sync();
+    if (!window.ResizeObserver) {
+      window.addEventListener('resize', sync);
+      return () => window.removeEventListener('resize', sync);
+    }
     const ro = new ResizeObserver(sync);
     for (const c of targets) ro.observe(c);
     return () => ro.disconnect();
@@ -208,6 +212,10 @@ export function Earthrise() {
         el.style.transform = `translate3d(0, ${y}vh, 0) scale(${scale})`;
       }
       if (!low || !prev || prev.opacity !== opacity) el.style.opacity = String(opacity);
+      if (androidPhone && (!prev || Boolean(opacity) !== Boolean(prev.opacity))) {
+        el.style.visibility = opacity ? 'visible' : 'hidden';
+        el.style.willChange = opacity ? 'transform' : 'auto';
+      }
       if (low) previous[name] = { y, scale, opacity };
     };
 
@@ -234,13 +242,13 @@ export function Earthrise() {
       const veil = 1 - range(p, 0, 0.18);
       const moving = Math.abs(p - lastP) >= 0.00005;
       const interacting = sparksRef.current.length > 0 || clickImpulseRef.current > 0;
-      setAlive(((veil > 0.001 && !reducedRef.current) || (low && interacting)) && !document.hidden);
+      setAlive(((ctx && !androidPhone && veil > 0.001 && !reducedRef.current) || (low && interacting)) && !document.hidden);
 
       // On budget phones, slide the dust bitmap every frame. Only the slow
       // drift and twinkle need a fresh raster, at most 24 times per second.
       const size = low && surfaces.current.get(canvas);
-      if (veil > 0.001 && (!low || modeChanged || size !== lastDustSize ||
-          (!reducedRef.current && time - lastDustTime >= 1000 / 24))) {
+      if (ctx && veil > 0.001 && (!low || modeChanged || size !== lastDustSize ||
+          (!androidPhone && !reducedRef.current && time - lastDustTime >= 1000 / 24))) {
         const w = size ? size.w : canvas.clientWidth;
         const h = size ? size.h : canvas.clientHeight;
         const dustDt = low && lastDustSize ? Math.min(0.1, (time - lastDustTime) / 1000) : dt;
@@ -272,6 +280,7 @@ export function Earthrise() {
       const fxCanvas = clickCanvasRef.current;
       if (fxCanvas && (!low || sparksRef.current.length)) {
         const fxCtx = fxCanvas.getContext('2d');
+        if (!fxCtx) sparksRef.current.length = 0;
         if (fxCtx) {
           const fxSize = low && surfaces.current.get(fxCanvas);
           const fw = fxSize ? fxSize.w : fxCanvas.clientWidth;
@@ -475,7 +484,7 @@ export function Earthrise() {
   );
 
   return (
-    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: `${STAGE_VH}lvh`}}>
+    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: STAGE_VH + (window.CSS?.supports("height", "100lvh") ? "lvh" : "vh")}}>
       <style>{`
         @keyframes clickChromeSweep {
           0%, 18% { background-position: 180% 50%; }

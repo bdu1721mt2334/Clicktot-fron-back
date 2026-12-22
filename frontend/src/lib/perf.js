@@ -4,7 +4,7 @@
 //   - if a phone or laptop turns out slower than its specs suggest, it is downgraded after a short scroll sample
 //
 // Tiers
-//   low  : <= 4 GB RAM, <= 4 CPU threads or "Save-Data" on  (budget Android, old laptops)
+//   low  : Android phones, <= 4 GB RAM, <= 4 CPU threads or "Save-Data" on  (budget Android, old laptops)
 //   mid  : touch phones / tablets and <= 6 threads
 //   high : everything else (desktop / modern laptop)
 
@@ -20,8 +20,13 @@ const saveData = !!conn.saveData;
 const ios =
   hasWindow && (/iPhone|iPad|iPod/.test(nav.userAgent || "") || (/Macintosh/.test(nav.userAgent || "") && (nav.maxTouchPoints || 0) > 1));
 
+// Mobile Chrome can report 8 GB and eight cores on very different GPUs.
+// Use the lighter profile before allocating surfaces, including in landscape.
+export const androidPhone = hasWindow && /Android/i.test(nav.userAgent || "") &&
+  (/Mobile/i.test(nav.userAgent) || (coarse && Math.min(window.innerWidth, window.innerHeight) < 768));
+
 function detectTier() {
-  if (saveData) return "low";
+  if (androidPhone || saveData) return "low";
   if (ios) return "mid";
   if (memory && memory <= 4) return "low";
   if (cores && cores <= 4) return "low";
@@ -43,6 +48,7 @@ function apply(tier) {
   if (hasWindow) {
     const root = document.documentElement;
     root.dataset.perf = tier;
+    if (androidPhone) root.dataset.androidPhone = "1";
     if (coarse) root.dataset.touch = "1";
   }
 }
@@ -51,6 +57,7 @@ function apply(tier) {
 export const dpr2d = () => Math.min(hasWindow ? window.devicePixelRatio || 1 : 1, PERF.dpr2d);
 export const dprGL = () => Math.min(hasWindow ? window.devicePixelRatio || 1 : 1, PERF.dprGL);
 
+if (androidPhone) Object.assign(SETTINGS.low, { dpr2d: 1, dprGL: 1, particles: 0.3 });
 apply(detectTier());
 
 /* Adaptive downgrade: sample frame times while the visitor actually scrolls. If the median frame is slower
@@ -88,7 +95,7 @@ if (hasWindow && PERF.tier !== "low") {
   function wake() {
     if (done) return;
     clearTimeout(quietTimer);
-    if (!raf || last === 0) {
+    if (!raf) {
       last = 0;
       raf = requestAnimationFrame(tick);
     }
@@ -105,5 +112,5 @@ if (hasWindow && PERF.tier !== "low") {
 
 /** Phones and tablets: inner-page text and cards are shown at once instead of fading in after a delay.
  *  (On a busy phone those JavaScript fade-ins could leave a page looking empty for seconds.) */
-export const PHONE_STILL = coarse || ios || (hasWindow && window.matchMedia("(max-width: 767px)").matches);
+export const PHONE_STILL = androidPhone || coarse || ios || (hasWindow && window.matchMedia("(max-width: 767px)").matches);
 if (PHONE_STILL) document.documentElement.dataset.instantPages = "1";

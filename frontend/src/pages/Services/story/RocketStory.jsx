@@ -1,3 +1,4 @@
+import { androidPhone } from "@/lib/perf";
 import { phoneView } from "@/components/MobileEntry";
 // Purpose: The rocket story of a service page – a scroll-driven "short film" with real 3D models.
 //
@@ -171,7 +172,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
 
   const [view, setView] = useState({ on: -1, next: 0, scene: "launch", avoided: 0 });
   const [has3d, setHas3d] = useState(false);
-  const [no3d, setNo3d] = useState(false); // 3D failed (no WebGL…): only then show the 2D rocket
+  const [no3d, setNo3d] = useState(androidPhone); // 3D failed (no WebGL…): only then show the 2D rocket
   const [reduced] = useState(
     () => simpleSteps || (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches),
   );
@@ -217,7 +218,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
 
     /* load the 3D layer straight away (fetch now, build on the first idle moment or the first scroll), so the
        shuttle that launches is always the 3D one – the flat 2D rocket only appears if 3D can't run */
-    let started3d = false;
+    let started3d = androidPhone;
     const start3d = () => {
       if (started3d || disposed || !canvasRef.current) return;
       started3d = true;
@@ -242,7 +243,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
           setNo3d(true);
         });
     };
-    import("./scene3d.js").catch(() => {}); // start downloading three.js + the shuttle now
+    if (!androidPhone) import("./scene3d.js").catch(() => {}); // start downloading three.js + the shuttle now
     const idle3d = setTimeout(() => (window.requestIdleCallback ? window.requestIdleCallback(start3d, { timeout: 500 }) : start3d()), 250);
 
     const layout = () => {

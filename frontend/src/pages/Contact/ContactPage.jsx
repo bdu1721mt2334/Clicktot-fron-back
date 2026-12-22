@@ -1,6 +1,7 @@
 // Purpose: The Contact page: "launch window" hero, the enquiry form, then the contact details.
 import { useEffect, useRef, useState } from "react";
 import { notifyPromise } from "@/lib/notify";
+import { MobileWords } from "@/components/MobileEntry";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { CONTACT } from "@/components/Footer/Footer";
 import { NAV_SERVICE_GROUPS } from "@/pages/ServicesHub/servicesHubData";
@@ -104,8 +105,8 @@ export default function ContactPage() {
   return (
     <main className="cn ct-container">
       <header className="cn-hero">
-        <h1 className="ct-h1">Your launch window is open</h1>
-        <p className="ct-lead">Fill in your boarding pass. We reply within one business day.</p>
+        <h1 className="ct-h1"><MobileWords>Your launch window is open</MobileWords></h1>
+        <p className="ct-lead"><MobileWords>Fill in your boarding pass. We reply within one business day.</MobileWords></p>
       </header>
 
       <form className={`cn-pass${status === "sent" ? " is-sent" : ""}`} onSubmit={onSubmit} onChange={onType}>

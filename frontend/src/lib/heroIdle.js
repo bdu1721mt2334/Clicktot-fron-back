@@ -1,7 +1,7 @@
-import { PERF } from "./perf";
+import { PERF, androidPhone } from "./perf";
 import { phoneView } from "@/components/MobileEntry";
 
-export const budgetPhone = () => PERF.tier === "low" && phoneView();
+export const budgetPhone = () => PERF.tier === "low" && (androidPhone || phoneView());
 
 // Wait for a real pause in scrolling, with a distance limit so even a fast
 // fling gets the next section. Direct links bypass the delay.

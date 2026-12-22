@@ -1,3 +1,4 @@
+import { androidPhone } from "@/lib/perf";
 // Purpose: Implement the ClientShowcase components module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -132,7 +133,7 @@ function FitImg({ client, mode }) {
 }
 
 function Logo({ client, mode }) {
-  if (client.src && client.fit) return <FitImg client={client} mode={mode} />;
+  if (client.src && client.fit && !androidPhone) return <FitImg client={client} mode={mode} />;
   if (client.src) {
     return <img className={`cs-logo cs-logo-${mode}`} src={client.src} alt="" draggable={false} loading="lazy" decoding="async" />;
   }

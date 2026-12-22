@@ -74,8 +74,7 @@ export default function HomeRest({ reduced, theme = "light" }) {
 
   const [stage, setStage] = useState(() => {
     if (typeof window === "undefined" || reduced || location.hash) return LAST;
-    const threshold = budgetPhone() ? window.innerHeight * HERO_PIN_SCREENS : 10;
-    return window.scrollY > threshold ? LAST : 1;
+    return !budgetPhone() && window.scrollY > 10 ? LAST : 1;
   });
   // About / Projects (or any page) open on top: the rest waits until the visitor is back on the home page,
   // so the page that is opening does not have to share the phone with it
@@ -85,10 +84,12 @@ export default function HomeRest({ reduced, theme = "light" }) {
     // Keep the existing staged render during the pinned hero. A scroll
     // used to force all four stages into one frame, even on the first swipe.
     if (budgetPhone()) {
-      return whenHeroQuiet(() => {
-        const urgent = location.hash || window.scrollY >= window.innerHeight * HERO_PIN_SCREENS;
-        startTransition(() => setStage(s => urgent ? LAST : Math.min(LAST, s + 1)));
-      }, HERO_PIN_SCREENS);
+      let frame;
+      const cancel = whenHeroQuiet(() => {
+        if (location.hash) return setStage(LAST);
+        frame = requestAnimationFrame(() => startTransition(() => setStage(s => Math.min(LAST, s + 1))));
+      }, HERO_PIN_SCREENS + (stage - 1) * 2);
+      return () => { cancel(); cancelAnimationFrame(frame); };
     }
     let id = 0;
     const all = () => setStage(LAST);

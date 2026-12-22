@@ -1,3 +1,4 @@
+import { androidPhone } from "@/lib/perf";
 // Purpose: "Houston, your brand has a problem." – a dark monitor covered in TV static. Wiping the cursor over it
 // (or scrolling) clears the static and reveals the three problems underneath. Ported from the Mission Story page.
 // Sits on the home page between the hero and the "Human × AI" About reveal. On desktop the stage is pinned while the
@@ -55,6 +56,11 @@ export default function NoiseProblem({ scrollRef }) {
     const nx = noiseC.getContext("2d");
     const maskC = document.createElement("canvas");
     const mx = maskC.getContext("2d");
+    if (!sx || !nx || !mx) {
+      setCleared(true);
+      clrEl.textContent = "NOISE 0%";
+      return;
+    }
     const img = nx.createImageData(200, 110);
     let scrollClear = 0;
     let wipeArea = 0;
@@ -65,7 +71,7 @@ export default function NoiseProblem({ scrollRef }) {
     let lastPct = -1;
 
     const size = () => {
-      const d = Math.min(window.devicePixelRatio || 1, 1.5);
+      const d = androidPhone ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       cv.width = Math.max(1, Math.round(cv.clientWidth * d));
       cv.height = Math.max(1, Math.round(cv.clientHeight * d));
       maskC.width = Math.max(1, Math.ceil(cv.clientWidth / 4));

@@ -4,6 +4,7 @@
 //   Back buttons: "Back to All Careers" (top) and "Back to role details" (inside the form).
 import { useEffect, useRef, useState } from "react";
 import { notifyPromise } from "@/lib/notify";
+import { MobileWords } from "@/components/MobileEntry";
 import { PHONE_STILL } from "@/lib/perf";
 import { getTurnstileToken } from "@/lib/turnstile";
 import { motion, AnimatePresence } from "motion/react";
@@ -190,7 +191,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
               <BlurReveal key={flying ? "wait" : "go"} text={role.title} by="word" delay={0.05} />
             </h1>
 
-            <p className="ct-lead ct-soft mt-4 max-w-2xl">{role.shortSummary}</p>
+            <p className="ct-lead ct-soft mt-4 max-w-2xl"><MobileWords>{role.shortSummary}</MobileWords></p>
           </motion.div>
         </div>
 
