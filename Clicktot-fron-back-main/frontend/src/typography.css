@@ -1,0 +1,226 @@
+/* Purpose: Site-wide type system.
+   - Faculty Glyphic (single weight 400): hero headings, section headings and prominent display text.
+   - Inter Tight (variable weight): paragraphs, navigation, buttons, descriptions and every other UI element.
+   Loaded after every other stylesheet. Lazy-loaded pages (blog, services, career, case studies) load their CSS later,
+   so the display rules below use `:root :is(...)` (higher specificity) to keep winning regardless of load order. */
+:root {
+  --ct-font: "Inter Tight Variable", "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ct-font-display: "Faculty Glyphic", "Inter Tight Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* one body font for everything (form controls included) ... */
+*, *::before, *::after {
+  font-family: var(--ct-font) !important;
+  font-style: normal !important;
+}
+html { font-synthesis: none; font-kerning: normal; }
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0.003em; /* Inter Tight is set tight by design: a hair of air helps small text */
+}
+p, li { line-height: 1.6; }
+strong, b { font-weight: 600; }
+
+/* ... and Faculty Glyphic for headings and display text (and anything nested inside them).
+   Faculty Glyphic only has a regular weight, so weight is pinned to 400 and fake bold is switched off. */
+:root :is(
+  h1, h2, h3, h4,
+  .ct-hero-title, .font-display, .font-hero, .font-serif,
+  .fd-hil-title, .fd-hil-t, .fd-hwn-title, .fd-hwn-stats dd, .wm-hl, .kf-h2, .kf-title,
+  .cs-title, .cs-heading, .rg-sentence, .rg-hud-h, .rg-hl-line, .rg-title,
+  .ab-st-h2, .ab-hl, .sp-title, .rk-title, .rk-h, .rk-result-h, .rk-num-n,
+  .sh-h1, .sh-sub h2, .sh-end h2, .bl-h1, .bl-h1-a, .bl-h1-b, .bl-h2, .bl-serif, .ba-title, .ba-h2,
+  .csd-title, .csd-stat-v, .cs-work-h, .contact-spotlight .i-link-text
+), :root :is(
+  h1, h2, h3, h4,
+  .ct-hero-title, .font-display, .font-hero, .font-serif,
+  .fd-hil-title, .fd-hil-t, .fd-hwn-title, .fd-hwn-stats dd, .wm-hl, .kf-h2, .kf-title,
+  .cs-title, .cs-heading, .rg-sentence, .rg-hud-h, .rg-hl-line, .rg-title,
+  .ab-st-h2, .ab-hl, .sp-title, .rk-title, .rk-h, .rk-result-h, .rk-num-n,
+  .sh-h1, .sh-sub h2, .sh-end h2, .bl-h1, .bl-h1-a, .bl-h1-b, .bl-h2, .bl-serif, .ba-title, .ba-h2,
+  .csd-title, .csd-stat-v, .cs-work-h, .contact-spotlight .i-link-text
+) * {
+  font-family: var(--ct-font-display) !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+}
+
+/* tracking + rhythm for the main headings (other display classes keep their own spacing) */
+h1, h2, h3, h4,
+.fd-hil-title, .fd-hil-t, .fd-hwn-title, .wm-hl, .kf-h2, .kf-title {
+  letter-spacing: -0.012em !important;
+}
+h1 { letter-spacing: -0.02em !important; }
+h1, h2, h3, h4 { line-height: 1.12; }
+
+/* display sizes, desktop */
+.stack-slider-scope h1,
+.stack-slider-scope h2,
+.stack-slider-scope .font-display { font-size: clamp(2.2rem, 4.8vw, 4.4rem) !important; line-height: 1.08 !important; }
+.fd-hil-title { font-size: clamp(2.4rem, 5.4vw, 4.9rem) !important; line-height: 1.05 !important; }
+.fd-hil-t { font-size: clamp(1.25rem, 2.4vw, 2.2rem) !important; line-height: 1.18 !important; }
+.fd-hwn-title { font-size: clamp(1.9rem, 3.8vw, 3.4rem) !important; line-height: 1.1 !important; }
+.wm-hl { font-size: clamp(32px, 5.1vw, 92px) !important; line-height: 1.06 !important; }
+.kf-h2 { font-size: clamp(1.7rem, 3.3vw, 3rem) !important; line-height: 1.2 !important; }
+
+/* wide letter-spaced uppercase labels (Tailwind tracking-[0.2em] etc.): calmer tracking for Inter Tight */
+[class*="tracking-[0.5em]"] { letter-spacing: 0.22em !important; }
+[class*="tracking-[0.2em]"], [class*="tracking-[0.18em]"], [class*="tracking-[0.16em]"],
+[class*="tracking-[0.15em]"], [class*="tracking-[0.14em]"] { letter-spacing: 0.1em !important; }
+[class*="tracking-[0.12em]"] { letter-spacing: 0.08em !important; }
+
+/* ---- text fade-in & fade-out while scrolling (see hooks/useTextFade.js) ---- */
+.ct-fade {
+  opacity: 0;
+  translate: 0 14px;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+    translate 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+.ct-fade.ct-in {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--ct-d, 0ms),
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--ct-d, 0ms);
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .ct-fade {
+    filter: none;
+    transition:
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+      translate 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+  }
+  .ct-fade.ct-in {
+    filter: none;
+    transition:
+      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--ct-d, 0ms),
+      translate 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--ct-d, 0ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-fade { opacity: 1; translate: none; filter: none; transition: none; }
+}
+
+/* ---- Tablet & phone ---- */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+h1, h2, h3, h4 {
+  overflow-wrap: break-word;
+  text-wrap: balance; /* cheap: headings only, max a few lines */
+}
+/* better paragraph line breaks, but skipped on low-end devices (it costs layout time) */
+html:not([data-perf="low"]) p { text-wrap: pretty; }
+
+@media (max-width: 1023px) {
+  .stack-slider-scope h1,
+  .stack-slider-scope h2,
+  .stack-slider-scope .font-display { font-size: clamp(2rem, 6vw, 3.2rem) !important; }
+  .fd-hil-title { font-size: clamp(2rem, 5.8vw, 3.4rem) !important; }
+  .fd-hil-t { font-size: clamp(1.1rem, 2.8vw, 1.7rem) !important; }
+  .fd-hwn-title { font-size: clamp(1.6rem, 4.3vw, 2.5rem) !important; }
+  .wm-hl { font-size: clamp(28px, 5.6vw, 60px) !important; }
+  .kf-h2 { font-size: clamp(1.4rem, 3.6vw, 2.3rem) !important; }
+}
+@media (max-width: 767px) {
+  body { line-height: 1.55; }
+  .stack-slider-scope h1,
+  .stack-slider-scope h2,
+  .stack-slider-scope .font-display { font-size: clamp(1.9rem, 8.4vw, 2.7rem) !important; line-height: 1.1 !important; }
+  .fd-hil-title { font-size: clamp(2rem, 9vw, 2.8rem) !important; }
+  .fd-hil-t { font-size: clamp(1.05rem, 5vw, 1.4rem) !important; }
+  .fd-hwn-title { font-size: clamp(1.5rem, 6.8vw, 2.05rem) !important; }
+  .wm-hl { font-size: clamp(26px, 8vw, 40px) !important; }
+  .kf-h2 { font-size: clamp(1.3rem, 6vw, 1.9rem) !important; }
+  h1 { letter-spacing: -0.02em !important; }
+
+}
+
+/* ═══════════════════ SITE-WIDE TYPE SCALE + CONTAINER ═══════════════════
+   One size per role, the same on every page:
+     .ct-h1   page title (one per page, in the hero)        36px → 56px
+     .ct-h2   section heading                                28px → 42px
+     .ct-h3   sub-heading / card, step & banner titles       20px → 24px
+     .ct-lead hero / intro paragraph under the page title    16px → 18px
+     .ct-p    body paragraph                                 16px
+   The home page's cinematic intro headline (Earthrise) and the animated "work in motion" lines are display
+   art, not page headings, so they keep their own sizes.
+   Selectors are tripled (.ct-h1.ct-h1.ct-h1) + !important so they beat every page's own heading rules,
+   whatever order the lazy-loaded page CSS arrives in. */
+:root {
+  --ct-gutter: clamp(16px, 2.5vw, 32px);
+  --ct-max: 80rem; /* 1280px content width on big screens */
+  --ct-h1: clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem);
+  --ct-h2: clamp(1.75rem, 1.3rem + 1.5vw, 2.625rem);
+  --ct-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --ct-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --ct-p: 1rem;
+}
+
+/* the one content container: the navbar and every page line up on the same left / right edges */
+.ct-container {
+  width: min(var(--ct-max), calc(100% - 2 * var(--ct-gutter))) !important;
+  max-width: none !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+.ct-h1.ct-h1.ct-h1 {
+  font-size: var(--ct-h1) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+}
+/* animated word / line spans inside a title follow the title's size */
+.ct-h1.ct-h1.ct-h1 :is(.bl-h1-a, .bl-h1-b, .csd-word, .ba-word, .abx-w) {
+  font-size: inherit !important;
+}
+.ct-h2.ct-h2.ct-h2 {
+  font-size: var(--ct-h2) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.015em !important;
+}
+.ct-h3.ct-h3.ct-h3 {
+  font-size: var(--ct-h3) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.01em !important;
+}
+.ct-lead.ct-lead.ct-lead {
+  font-size: var(--ct-lead) !important;
+  line-height: 1.65 !important;
+}
+.ct-p.ct-p.ct-p {
+  font-size: var(--ct-p) !important;
+  line-height: 1.7 !important;
+}
+
+/* breadcrumb ("Home / About") starts on the same left edge as the navbar and the page content */
+.ct-crumbs.ct-crumbs {
+  left: max(var(--ct-gutter), calc((100% - var(--ct-max)) / 2));
+}
+
+/* Bigger field labels */
+.cn-pass .cn-main label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* One colour for both the card and its autofilled fields */
+.cn-pass { --field-bg: #1b2742; }                                   /* dark mode */
+html[data-site-theme="light"] .cn-pass { --field-bg: #B9BEC8; }     /* light mode */
+
+html[data-site-theme="light"] .cn-pass .cn-main,
+html:not([data-site-theme="light"]) .cn-pass .cn-main {
+  background: var(--field-bg);
+}
+
+/* Keep typed text in the theme's colour */
+.cn-pass .cn-main input,
+.cn-pass .cn-main textarea {
+  color: var(--menu-fg);
+  -webkit-text-fill-color: var(--menu-fg) !important;
+}

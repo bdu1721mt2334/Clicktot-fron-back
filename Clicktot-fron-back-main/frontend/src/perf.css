@@ -1,0 +1,224 @@
+/* Purpose: Smoothness rules for phones and low-power laptops. Loaded last, so it wins over every page stylesheet.
+   <html data-perf="low|mid|high"> is set by src/lib/perf.js; <html data-touch="1"> on touch devices.
+   Rule of thumb: everything that moves is transform / opacity only; blur, backdrop blur and infinite
+   decorative loops are dropped where they cost frames. */
+
+/* ── all devices: keep big animated layers on the compositor, skip work for what is off screen ── */
+.sh-glow i,
+.shc-orb,
+.shc-sweep {
+  contain: paint;
+  backface-visibility: hidden;
+}
+
+/* ── low-end devices: no backdrop blur anywhere (it re-blurs everything behind it every frame) ── */
+html[data-perf="low"] *,
+html[data-perf="low"] *::before,
+html[data-perf="low"] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-perf="low"] .ct-fade,
+html[data-perf="low"] .ct-fade.ct-in {
+  filter: none !important;
+}
+
+/* ── phones, tablets and low-end laptops: frozen ambient decoration (service pages / services folders) ── */
+html[data-perf="low"] .sh-glow i,
+html[data-perf="low"] .shc-orb,
+html[data-perf="low"] .shc-sweep,
+html[data-touch] .sh-glow i,
+html[data-touch] .shc-orb,
+html[data-touch] .shc-sweep {
+  animation: none !important;
+}
+html[data-perf="low"] .shc-sweep,
+html[data-touch] .shc-sweep {
+  display: none;
+}
+html[data-perf="low"] .lp-panel,
+html[data-perf="low"] .lp-chip,
+html[data-touch] .lp-panel,
+html[data-touch] .lp-chip,
+html[data-perf="low"] .rk-air,
+html[data-touch] .rk-air {
+  animation: none !important;
+}
+
+/* frosted panels over the moving 3D scene: solid fallbacks so text stays readable without the blur */
+html[data-perf="low"] .rk-intro,
+html[data-touch] .rk-intro {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.62);
+}
+html[data-perf="low"] .rk-card,
+html[data-perf="low"] .rk-result,
+html[data-perf="low"] .lp-photo,
+html[data-perf="low"] .lp-panel,
+html[data-perf="low"] .lp-chip,
+html[data-touch] .lp-panel,
+html[data-touch] .lp-chip {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-perf="low"] .rk-card,
+html[data-perf="low"] .rk-result,
+html[data-perf="low"] .lp-photo {
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.05) 100%),
+    rgba(8, 12, 20, 0.78);
+}
+
+/* entrance animations of the services page: fade + slide only, no blur filter (blur is repainted every frame) */
+@keyframes sh-fade-up-lite {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-pop-lite {
+  from { opacity: 0; scale: 0.7; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes sh-from-tl-lite {
+  from { opacity: 0; translate: -30px -24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes sh-from-l-lite {
+  from { opacity: 0; translate: -28px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+html[data-perf="low"] .sh-h1 .sh-l1,
+html[data-perf="low"] .sh-h1 .sh-l2,
+html[data-perf="low"] .sh-lead,
+html[data-perf="low"] .sh-ctas,
+html[data-touch] .sh-h1 .sh-l1,
+html[data-touch] .sh-h1 .sh-l2,
+html[data-touch] .sh-lead,
+html[data-touch] .sh-ctas {
+  animation-name: sh-fade-up-lite;
+}
+html[data-perf="low"] .sh-mark,
+html[data-perf="low"] .sh-timer,
+html[data-perf="low"] .sh-note-wrap > .sh-check,
+html[data-touch] .sh-mark,
+html[data-touch] .sh-timer,
+html[data-touch] .sh-note-wrap > .sh-check {
+  animation-name: sh-pop-lite;
+}
+html[data-perf="low"] .sh-note-wrap > *:not(.sh-check),
+html[data-touch] .sh-note-wrap > *:not(.sh-check) {
+  animation-name: sh-from-tl-lite;
+}
+html[data-perf="low"] .sh-chip-a,
+html[data-touch] .sh-chip-a {
+  animation-name: sh-from-l-lite;
+}
+
+/* touch devices: the folders and glass chips move every frame, so a live backdrop blur behind them is the
+   most expensive thing on the services pages. Their own translucent backgrounds keep the look. */
+html[data-touch] .sh-glass,
+html[data-touch] .shf-front,
+html[data-touch] .sh-cue,
+html[data-touch] .shf-lock,
+html[data-touch] .hi-tag,
+html[data-touch] .hi-seal-ring,
+html[data-touch] .hi-rocket,
+html[data-touch] .rk-cue-body {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-glow i,
+  .shc-orb,
+  .shc-sweep {
+    animation: none !important;
+  }
+}
+
+/* the open side menu keeps its blur on every device: it is one still layer, shown only while the menu is open */
+html[data-perf] .sn-backdrop {
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* looping decoration that repaints while you scroll: still on low-end devices */
+html[data-perf="low"] .ct-fly,
+html[data-perf="low"] .wm-a,
+html[data-perf="low"] .wm-b {
+  animation: none !important;
+}
+html[data-perf="low"] .ct-fly {
+  display: none;
+}
+
+/* rocket flight + branches map: still stars and sky on phones and low-end devices */
+html[data-perf="low"] .ct-space-anim,
+html[data-perf="low"] .ct-space-anim svg,
+html[data-perf="low"] .ct-rock,
+html[data-touch] .ct-space-anim,
+html[data-touch] .ct-space-anim svg {
+  animation: none !important;
+}
+/* the pulsing map rings redraw the whole marker layer every frame */
+html[data-perf="low"] .bm-ring,
+html[data-perf="low"] .bm-wring,
+html[data-touch] .bm-ring,
+html[data-touch] .bm-wring {
+  animation: none !important;
+  opacity: 0.45;
+}
+
+/* an inner page is open on top: every endless loop of the home page underneath rests until it closes */
+html[data-home-rest] #root .ct-home-flow,
+html[data-home-rest] #root .ct-home-flow *,
+html[data-home-rest] #root .ct-home-flow *::before,
+html[data-home-rest] #root .ct-home-flow *::after {
+  animation-play-state: paused !important;
+}
+
+/* phones: the two huge blurred glows behind the inner pages hold still (110px blur is the costliest layer there) */
+html[data-touch] .pg-blob,
+html[data-perf="low"] .pg-blob {
+  animation: none;
+  will-change: auto;
+}
+
+/* home sections that are off screen: their endless decoration waits (App.jsx toggles .ct-rest) */
+.ct-home-flow > .ct-rest,
+.ct-home-flow > .ct-rest *,
+.ct-home-flow > .ct-rest *::before,
+.ct-home-flow > .ct-rest *::after {
+  animation-play-state: paused !important;
+}
+
+/* ── home hero "Click" shine: on low-end phones the sweeping gradient and its glow shadow are repainted every
+   frame, so they stand still there (the letters keep their chrome colours) ── */
+html[data-perf="low"] .click-chrome-glyph {
+  animation: none !important;
+  background-position: center, 50% 50% !important;
+  filter: none !important;
+}
+/* touch phones: the shine still sweeps, but the costly glow shadow is dropped while it moves */
+html[data-touch] .click-chrome-glyph {
+  filter: none !important;
+}
+
+/* The mobile first frame is readable even if animations are paused. */
+html[data-instant-pages] .ab :is(.abx-h1 .abx-w, .abx-intro, .abx-hero-cta, .abx-photo-tag, .abx-rv),
+html[data-instant-pages] :is(.cn-pass, .cn-map, .cn-hero h1, .cn-hero p, .ss-in) {
+  animation: none !important;
+  transition: none !important;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+html[data-instant-pages] .cs-iron [data-text-anim] { visibility: visible; }
+html[data-instant-pages] .cs-iron .hero-img img { transform:none; will-change:auto; }
+
+/* Keep the scrolling surface above the background in WebKit. */
+@media (max-width:767px), (pointer:coarse) and (max-height:500px) and (max-width:960px) {
+  [role="dialog"] [data-entry-page] { z-index:1; isolation:isolate; }
+  .pg-blob { filter:none; background:radial-gradient(closest-side, var(--pg-blob-a), transparent); }
+  .pg-blob--b { background:radial-gradient(closest-side, var(--pg-blob-b), transparent); }
+  .pg-bg ~ canvas { display:none; }
+}
