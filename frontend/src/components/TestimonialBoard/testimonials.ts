@@ -4,13 +4,11 @@
 export type NoteKind = "index" | "sticky" | "pink" | "kraft" | "graph" | "postcard";
 export interface Note { id: string; kind: NoteKind; text: string; name: string; meta: string; photo?: string; x: number; y: number; rot: number; w: number }
 
-const P = "/img/people/";
-
 // Act III · human proof on the studio cutting mat (blueprint Section 07).
 // TODO before go-live: replace each quote with the client's verbatim review text
 // (GoodFirms / TechBehemoths / Google) and get their OK to show name + company.
 // Stock portrait photos were removed on purpose: never pair a real client's name
-// with a stand-in face. Add `photo: P + "file.webp"` only with the client's own photo.
+// with a stand-in face. Add `photo: "/img/people/file.webp"` only with the client's own photo.
 export const DEFAULT_NOTES: Note[] = [
   {
     id: "rathish", kind: "index", x: 1.5, y: 36, rot: -3, w: 300, name: "Rathish K", meta: "Owner · Star Sea Food",

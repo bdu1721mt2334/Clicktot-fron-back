@@ -1,3 +1,4 @@
+import { usePageTitle } from "@/lib/pageTitle";
 import { MobileWords } from "@/components/MobileEntry";
 // Purpose: One blog post, full screen, at /blog/<slug>.
 //   - The cover you clicked in the list FLIES into the article hero (same glide as the service pages:
@@ -11,7 +12,6 @@ import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { ArrowUpRight, CalendarDays, Clock, Check } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
-import { navigate } from "@/lib/router";
 import { POSTS, formatDate } from "./blogData";
 import { openPost, takeFlight } from "./blogFlight";
 import "./blog.css";
@@ -22,6 +22,7 @@ const FLY_MS = 1150;
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export default function BlogArticle({ post, scrollRef }) {
+  usePageTitle(post.title);
   const idx = POSTS.findIndex((p) => p.slug === post.slug);
   const prev = POSTS[idx + 1] || null; // older
   const next = POSTS[idx - 1] || null; // newer
@@ -104,7 +105,6 @@ export default function BlogArticle({ post, scrollRef }) {
     else sc.scrollTo({ top: y, behavior: "smooth" });
   };
 
-  const back = () => navigate("/blog", { replace: true });
   const words = post.title.split(" ");
   const delayBase = flight ? 0.35 : 0.1;
 

@@ -1,4 +1,4 @@
-// Purpose: Main Career landing view (/career) with hero image, BlurReveal copy, and 5-card HoloFlipDeck.
+// Purpose: Main Career landing view (/career) with hero image, BlurReveal copy, and the HoloFlipDeck of job cards.
 //   Theme aware (dark / light). Opening a role goes through onOpenRole so the overlay can run the
 //   "image flies to the top" transition; falls back to a plain navigate if no handler is passed.
 import { motion } from "motion/react";
@@ -84,15 +84,18 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
                 Chennai · Hybrid Studio
               </p>
               <p className="text-xs sm:text-sm text-white/90 mt-0.5">
-                {roleCount} Open Role{roleCount === 1 ? "" : "s"} Across Engineering, Design &amp; Growth
+                {roleCount
+                  ? `${roleCount} Open Role${roleCount === 1 ? "" : "s"}${roleCount > 2 ? " Across Engineering, Design & Growth" : ""}`
+                  : "No open roles right now"}
               </p>
             </div>
           </div>
         </motion.div>
       </section>
 
-      {/* 2. Hanging 5-Card Holo Flip Deck Section */}
+      {/* 2. Hanging Holo Flip Deck Section */}
       <section id="career-roles-deck" className="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+        {roleCount ? (<>
         <div className="text-center mb-2">
           <span className="ct-accent-ink text-[13px] font-mono uppercase tracking-[0.18em]">
             Interactive Role Badges
@@ -101,6 +104,16 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
         </div>
 
         <HoloFlipDeck onKnowMore={handleKnowMore} returning={returning} onReturnMeasured={onReturnMeasured} />
+        </>) : (
+          <div className="mx-auto max-w-xl py-14 text-center">
+            <h2 className="ct-h2 ct-ink font-semibold">No open roles right now</h2>
+            <p className="ct-lead ct-soft mt-4">
+              We are not hiring at the moment, but we always like to meet good people. Send your resume to{" "}
+              <a className="ct-accent-ink underline underline-offset-4" href="mailto:info@clicktots.com?subject=Job%20enquiry">info@clicktots.com</a>
+              {" "}and we will keep it for the next opening.
+            </p>
+          </div>
+        )}
       </section>
     </div>
   );

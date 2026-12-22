@@ -917,7 +917,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
   const [applyCursor, setApplyCursor] = useState(null);
 
   const count = roles.length;
-  const twoUp = box.w >= 700;
+  const twoUp = box.w >= 700 && count > 1; // with one job there is one card, never the same card twice
 
   useEffect(() => {
     lastDeckIndex = currentIndex;
@@ -1017,7 +1017,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
         onKnowMore(slug, null);
       }
     },
-    [onKnowMore]
+    [onKnowMore, roles]
   );
 
   const cordPath = `M ${x0} ${lineY} Q ${cx} ${lineY + 2 * sag} ${x1} ${lineY}`;
@@ -1067,6 +1067,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
         </svg>
 
         {/* Left / Right Arrow Buttons */}
+        {count > 1 && (<>
         <button
           data-deck-ui
           type="button"
@@ -1086,6 +1087,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
         >
           <ChevronRight className="h-5 w-5" />
         </button>
+        </>)}
 
         {/* Sliding Hanging Cards: 1 goes out, 1 comes in on Next/Prev */}
         <div className="absolute inset-0">

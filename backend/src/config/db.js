@@ -1,13 +1,14 @@
 import mongoose from 'mongoose';
-import { env, isProd } from './env.js';
+import { env } from './env.js';
 
 mongoose.set('sanitizeFilter', true); // blocks $-operators smuggled into query values
 mongoose.set('strictQuery', true);
 
 export async function connectDb() {
-  mongoose.set('autoIndex', !isProd ? true : process.env.AUTO_INDEX === 'true');
+  // Unique indexes stop double jobs, double users and double applications, so they are always created (AUTO_INDEX=false turns it off).
+  mongoose.set('autoIndex', process.env.AUTO_INDEX !== 'false');
   await mongoose.connect(env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
-  // In production run `npm run` once with AUTO_INDEX=true (or syncIndexes) so unique indexes exist.
+  for (const m of Object.values(mongoose.models)) m.on('index', (e) => e && console.error(`[db] index on ${m.modelName}:`, e.message));
   console.log('MongoDB connected');
 }
 export const gridBucket = () => new mongoose.mongo.GridFSBucket(mongoose.connection.db, { bucketName: 'resumes' });

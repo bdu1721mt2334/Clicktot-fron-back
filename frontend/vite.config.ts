@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
+import {securityHeaders} from './scripts/security-headers';
 
 function nonBlockingCssPlugin(): Plugin {
   return {
@@ -19,7 +20,7 @@ function nonBlockingCssPlugin(): Plugin {
 
 export default defineConfig(() => {
   return {
-    plugins: [react(), tailwindcss(), nonBlockingCssPlugin()],
+    plugins: [react(), tailwindcss(), nonBlockingCssPlugin(), securityHeaders()],
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

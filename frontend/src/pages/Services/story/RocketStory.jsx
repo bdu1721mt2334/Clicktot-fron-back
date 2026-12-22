@@ -49,7 +49,6 @@ const ROCK_POOL = 18;
 
 const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const outCubic = (t) => 1 - Math.pow(1 - t, 3);
-const pad = (n) => String(n);
 const initials = (role) =>
   role
     .split(/[\s/]+/)
@@ -547,7 +546,6 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
         const baseTurn = lerp(-90, -192, inOut(range(rawT, 0, 0.55)));
         let head = rawT < 0.55 ? baseTurn : clamp(baseTurn + flare * 21 + range(rawT, 0.82, 1.0) * 12, -192, -170);
         if (rawT >= 0.85) head = lerp(-172, -180, inOut(range(rawT, 0.85, 1.0)));
-        const landingThrust = Math.sin(range(rawT, 0.45, 0.96) * Math.PI);
         setRocket(lerp(cx + vw * 0.1, G.landX, te), y, head, sc, 0.5 * (1 - range(rawT, 0, 0.35)), lerp(0, 1.35, inOut(range(rawT, 0, 0.75))), {
           boosters: 1.2,
           tank: 1.2,

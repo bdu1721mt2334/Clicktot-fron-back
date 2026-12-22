@@ -7,7 +7,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
-import { motion, useReducedMotion } from "motion/react";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
 import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
@@ -21,10 +20,6 @@ import CaseStudyDetail from "./CaseStudyDetail";
 import { findCaseStudy } from "./caseStudyData";
 
 const BAR_COUNT = 5;
-const STAGGER = 0.09;
-const BAR_DURATION = 0.6;
-const BAR_EASE = [0.76, 0, 0.24, 1];
-const BAR_COLOR = "#D2D2D2";
 
 function CaseStudyContent({ slug, onClose }) {
   const scrollRef = useRef(null);
@@ -89,8 +84,7 @@ function CaseStudyContent({ slug, onClose }) {
 }
 
 export default function CaseStudyOverlay({ open, slug = null, onClose }) {
-  const reduced = useReducedMotion();
-  const { contentOn, mounted, covering, leaving, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
+  const { contentOn, mounted, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
     if (slug) window.dispatchEvent(new Event("case-back"));
     else onClose();
   });

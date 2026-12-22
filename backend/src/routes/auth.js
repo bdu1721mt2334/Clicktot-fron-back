@@ -1,16 +1,16 @@
-import { Router } from 'express';
 import { z } from 'zod';
 import { firebaseAuth } from '../config/firebase.js';
 import { env, isProd } from '../config/env.js';
 import { AdminUser } from '../models/index.js';
 import { COOKIE, requireAuth } from '../middleware/auth.js';
 import { audit } from '../utils/audit.js';
+import { safeRouter } from '../utils/safeRouter.js';
 
-const r = Router();
+const r = safeRouter();
 const body = z.object({ idToken: z.string().min(100).max(4096) }).strict();
 const opts = (maxAge) => ({ httpOnly: true, secure: isProd, sameSite: 'strict', path: '/', maxAge });
 
-// Express 4 does not catch errors thrown in async routes (the server would crash and the browser only sees "Sign-in failed").
+// Sign-in problems get their own clear message, and the reason is written in the server log.
 const safe = (fn) => (req, res) => fn(req, res).catch((e) => {
   console.error('[auth/session] failed:', e?.code || e?.name, '-', e?.message);
   if (!res.headersSent) res.status(500).json({ error: 'Server error. Check the backend terminal for the reason.' });

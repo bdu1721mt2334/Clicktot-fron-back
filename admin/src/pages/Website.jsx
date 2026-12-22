@@ -49,13 +49,12 @@ export default function Website() {
   const load = () => api('/site-settings').then((d) => { setData(d); setServices(d.homeServices); }).catch((e) => setErr(e.message));
   useEffect(() => { load(); }, []);
 
-  const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
   const changed = useMemo(() => data && (services.join() !== data.homeServices.join()), [data, services]);
 
   const confirm = async () => {
     setErr(''); setNote(''); setBusy(true);
     try {
-      const r = await api('/site-settings', { method: 'PUT', body: { hiddenRoles: [], homeServices: services }, toast: 'Website updated. Changes show within about a minute.' });
+      const r = await api('/site-settings', { method: 'PUT', body: { homeServices: services }, toast: 'Website updated. Changes show within about a minute.' });
       setData({ ...data, ...r });
       setNote('Saved. The website shows these changes within about a minute.');
     } catch (e) { setErr(e.message); }

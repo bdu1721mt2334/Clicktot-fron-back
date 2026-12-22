@@ -21,10 +21,6 @@ import { useCareerRoles, findRole } from "@/lib/careerRoles";
 import "./career.css";
 
 const BAR_COUNT = 5;
-const STAGGER = 0.09;
-const BAR_DURATION = 0.6;
-const BAR_EASE = [0.76, 0, 0.24, 1];
-const BAR_COLOR = "#D2D2D2";
 
 // Role image travel + fades (kept short so it feels instant)
 const FLY_DURATION = 0.6;
@@ -236,8 +232,7 @@ function CareerContent({ slug, onClose }) {
 }
 
 export default function CareerOverlay({ open, slug, onClose }) {
-  const reduced = useReducedMotion();
-  const { contentOn, mounted, covering, leaving, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
+  const { contentOn, mounted, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
     if (slug) window.dispatchEvent(new Event("career-back"));
     else onClose();
   });

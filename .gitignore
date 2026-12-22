@@ -1,0 +1,12 @@
+# Never on GitHub: keys and passwords, installed packages, build output
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+*firebase-adminsdk*.json
+node_modules/
+dist/
+.wrangler/
+*.log
+*.zip
+.DS_Store

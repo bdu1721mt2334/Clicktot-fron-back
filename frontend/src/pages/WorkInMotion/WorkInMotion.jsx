@@ -55,7 +55,6 @@ const FOV = 35;
 const CARD_W = 2.1;
 const CARD_H = 1.32;
 const GAP = 0.03;
-const STEP = CARD_W + GAP;
 const NX = 28;
 const NY = 3;
 const GZ = 8;

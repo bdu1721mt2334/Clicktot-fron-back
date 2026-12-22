@@ -10,33 +10,7 @@ import { navigate, getNavIntent, getOrigin } from "@/lib/router";
 
 const AboutClicktots = lazy(() => import("@/pages/About/AboutClicktots"));
 
-const BAR_COUNT = 5;
-const STAGGER = 0.12;
 const SCROLL_VH = 20;
-const TIMELINE_LENGTH = 1 + (BAR_COUNT - 1) * STAGGER;
-
-const clamp01 = (v) => Math.min(1, Math.max(0, v));
-const power2InOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-
-function ShutterBar({ progress, index, color }) {
-  const scaleY = useTransform(progress, (v) => {
-    const start = (BAR_COUNT - 1 - index) * STAGGER;
-    return power2InOut(clamp01(v * TIMELINE_LENGTH - start));
-  });
-
-  return (
-    <motion.div
-      style={{
-        flex: 1,
-        width: "100%",
-        backgroundColor: color,
-        scaleY,
-        transformOrigin: "bottom",
-        willChange: "transform",
-      }}
-    />
-  );
-}
 
 export default function ShutterTransition({ color = "#D2D2D2" }) {
   const isAboutPath = () => window.location.pathname.replace(/\/+$/, "") === "/about";

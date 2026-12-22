@@ -2,7 +2,7 @@ import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the AboutClicktots pages module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useIsPresent } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { setScrollLocked } from "@/lib/scroll";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
@@ -12,8 +12,6 @@ import { useOverlayScroll } from "@/hooks/useOverlayScroll";
 import AboutContent from "@/pages/About/AboutContent";
 import { REVEAL_EASE, REVEAL_S, CLOSE_S, NAV_EASE, NAV_IN_S, NAV_OUT_S, NAV_RISE, Z_BASE, Z_OPENING, Z_LEAVING, goingToAnotherPage, markOpening, afterHandoff } from "@/lib/pageReveal";
 
-const EASE = [0.22, 1, 0.36, 1];
-const OPEN_MS = 550;
 const BG_START = "#0a84ff"; // = the "Inside our AI engine" button the page grows out of
 const BG_END_LIGHT = "#E9E6DF";
 const BG_END_DARK = "#090c12";

@@ -1,7 +1,7 @@
 // Purpose: Scroll-driven 3D Services Ring Gallery optimized for zero layout-thrash 120fps motion.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { onFrame, scrollToTarget, scrollRect, wakeLoop, keepLoopAlive } from "@/lib/scroll";
+import { onFrame, scrollRect, wakeLoop, keepLoopAlive } from "@/lib/scroll";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate } from "@/lib/router";
 import { SERVICE_CARDS, serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
@@ -38,7 +38,6 @@ const PHASE = {
   coverEnd: 0.76,
   textAt: 0.72,
 };
-const SERVICES_SCROLL_AT = 0.9;
 const TEXT_BG = "#E9E6DF";
 const TEXT_INK = "#121110";
 
@@ -69,18 +68,9 @@ const SENTENCE = [
 ];
 const FIRST_OFFSET = 0;
 
-export function scrollToServices() {
-  const section = document.getElementById("ring-gallery");
-  if (!section) return;
-  const top = section.getBoundingClientRect().top + window.scrollY;
-  const span = Math.max(1, section.offsetHeight - window.innerHeight);
-  scrollToTarget(top + span * SERVICES_SCROLL_AT, 2.2);
-}
-
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const mod = (n, m) => ((n % m) + m) % m;
 const power2InOut = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
-const pad = (n) => String(n);
 const damp = (current, target, lambda, dt) => current + (target - current) * (1 - Math.exp(-lambda * dt));
 
 export default function RingGallery({ overlapTop = true }) {

@@ -8,7 +8,6 @@ import { useLayoutEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
-import { motion, useReducedMotion } from "motion/react";
 import { useShutterStage } from "@/hooks/useShutterStage";
 import Footer from "@/components/Footer/Footer";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
@@ -21,10 +20,6 @@ import BlogArticle from "./BlogArticle";
 import { findPost } from "./blogData";
 
 const BAR_COUNT = 5;
-const STAGGER = 0.09;
-const BAR_DURATION = 0.6;
-const BAR_EASE = [0.76, 0, 0.24, 1];
-const BAR_COLOR = "#D2D2D2";
 
 function BlogContent({ slug, onClose }) {
   const scrollRef = useRef(null);
@@ -73,8 +68,7 @@ function BlogContent({ slug, onClose }) {
 }
 
 export default function BlogOverlay({ open, slug, onClose }) {
-  const reduced = useReducedMotion();
-  const { contentOn, mounted, covering, leaving, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
+  const { contentOn, mounted, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
     if (slug) navigate("/blog", { replace: true });
     else onClose();
   });

@@ -2142,6 +2142,15 @@ export const LiquidDyeButton = forwardRef(function LiquidDyeButton(
     ...style,
   };
 
+  // the light running round the border rests while the button is off screen (saves work on phones)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([e]) => el.toggleAttribute("data-off", !e.isIntersecting), { rootMargin: "60px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const labelFontStyle = {
     font: buildFontCss(mergedFont, (numOr(mergedFont.fontSize, 0) || resolvedHeight * hg) * Wc),
   };

@@ -618,7 +618,6 @@ export function buildShuttle(THREE) {
       const stairPivot = new THREE.Group();
       stairPivot.position.set(0, -0.23, s * 0.38);
       const L = Math.hypot(DROP, RUN);
-      const slope = Math.atan2(RUN, DROP); // tilt of the stair line away from straight down
       const stringers = [];
       const dirAng = Math.atan2(-RUN, -DROP); // stair line direction in the X/Y plane (box length axis = local X)
       const nx = RUN / L; // outward-up normal of the stair line (up = +X)

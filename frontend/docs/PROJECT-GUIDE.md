@@ -84,7 +84,6 @@ scripts/
   assets/                 source files for the two scripts above
 docs/
   PROJECT-GUIDE.md        this file
-  storytelling-changes.md what the storytelling pass changed, and what to verify before go-live
 ```
 
 ## Performance (phones and low-end laptops)

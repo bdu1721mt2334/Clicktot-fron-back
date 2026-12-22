@@ -3,11 +3,10 @@
 //   Back / forward restore the open folder; a shared /service/marketing link opens straight into it.
 //   When a service card is clicked the service page opens ON TOP of this one (`covered`), so going back
 //   from the service page lands on the same open folder.
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
-import { motion, useReducedMotion } from "motion/react";
 import { useShutterStage } from "@/hooks/useShutterStage";
 import Footer from "@/components/Footer/Footer";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
@@ -19,10 +18,6 @@ import ServicesHub from "./ServicesHub";
 import { findHubCategory } from "./servicesHubData";
 
 const BAR_COUNT = 5;
-const STAGGER = 0.09;
-const BAR_DURATION = 0.6;
-const BAR_EASE = [0.76, 0, 0.24, 1];
-const BAR_COLOR = "#D2D2D2";
 
 function HubContent({ category, covered, onClose, closeCategory }) {
   const scrollRef = useRef(null);
@@ -73,7 +68,6 @@ function HubContent({ category, covered, onClose, closeCategory }) {
 }
 
 export default function ServicesHubOverlay({ open, slug, covered = false, onClose }) {
-  const reduced = useReducedMotion();
   const category = findHubCategory(slug);
   const coveredRef = useRef(covered);
   coveredRef.current = covered;

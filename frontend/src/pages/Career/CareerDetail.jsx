@@ -2,6 +2,7 @@
 //   NEW: when opened from a card, `flying` is true while the role image glides up from the card.
 //   The page frame is already here, the image lands in it, then the role text fades in.
 //   Back buttons: "Back to All Careers" (top) and "Back to role details" (inside the form).
+import { usePageTitle } from "@/lib/pageTitle";
 import { useEffect, useRef, useState } from "react";
 import { notifyPromise } from "@/lib/notify";
 import { MobileWords } from "@/components/MobileEntry";
@@ -14,8 +15,6 @@ import {
   Briefcase,
   Clock,
   CheckCircle2,
-  Send,
-  Sparkles,
   Upload,
   FileText,
 } from "lucide-react";
@@ -26,6 +25,7 @@ import BlurReveal from "@/components/animations/BlurReveal";
 const EASE = [0.22, 1, 0.36, 1];
 
 export default function CareerDetail({ role, flying = false, onHeroMeasured, onBack }) {
+  usePageTitle(role.title);
   const [showForm, setShowForm] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);

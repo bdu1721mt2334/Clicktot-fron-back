@@ -370,16 +370,6 @@ export const SERVICE_CARDS = [
   { category: "Websites", title: "CRO & AI Chat Funnels", service: "web-application-development", image: cycle("webdesign.webp") },
 ];
 
-const clean = (p) => p.replace(/\/+$/, "").toLowerCase();
-
-/** The service whose page lives at this pathname (or null). */
-export function findServiceByPath(pathname) {
-  const p = clean(pathname || "");
-  return (
-    SERVICES_DATA.find((s) => clean(s.path) === p || s.aliases.some((a) => clean(a) === p)) || null
-  );
-}
-
 export const serviceByCategory = (category) => SERVICES_DATA.find((s) => s.category === category) || null;
 
 // the coloured words in the home ring's sentence → the individual service each one opens

@@ -21,6 +21,17 @@ function mount() {
   createRoot(rootEl).render(<App />);
 }
 
+// The site was updated while this tab was open: the old page files are gone, so load the new version (once).
+window.addEventListener('vite:preloadError', () => {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem('ct-reload') || 0) < 30000) return;
+    sessionStorage.setItem('ct-reload', String(Date.now()));
+  } catch {
+    return; // no storage: never risk a reload loop
+  }
+  window.location.reload();
+});
+
 const cssLink = document.querySelector('link[data-main-css]');
 if (!cssLink || cssLink.sheet) {
   mount();
@@ -33,13 +44,16 @@ if (!cssLink || cssLink.sheet) {
   cssLink.addEventListener('load', ready);
   cssLink.addEventListener('error', mount);
   if (cssLink.rel === 'stylesheet') ready();
-  setTimeout(mount, 1500);
+  setTimeout(() => {
+    if (!cssLink.sheet) cssLink.rel = 'stylesheet'; // the styles must switch on even if the load event was missed
+    mount();
+  }, 1500);
 }
 
 // Wake the free Render server (it sleeps when idle) so forms answer fast, but only after the page has loaded,
 // so this request never slows the first screen.
 window.addEventListener('load', () => {
   setTimeout(() => {
-    fetch('https://clicktot-fron-back.onrender.com/api/health', { mode: 'no-cors' }).catch(() => {});
+    fetch(`${import.meta.env.VITE_API_URL || 'https://clicktot-fron-back.onrender.com'}/api/health`, { mode: 'no-cors' }).catch(() => {});
   }, 3000);
 });

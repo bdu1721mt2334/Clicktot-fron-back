@@ -68,13 +68,6 @@ if (!parsed.success) {
 export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 
-export const CAREER_ROLES = {
-  'web-developer': 'Web Developer (MERN Stack)',
-  'brand-ui-designer': 'Brand & UI/UX Designer',
-  'performance-ads-strategist': 'Performance Marketing Strategist',
-  'seo-growth-lead': 'SEO & Organic Growth Lead',
-  'social-content-strategist': 'Social Media & Content Strategist',
-};
 // The 20 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
 // are shown in the home page service orbit, chosen in the admin panel (Website page).
 export const SITE_SERVICES = {

@@ -222,3 +222,6 @@ html[data-instant-pages] .cs-iron .hero-img img { transform:none; will-change:au
   .pg-blob--b { background:radial-gradient(closest-side, var(--pg-blob-b), transparent); }
   .pg-bg ~ canvas { display:none; }
 }
+
+/* footer: a third of the drifting sparks is enough on a slow phone (each one is its own moving layer) */
+html[data-perf="low"] .ft-sparks i:nth-child(n + 9) { display: none; }

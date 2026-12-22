@@ -70,7 +70,6 @@ function earthPhotoPx(lon, lat) {
 const MASK_ID = "ct-flight-trail-mask";
 
 const smooth = (t) => t * t * (3 - 2 * t);
-const inOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /** Where the Earth, the rocket's launch point and its landing spot (Chennai) are on screen.
  *  Shared with BranchesMap so its first frame is IDENTICAL to this section's last frame. */

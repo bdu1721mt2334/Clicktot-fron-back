@@ -81,7 +81,7 @@ export function HandwrittenNotes({
     const d = desk.current, el = els.current.get(id);
     if (!d || !el) return;
     const dr = d.getBoundingClientRect();
-    const left = el.offsetLeft, top = el.offsetTop, w = el.offsetWidth, h = el.offsetHeight;
+    const left = el.offsetLeft, top = el.offsetTop, w = el.offsetWidth;
     const m = 40;
     b.tx = Math.max(-left - w + m + 60, Math.min(dr.width - left - m - 20, b.tx));
     b.ty = Math.max(-top - 20, Math.min(dr.height - top - m, b.ty));

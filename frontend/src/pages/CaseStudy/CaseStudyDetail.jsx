@@ -1,3 +1,4 @@
+import { usePageTitle } from "@/lib/pageTitle";
 import { MobileWords } from "@/components/MobileEntry";
 // Purpose: one case study (/case-study/<slug>).
 //   The picture clicked in the grid flies from its tile to the front (fixed "flyer" → the hero frame), then
@@ -19,6 +20,7 @@ const GLIDE = "cubic-bezier(0.76, 0, 0.24, 1)";
 const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 export default function CaseStudyDetail({ item, scrollRef }) {
+  usePageTitle(item.title);
   const idx = CASE_STUDIES.findIndex((c) => c.slug === item.slug);
   const next = CASE_STUDIES[(idx + 1) % CASE_STUDIES.length];
 

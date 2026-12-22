@@ -2,12 +2,6 @@
 //   Every service has its own page at /service/<folder>/<slug>. `page` names the existing service page whose content
 //   (rocket story, FAQ, tools) it borrows – see pages/Services/serviceRoutes.js. Each service has its own picture:
 //   public/services/pages/<slug>.webp – replace that file (same name) to change it.
-const P = {
-  kinetix: "/projects/project_kinetix_acoustic_1794545105815.webp",
-  meridian: "/projects/project_meridian_editorial_1794545107577.webp",
-  vespera: "/projects/project_vespera_fragrance_1794545104538.webp",
-};
-
 export const HUB_CATEGORIES = [
   {
     slug: "predictive-seo-aeo",

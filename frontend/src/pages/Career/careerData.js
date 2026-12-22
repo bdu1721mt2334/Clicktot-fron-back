@@ -200,9 +200,3 @@ export const CAREER_ROLES = [
     ],
   },
 ];
-
-export function findCareerBySlug(slug) {
-  if (!slug) return null;
-  const target = String(slug).toLowerCase();
-  return CAREER_ROLES.find((r) => r.slug.toLowerCase() === target) || null;
-}

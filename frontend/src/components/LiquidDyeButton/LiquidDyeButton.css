@@ -122,6 +122,12 @@
   }
 }
 
+/* the light running round the border rests while the button is off screen */
+.clicktots-dye[data-off] .clicktots-dye__laser::before {
+  animation-play-state: paused;
+  will-change: auto;
+}
+
 /* phones: no water animation inside the button */
 @media (max-width: 767px) {
   .clicktots-dye__water { display: none; }

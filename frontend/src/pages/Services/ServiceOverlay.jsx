@@ -21,7 +21,6 @@ import { REVEAL_EASE, REVEAL_S, CLOSE_S, NAV_EASE, NAV_IN_S, NAV_OUT_S, NAV_RISE
 
    Timings / easing are the same numbers as pages/About/AboutClicktots.jsx. */
 
-const EASE = [0.22, 1, 0.36, 1];
 const BG_END_LIGHT = "#E9E6DF";
 const BG_END_DARK = "#060912";
 

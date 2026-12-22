@@ -4,7 +4,7 @@ import { PHONE_STILL } from "@/lib/perf";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import Footer from "@/components/Footer/Footer";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
@@ -27,10 +27,6 @@ import "./projectsFilter.css";
      reveal → the /projects page is mounted underneath, bars slide away upward
    Closing runs the same thing again (cover → unmount → reveal the home page). */
 const BAR_COUNT = 5;
-const STAGGER = 0.09;
-const BAR_DURATION = 0.6;
-const BAR_EASE = [0.76, 0, 0.24, 1]; // power2.inOut, like the original
-const BAR_COLOR = "#D2D2D2"; // same bar colour as ShutterTransition
 const EASE = [0.22, 1, 0.36, 1];
 
 // `ref` is forwarded so AnimatePresence popLayout can measure the card (React 19 passes ref as a prop)
@@ -225,7 +221,6 @@ function ProjectsPageContent({ onClose, onOpenProject, selected, onCloseProject,
 }
 
 export default function AllProjects({ open, onClose }) {
-  const reduced = useReducedMotion();
   const [selected, setSelected] = useState(null);
   const contentKey = useRef(0);
   const { stage, contentOn, mounted, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {});

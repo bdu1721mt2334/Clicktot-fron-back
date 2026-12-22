@@ -1,9 +1,8 @@
 import crypto from 'node:crypto';
-import { Router } from 'express';
 import multer from 'multer';
 import { Enquiry, Application, SiteSettings, Job } from '../models/index.js';
 import { publicJob, jobTitleFor, JobImage } from '../services/jobs.js';
-import { CAREER_ROLES } from '../config/env.js';
+import { safeRouter } from '../utils/safeRouter.js';
 import { enquiryLimiter, applicationLimiter, hashIp } from '../middleware/security.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
 import { validate, enquirySchema, applicationSchema } from '../middleware/validate.js';
@@ -11,7 +10,7 @@ import { enqueue } from '../services/mailQueue.js';
 import { env } from '../config/env.js';
 import { validateResume, scanResume, storeEncrypted, deleteStored, safeFileName, MAX_RESUME_BYTES } from '../services/files.js';
 
-const r = Router();
+const r = safeRouter();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_RESUME_BYTES, files: 1, fields: 12, fieldSize: 8 * 1024 } });
 
@@ -35,15 +34,15 @@ r.get('/jobs/image/:id', async (req, res) => {
   res.send(Buffer.from(img.data.buffer || img.data));
 });
 
-// What the website should hide (set in the admin panel → Website). Read by every visitor, so it is tiny and cached briefly.
+// The services the home page shows (set in the admin panel → Website). Read by every visitor, so it is tiny and cached briefly.
 r.get('/site-settings', async (_req, res) => {
   try {
     const s = await SiteSettings.findById('site').lean();
     res.set('Cache-Control', 'public, max-age=30');
-    res.json({ hiddenRoles: s?.hiddenRoles || [], homeServices: s?.homeServices || [] });
+    res.json({ homeServices: s?.homeServices || [] });
   } catch (e) {
     console.error('site-settings read failed', e.message);
-    res.json({ hiddenRoles: [], homeServices: [] }); // never break the website: the default cards show
+    res.json({ homeServices: [] }); // never break the website: the default services show
   }
 });
 
@@ -69,7 +68,7 @@ r.post('/applications', applicationLimiter, (req, res, next) =>
   verifyTurnstile, validate(applicationSchema), async (req, res) => {
     const d = req.body;
     const roleTitle = await jobTitleFor(d.roleSlug);
-    if (!roleTitle) return res.status(400).json({ error: 'Unknown role' });
+    if (!roleTitle) return res.status(400).json({ error: 'This job is no longer open. Please choose another role.' });
     if (!req.file) return res.status(400).json({ error: 'Please attach your resume.' });
     const month = new Date().toISOString().slice(0, 7);
     const dedupeKey = sha(`${d.email}|${d.roleSlug}|${month}`);

@@ -1,7 +1,7 @@
 // Job openings: card colour themes, the public shape, and the one-time copy of the starting jobs.
-import { Job, JobImage } from '../models/index.js';
+import { Job, JobImage, SiteSettings } from '../models/index.js';
 import { SEED_JOBS } from '../config/seedJobs.js';
-import { CAREER_ROLES } from '../config/env.js';
+import mongoose from 'mongoose';
 
 // card colour sets (the 5 the site started with)
 export const JOB_THEMES = {
@@ -25,21 +25,36 @@ export function publicJob(j) {
   };
 }
 
-/** first start with no jobs saved: copy the starting 5 in, so they can be edited */
+/** very first start: copy the starting 5 jobs in, so they can be edited. Never again after that, even if all are deleted. */
 export async function seedJobs() {
-  if (await Job.estimatedDocumentCount()) return;
   try {
-    await Job.insertMany(SEED_JOBS.map((j) => ({ ...j, updatedBy: 'system' })), { ordered: false });
-    console.log(`Jobs: added the ${SEED_JOBS.length} starting job openings`);
+    const site = await SiteSettings.findById('site').lean();
+    if (site?.jobsSeeded) return;
+    if (!(await Job.estimatedDocumentCount())) {
+      await Job.insertMany(SEED_JOBS.map((j) => ({ ...j, updatedBy: 'system' })), { ordered: false });
+      console.log(`Jobs: added the ${SEED_JOBS.length} starting job openings`);
+    }
+    await SiteSettings.findByIdAndUpdate('site', { jobsSeeded: true }, { upsert: true });
   } catch (e) {
     if (e.code !== 11000) console.error('Jobs: could not add the starting jobs', e.message);
   }
 }
 
-/** the job title for an application (saved jobs first, then the old fixed list) */
+/** the job title for an application; null when the job is hidden, deleted or unknown (no more applications) */
 export async function jobTitleFor(slug) {
-  const j = await Job.findOne({ slug: String(slug) }).select('title').lean();
-  return j?.title || CAREER_ROLES[slug] || null;
+  const j = await Job.findOne({ slug: String(slug), active: true }).select('title').lean();
+  return j?.title || null;
+}
+
+const imageId = (path) => /^\/api\/jobs\/image\/([a-f0-9]{24})$/.exec(path || '')?.[1];
+/** Free database space: remove `oldImage` if no job uses it any more, and pictures uploaded over a day ago but never used. */
+export async function tidyJobImages(oldImage) {
+  try {
+    const used = (await Job.find().select('image').lean()).map((j) => imageId(j.image)).filter(Boolean);
+    const old = imageId(oldImage);
+    if (old && !used.includes(old)) await JobImage.findByIdAndDelete(old);
+    await JobImage.deleteMany({ _id: mongoose.trusted({ $nin: used }), createdAt: mongoose.trusted({ $lt: new Date(Date.now() - 864e5) }) });
+  } catch (e) { console.error('Jobs: picture clean-up failed', e.message); }
 }
 
 /** picture checks: real JPEG / PNG / WebP by content, at most 2 MB */

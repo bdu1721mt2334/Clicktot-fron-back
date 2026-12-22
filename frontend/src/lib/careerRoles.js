@@ -1,6 +1,6 @@
 // Purpose: The job openings for the Career page. They are created in the admin panel (Job openings) and read
 //   from GET /api/jobs. Remembered on this device so the next visit shows them at once; until the first answer
-//   arrives (or if the backend can't be reached) the built-in list in careerData.js is used.
+//   arrives (or if the backend can't be reached) the built-in list in careerData.js is used. An empty list = no open jobs.
 import { useSyncExternalStore } from "react";
 import { CAREER_ROLES } from "@/pages/Career/careerData";
 
@@ -23,7 +23,7 @@ function clean(list) {
       perks: strs(j.perks, 10),
       rarity: Math.min(5, Math.max(1, Number(j.rarity) || 4)),
     }));
-  return out.length ? out : null;
+  return out; // may be empty: every job is hidden in the admin panel
 }
 
 let state = CAREER_ROLES;
@@ -60,9 +60,9 @@ const subscribe = (fn) => {
 /** the job openings to show, in order (re-renders when the admin's list arrives) */
 export const useCareerRoles = () => useSyncExternalStore(subscribe, () => state, () => CAREER_ROLES);
 
-/** one job by its web address, from the current list (or the built-in list) */
+/** one job by its web address, from the current list (a hidden or deleted job has no page any more) */
 export function findRole(roles, slug) {
   if (!slug) return null;
   const t = String(slug).toLowerCase();
-  return roles.find((r) => r.slug.toLowerCase() === t) || CAREER_ROLES.find((r) => r.slug.toLowerCase() === t) || null;
+  return roles.find((r) => r.slug.toLowerCase() === t) || null;
 }

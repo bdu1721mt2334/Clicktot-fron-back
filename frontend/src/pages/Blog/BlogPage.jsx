@@ -10,7 +10,7 @@ import { phoneView } from "@/components/MobileEntry";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PHONE_STILL } from "@/lib/perf";
 import { motion } from "motion/react";
-import { ArrowUpRight, ArrowLeft, ArrowRight, ArrowDown, Search, CalendarDays, Clock, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowDown, Search, CalendarDays, Clock, X } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { POSTS, formatDate } from "./blogData";
 import { openPost } from "./blogFlight";

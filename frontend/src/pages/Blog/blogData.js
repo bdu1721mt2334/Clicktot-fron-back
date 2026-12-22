@@ -6,7 +6,6 @@
 // New post? Add it at the TOP of the list – the hero ring always shows the latest 10.
 
 const BLOG = "https://clicktotsdigitalmarketing.blogspot.com";
-export const BLOG_HOME = BLOG;
 
 const RAW = [
   {

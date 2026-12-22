@@ -350,7 +350,12 @@ function HomePage() {
       : route
         ? `${route.title} · ${base}`
         : `${base} · AI-Powered Digital Marketing Agency in Chennai`;
-  }, [service, route]);
+  }, [service, route, pathname]); // (an open article, case study or job then adds its own name: lib/pageTitle.js)
+
+  // a wrong or old web address: open the home page (before, only the top of the home page showed)
+  useEffect(() => {
+    if (!route && !svcUrl && !/^\/(about|projects?)?$/i.test(pathname)) navigate("/", { replace: true });
+  }, [route, svcUrl, pathname]);
 
   // sibling / next service: replaces the entry, keeping its "opened from the folder" mark
   const openService = useCallback(

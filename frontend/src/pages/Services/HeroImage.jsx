@@ -42,7 +42,6 @@ export default function HeroImage({ service }) {
   const [origin] = useState(() => getOriginImage());
   const fallback = SERVICE_CARDS.find((c) => c.category === service.category);
   const src = origin?.src || service.image || fallback?.image;
-  const title = origin?.title || (service.image ? service.name : fallback?.title) || service.tagline;
   const [mobile] = useState(phoneView);
   const [flying] = useState(() => !mobile && !!origin?.rect && !prefersReduced());
   const [landed, setLanded] = useState(!flying);

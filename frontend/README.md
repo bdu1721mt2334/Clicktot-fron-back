@@ -16,7 +16,7 @@ Vite serves the local development site at `http://localhost:3000`. Use `npm run 
 
 ## Start here
 
-**`docs/PROJECT-GUIDE.md`** maps every section of the page (in scroll order) to the file that renders it and the file you edit to change its text or data. `docs/storytelling-changes.md` lists what the storytelling pass changed and what to verify before go-live.
+**`docs/PROJECT-GUIDE.md`** maps every section of the page (in scroll order) to the file that renders it and the file you edit to change its text or data.
 
 ## Project map
 

@@ -12,7 +12,6 @@ import {
   Search,
   Wrench,
   FileText,
-  ChartLine,
   TrendingUp,
   Users,
   LayoutTemplate,

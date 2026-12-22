@@ -75,12 +75,12 @@ for (const op of ['updateOne', 'updateMany', 'findOneAndUpdate', 'findOneAndDele
   auditSchema.pre(op, () => { throw new Error('Audit logs are append-only'); });
 
 // Website controls set in the admin panel (one document, _id "site"):
-//  - hiddenRoles: career cards that are hidden (anything new shows by default)
 //  - homeServices: the services (max 10) shown in the home page service orbit; empty = the default 10
+//  - jobsSeeded: the 5 starting jobs were added once (so deleted jobs never come back after a restart)
 const siteSettingsSchema = new Schema({
   _id: { type: String, default: 'site' },
-  hiddenRoles: { type: [String], default: [] },
   homeServices: { type: [String], default: [] },
+  jobsSeeded: { type: Boolean, default: false },
   updatedBy: String,
 }, { timestamps: true, versionKey: false });
 

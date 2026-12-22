@@ -1,15 +1,13 @@
-// Purpose: What the admin panel (Website page) chose for the website: hidden career cards, and
-//   the services (max 10) shown in the home page service orbit. Read once from GET /api/site-settings, remembered on this device,
+// Purpose: What the admin panel (Website page) chose for the website: the services (max 10) shown in the home page service orbit. Read once from GET /api/site-settings, remembered on this device,
 //   so the next visit uses it at once (the backend can take a while to wake up).
-//   If the backend can't be reached, everything simply shows.
+//   If the backend can't be reached, the default services show.
 import { useSyncExternalStore } from "react";
 
 const API = import.meta.env.VITE_API_URL || "";
 const KEY = "ct_site_settings";
-const EMPTY = { hiddenRoles: [], homeServices: [] };
+const EMPTY = { homeServices: [] };
 
 const clean = (d) => ({
-  hiddenRoles: Array.isArray(d?.hiddenRoles) ? d.hiddenRoles.filter((x) => typeof x === "string") : [],
   homeServices: Array.isArray(d?.homeServices) ? d.homeServices.filter((x) => typeof x === "string").slice(0, 10) : [],
 });
 
@@ -18,7 +16,7 @@ try {
   const saved = typeof localStorage !== "undefined" && localStorage.getItem(KEY);
   if (saved) state = clean(JSON.parse(saved));
 } catch {
-  /* private mode / bad data: show everything */
+  /* private mode / bad data: the defaults show */
 }
 
 const subs = new Set();
@@ -31,7 +29,7 @@ const set = (next) => {
 };
 
 let started = false;
-export function loadSiteSettings() {
+function loadSiteSettings() {
   if (started || typeof window === "undefined") return;
   started = true;
   fetch(`${API}/api/site-settings`)
@@ -46,7 +44,7 @@ const subscribe = (fn) => {
   return () => subs.delete(fn);
 };
 
-/** { hiddenRoles, homeServices } – re-renders when the admin's choice arrives */
+/** { homeServices } – re-renders when the admin's choice arrives */
 export const useSiteSettings = () => useSyncExternalStore(subscribe, () => state, () => EMPTY);
 
 /** shown in the home orbit until the admin saves a choice (same list as the backend's DEFAULT_HOME_SERVICES) */

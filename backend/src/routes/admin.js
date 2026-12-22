@@ -1,20 +1,20 @@
-import { Router } from 'express';
 import mongoose from 'mongoose';
 const T = mongoose.trusted; // server-built operators (inputs are zod-validated / regex-escaped): allowed through sanitizeFilter
 import { z } from 'zod';
 import multer from 'multer';
 import { Enquiry, Application, AdminUser, EmailLog, AuditLog, SiteSettings, Job, JobImage } from '../models/index.js';
-import { JOB_THEMES, MAX_JOB_IMAGE, imageType } from '../services/jobs.js';
-import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, CAREER_ROLES, SITE_SERVICES, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
+import { JOB_THEMES, MAX_JOB_IMAGE, imageType, tidyJobImages } from '../services/jobs.js';
+import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, SITE_SERVICES, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
 import { firebaseAuth } from '../config/firebase.js';
 import { requireAuth, requirePerm, requireRole, can } from '../middleware/auth.js';
 import { idParam, text } from '../middleware/validate.js';
 import { audit } from '../utils/audit.js';
+import { safeRouter } from '../utils/safeRouter.js';
 import { toCsv, toXlsx } from '../utils/export.js';
 import { retryJob } from '../services/mailQueue.js';
 import { readDecrypted, deleteStored } from '../services/files.js';
 
-const r = Router();
+const r = safeRouter();
 r.use(requireAuth);
 
 r.get('/me', (req, res) => res.json({ email: req.admin.email, name: req.admin.name, role: req.admin.role }));
@@ -210,16 +210,17 @@ r.post('/jobs', jw, async (req, res) => {
 r.patch('/jobs/:id', jw, idParam, async (req, res) => {
   const p = jobSchema.safeParse(req.body);
   if (!p.success) return res.status(400).json({ error: jobErr(p) });
-  const job = await Job.findByIdAndUpdate(req.params.id, { ...p.data, updatedBy: req.admin.email }, { new: true }).lean();
+  const before = await Job.findById(req.params.id).select('image').lean();
+  const job = before && await Job.findByIdAndUpdate(req.params.id, { ...p.data, updatedBy: req.admin.email }, { new: true }).lean();
   if (!job) return res.status(404).json({ error: 'Not found' });
+  if (before.image !== job.image) await tidyJobImages(before.image);
   await audit(req, 'job.update', 'job', job._id, { slug: job.slug, active: job.active });
   res.json(job);
 });
 r.post('/jobs/:id/delete', jw, idParam, async (req, res) => {
   const job = await Job.findByIdAndDelete(req.params.id).lean();
   if (!job) return res.status(404).json({ error: 'Not found' });
-  const m = /^\/api\/jobs\/image\/([a-f0-9]{24})$/.exec(job.image || '');
-  if (m) await JobImage.findByIdAndDelete(m[1]);
+  await tidyJobImages(job.image);
   await audit(req, 'job.delete', 'job', job._id, { slug: job.slug, title: job.title });
   res.json({ ok: true });
 });
@@ -230,6 +231,7 @@ r.post('/jobs/image', jw, (req, res, next) =>
   async (req, res) => {
     const mime = imageType(req.file?.buffer);
     if (!mime) return res.status(400).json({ error: 'Please choose a JPG, PNG or WebP picture.' });
+    await tidyJobImages(); // pictures that were uploaded earlier but never saved with a job
     const img = await JobImage.create({ data: req.file.buffer, mime, size: req.file.size });
     await audit(req, 'job.image', 'jobImage', img._id, { size: req.file.size });
     res.status(201).json({ image: `/api/jobs/image/${img._id}` });
@@ -238,14 +240,12 @@ r.post('/jobs/image', jw, (req, res, next) =>
 // ---- Users & audit (Super Admin only) ----
 const sa = requireRole('super_admin');
 
-// ---- Website controls: career cards on/off, and which services (max 10) the home page orbit shows (Super Admin only) ----
+// ---- Website controls: which services (max 10) the home page orbit shows (Super Admin only) ----
 const catalog = () => ({
-  roles: Object.entries(CAREER_ROLES).map(([id, title]) => ({ id, title })),
   services: Object.entries(SITE_SERVICES).map(([id, title]) => ({ id, title })),
   maxHomeServices: HOME_SERVICES_MAX,
 });
 const settingsOut = (s) => ({
-  hiddenRoles: s?.hiddenRoles || [],
   homeServices: s?.homeServices?.length ? s.homeServices : DEFAULT_HOME_SERVICES,
   updatedAt: s?.updatedAt, updatedBy: s?.updatedBy,
 });
@@ -254,17 +254,14 @@ r.get('/site-settings', sa, async (_req, res) => {
   res.json({ ...catalog(), ...settingsOut(s) });
 });
 const siteSchema = z.object({
-  hiddenRoles: z.array(z.enum(Object.keys(CAREER_ROLES))).max(50),
   homeServices: z.array(z.enum(Object.keys(SITE_SERVICES))).min(1, 'Pick at least one service for the home page.').max(HOME_SERVICES_MAX, `Pick at most ${HOME_SERVICES_MAX} services for the home page.`),
-}).strict();
+});
 r.put('/site-settings', sa, async (req, res) => {
   const p = siteSchema.safeParse(req.body);
   if (!p.success) return res.status(400).json({ error: p.error.issues[0]?.message?.startsWith('Pick') ? p.error.issues[0].message : 'Invalid selection' });
-  const hiddenRoles = [...new Set(p.data.hiddenRoles)];
   const homeServices = [...new Set(p.data.homeServices)];
-  if (hiddenRoles.length >= Object.keys(CAREER_ROLES).length) return res.status(400).json({ error: 'Keep at least one career card visible.' });
-  const doc = await SiteSettings.findByIdAndUpdate('site', { hiddenRoles, homeServices, updatedBy: req.admin.email }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
-  await audit(req, 'site.update', 'site', 'site', { hiddenRoles, homeServices });
+  const doc = await SiteSettings.findByIdAndUpdate('site', { homeServices, updatedBy: req.admin.email }, { upsert: true, new: true, setDefaultsOnInsert: true }).lean();
+  await audit(req, 'site.update', 'site', 'site', { homeServices });
   res.json({ ok: true, ...settingsOut(doc) });
 });
 r.get('/users', sa, async (_req, res) => res.json({ items: await AdminUser.find().sort({ createdAt: 1 }).lean() }));

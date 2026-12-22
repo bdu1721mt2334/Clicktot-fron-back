@@ -70,7 +70,7 @@ export function createRobotScene(canvas, { getProgress } = {}) {
 
   const robot=new THREE.Group();scene.add(robot);const bodyRoot=new THREE.Group();robot.add(bodyRoot);
   // Torso, shoulders, chest details, pelvis.
-  const torso=rounded(bodyRoot,1.22,1.12,.92,.24,mats.shell,[0,.02,0]);
+  rounded(bodyRoot,1.22,1.12,.92,.24,mats.shell,[0,.02,0]);
   rounded(bodyRoot,1.08,.15,.79,.07,mats.light,[0,.63,.03]);
   const ledColors=[0xff8a3d,0xff5a5f,0xff3d8b];ledColors.forEach((color,i)=>{const ledMat=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.15,roughness:.3});const m=rounded(bodyRoot,.12,.07,.045,.025,ledMat,[(i-1)*.2,.39,.49],3);m.castShadow=false});
   for(const x of [-.27,.27]){rounded(bodyRoot,.09,.27,.055,.035,mats.deep,[x,-.12,.478],3);torus(bodyRoot,.075,.018,mats.joint,[x,-.005,.475],[0,0,0],Math.PI)}
