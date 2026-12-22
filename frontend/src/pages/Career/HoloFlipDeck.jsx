@@ -12,6 +12,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin, Clock } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { useCareerRoles } from "@/lib/careerRoles";
+import RolePicker from "./RolePicker";
 
 const CARD_W = 296;
 const CARD_H = 414;
@@ -1137,16 +1138,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
       <div className="flex flex-col items-center gap-4 -mt-2">
         {/* many jobs: pick one by name instead of tapping through them all */}
         {count > 8 ? (
-          <select
-            aria-label="Jump to a role"
-            value={currentIndex}
-            onChange={(e) => goToCard(Number(e.target.value), Number(e.target.value) > currentIndex ? 1 : -1)}
-            className="ct-input w-[min(320px,86vw)] cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium"
-          >
-            {roles.map((item, idx) => (
-              <option key={item.slug} value={idx} style={{ color: "#0a0d14", background: "#fff" }}>{`${idx + 1}. ${item.title}`}</option>
-            ))}
-          </select>
+          <RolePicker roles={roles} index={currentIndex} onPick={(i) => goToCard(i, i > currentIndex ? 1 : -1)} />
         ) : (
         <div className="ct-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 backdrop-blur-md">
           {roles.map((item, idx) => {
