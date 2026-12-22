@@ -13,6 +13,7 @@ const Emails = lazy(() => import('./pages/Emails.jsx'));
 const Users = lazy(() => import('./pages/Users.jsx'));
 const Audit = lazy(() => import('./pages/Audit.jsx'));
 const Website = lazy(() => import('./pages/Website.jsx'));
+const Jobs = lazy(() => import('./pages/Jobs.jsx'));
 
 const only = (roles, el) => (roles.includes(useAuth().user.role) ? el : <Navigate to="/" replace />);
 
@@ -26,6 +27,7 @@ function Gate() {
         <Route index element={<Dashboard />} />
         <Route path="enquiries" element={only(['super_admin', 'sales'], <Enquiries />)} />
         <Route path="applications" element={only(['super_admin', 'hr'], <Applications />)} />
+        <Route path="jobs" element={only(['super_admin', 'hr'], <Jobs />)} />
         <Route path="emails" element={<Emails />} />
         <Route path="users" element={only(['super_admin'], <Users />)} />
         <Route path="audit" element={only(['super_admin'], <Audit />)} />

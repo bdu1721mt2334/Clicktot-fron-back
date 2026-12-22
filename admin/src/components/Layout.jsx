@@ -8,6 +8,7 @@ const NAV = [
   { group: 'Work', items: [
     ['/enquiries', 'Enquiries', 'enquiries', ['super_admin', 'sales']],
     ['/applications', 'Applications', 'applications', ['super_admin', 'hr']],
+    ['/jobs', 'Job openings', 'jobs', ['super_admin', 'hr']],
     ['/emails', 'Email log', 'emails', ['super_admin', 'hr', 'sales']],
   ] },
   { group: 'Admin', items: [
@@ -16,7 +17,7 @@ const NAV = [
     ['/audit', 'Audit log', 'audit', ['super_admin']],
   ] },
 ];
-const TITLES = { '/': 'Overview', '/enquiries': 'Enquiries', '/applications': 'Applications', '/emails': 'Email log', '/users': 'Users and roles', '/audit': 'Audit log', '/website': 'Website' };
+const TITLES = { '/': 'Overview', '/enquiries': 'Enquiries', '/applications': 'Applications', '/emails': 'Email log', '/users': 'Users and roles', '/audit': 'Audit log', '/website': 'Website', '/jobs': 'Job openings' };
 const roleLabel = (r) => ({ super_admin: 'Super admin', hr: 'HR', sales: 'Sales' }[r] || r);
 
 export default function Layout() {

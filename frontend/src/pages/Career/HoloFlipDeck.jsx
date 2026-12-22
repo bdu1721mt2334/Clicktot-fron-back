@@ -11,8 +11,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin, Clock } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
-import { CAREER_ROLES } from "./careerData";
-import { useSiteSettings } from "@/lib/siteSettings";
+import { useCareerRoles } from "@/lib/careerRoles";
 
 const CARD_W = 296;
 const CARD_H = 414;
@@ -900,14 +899,13 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
 });
 
 export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMeasured }) {
-  // career cards hidden in the admin panel (Website page) are left out
-  const { hiddenRoles } = useSiteSettings();
-  const roles = useMemo(() => {
-    const shown = CAREER_ROLES.filter((r) => !hiddenRoles.includes(r.slug));
-    const list = shown.length ? shown : CAREER_ROLES;
-    // number the cards that are showing ("1 / 3" …)
-    return list.map((r, i) => ({ ...r, cardNumber: `${i + 1} / ${list.length}` }));
-  }, [hiddenRoles]);
+  // the job openings from the admin panel (Job openings page)
+  const jobs = useCareerRoles();
+  const roles = useMemo(
+    // number the cards ("1 / 3" …)
+    () => jobs.map((r, i) => ({ ...r, cardNumber: `${i + 1} / ${jobs.length}` })),
+    [jobs]
+  );
   const stageRef = useRef(null);
   const cardHandlesRef = useRef({});
 

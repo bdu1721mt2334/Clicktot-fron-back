@@ -90,3 +90,39 @@ export const AdminUser = model('AdminUser', adminUserSchema);
 export const EmailLog = model('EmailLog', emailLogSchema);
 export const AuditLog = model('AuditLog', auditSchema);
 export const SiteSettings = model('SiteSettings', siteSettingsSchema);
+
+// ---- Job openings (Career page). Created and edited in the admin panel → Jobs. ----
+// theme: one of the card colour sets (see JOB_THEMES); image: a website path (/images/…) or an uploaded
+// picture (/api/jobs/image/<id>).
+const jobSchema = new Schema({
+  slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
+  title: { type: String, required: true },
+  cardName: String,
+  cardType: String,
+  department: String,
+  location: String,
+  type: String,
+  experience: String,
+  rarity: { type: Number, min: 1, max: 5, default: 4 },
+  rarityLabel: String,
+  theme: { type: String, default: 'midnight' },
+  image: String,
+  frontBlurb: String,
+  keySkills: [String],
+  shortSummary: String,
+  responsibilities: [String],
+  eligibility: [String],
+  perks: [String],
+  active: { type: Boolean, default: true, index: true },
+  order: { type: Number, default: 100 },
+  updatedBy: String,
+}, { timestamps: true, versionKey: false });
+export const Job = model('Job', jobSchema);
+
+// pictures uploaded for job cards (small images, kept in the database)
+const jobImageSchema = new Schema({
+  data: { type: Buffer, required: true },
+  mime: { type: String, required: true },
+  size: Number,
+}, { timestamps: true, versionKey: false });
+export const JobImage = model('JobImage', jobImageSchema);

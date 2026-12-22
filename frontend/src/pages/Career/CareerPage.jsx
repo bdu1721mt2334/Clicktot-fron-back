@@ -2,6 +2,7 @@
 //   Theme aware (dark / light). Opening a role goes through onOpenRole so the overlay can run the
 //   "image flies to the top" transition; falls back to a plain navigate if no handler is passed.
 import { motion } from "motion/react";
+import { useCareerRoles } from "@/lib/careerRoles";
 import { PHONE_STILL } from "@/lib/perf";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import BlurReveal from "@/components/animations/BlurReveal";
@@ -9,6 +10,7 @@ import { navigate } from "@/lib/router";
 import HoloFlipDeck from "./HoloFlipDeck";
 
 export default function CareerPage({ onOpenRole, returning = false, onReturnMeasured }) {
+  const roleCount = useCareerRoles().length; // job openings from the admin panel
   const scrollToRoles = () => {
     const el = document.getElementById("career-roles-deck");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -82,7 +84,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
                 Chennai · Hybrid Studio
               </p>
               <p className="text-xs sm:text-sm text-white/90 mt-0.5">
-                5 Open Roles Across Engineering, Design &amp; Growth
+                {roleCount} Open Role{roleCount === 1 ? "" : "s"} Across Engineering, Design &amp; Growth
               </p>
             </div>
           </div>

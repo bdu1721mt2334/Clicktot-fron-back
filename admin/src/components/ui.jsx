@@ -14,6 +14,7 @@ const P = {
   audit: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></>,
   logout: <><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5M21 12H9" /></>,
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+  jobs: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18M11 12h2v2h-2z" /></>,
   website: <><rect x="2" y="3" width="20" height="18" rx="2" /><path d="M2 8h20M6 5.5h.01M9 5.5h.01" /></>,
   close: <path d="M18 6 6 18M6 6l12 12" />,
   mail: <><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-10 6L2 7" /></>,

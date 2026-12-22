@@ -5,7 +5,7 @@ export const COOKIE = 'ct_admin_session';
 export const PERMS = {
   super_admin: ['*'],
   sales: ['enquiries:read', 'enquiries:write', 'enquiries:export', 'emails:enquiry'],
-  hr: ['applications:read', 'applications:write', 'applications:export', 'applications:resume', 'emails:application'],
+  hr: ['applications:read', 'applications:write', 'applications:export', 'applications:resume', 'emails:application', 'jobs:write'],
 };
 export const can = (role, perm) => PERMS[role]?.includes('*') || PERMS[role]?.includes(perm) || false;
 

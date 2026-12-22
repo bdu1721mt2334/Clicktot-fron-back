@@ -10,8 +10,11 @@ export async function api(path, { method = 'GET', body, toast, quiet } = {}) {
     const o = { method, credentials: 'include', headers: {} };
     if (method !== 'GET') {
       o.headers['X-CSRF-Token'] = await csrfToken(force);
-      o.headers['Content-Type'] = 'application/json';
-      o.body = JSON.stringify(body || {});
+      if (body instanceof FormData) o.body = body; // file upload: the browser sets the multipart header
+      else {
+        o.headers['Content-Type'] = 'application/json';
+        o.body = JSON.stringify(body || {});
+      }
     }
     return o;
   };

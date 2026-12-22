@@ -1,4 +1,3 @@
-import { phoneView } from "@/components/MobileEntry";
 // Purpose: The Career overlay (/career and /career/<slug>), matching BlogOverlay's 5-bar shutter transition.
 //   - Shared animated inner-page background (PageBackground); theme follows the site-wide switch.
 //   - OPEN: card flips to front, the role image flies from the card to the top of the role page.
@@ -17,7 +16,7 @@ import CareerDetail from "./CareerDetail";
 import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
 import useSiteTheme from "@/hooks/useSiteTheme";
-import { findCareerBySlug } from "./careerData";
+import { useCareerRoles, findRole } from "@/lib/careerRoles";
 import "./career.css";
 
 const BAR_COUNT = 5;
@@ -39,7 +38,8 @@ function CareerContent({ slug, onClose }) {
   const navTimer = useRef(0);
   const flyId = useRef(0);
   const reduced = useReducedMotion();
-  const role = slug ? findCareerBySlug(slug) : null;
+  const roles = useCareerRoles(); // job openings from the admin panel
+  const role = slug ? findRole(roles, slug) : null;
 
   const [theme] = useSiteTheme();
   // fly = { id, mode: "open" | "close", slug, src, from, to, rFrom, rTo, fadeFrom, fadeTo }
@@ -81,7 +81,7 @@ function CareerContent({ slug, onClose }) {
     (nextSlug, origin) => {
       const sc = scrollRef.current;
       if (sc) listScroll.current = sc.scrollTop;
-      if (phoneView() || !origin || !origin.rect || reduced) {
+      if (!origin || !origin.rect || reduced) {
         navigate(`/career/${nextSlug}`);
         return;
       }
@@ -107,7 +107,7 @@ function CareerContent({ slug, onClose }) {
   /* ---------- BACK: role page -> card ---------- */
   const startReturn = useCallback(
     (origin) => {
-      if (phoneView() || !origin || !origin.rect || reduced) {
+      if (!origin || !origin.rect || reduced) {
         navigate("/career");
         return;
       }
@@ -151,7 +151,7 @@ function CareerContent({ slug, onClose }) {
 
       <div
         ref={scrollRef}
-        data-entry-page="career" data-lenis-prevent
+        data-lenis-prevent
         className="absolute inset-0 z-10 overflow-x-hidden overflow-y-auto overscroll-contain"
       >
         <PageCrumbs items={role ? [HOME, CRUMB.career, { label: role.title }] : [HOME, CRUMB.career]} />

@@ -2,7 +2,9 @@ import { Router } from 'express';
 import mongoose from 'mongoose';
 const T = mongoose.trusted; // server-built operators (inputs are zod-validated / regex-escaped): allowed through sanitizeFilter
 import { z } from 'zod';
-import { Enquiry, Application, AdminUser, EmailLog, AuditLog, SiteSettings } from '../models/index.js';
+import multer from 'multer';
+import { Enquiry, Application, AdminUser, EmailLog, AuditLog, SiteSettings, Job, JobImage } from '../models/index.js';
+import { JOB_THEMES, MAX_JOB_IMAGE, imageType } from '../services/jobs.js';
 import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, CAREER_ROLES, SITE_SERVICES, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
 import { firebaseAuth } from '../config/firebase.js';
 import { requireAuth, requirePerm, requireRole, can } from '../middleware/auth.js';
@@ -160,6 +162,78 @@ r.get('/analytics', async (req, res) => {
   if (kind !== null) out.emails = await EmailLog.aggregate([...(kind ? [{ $match: { kind } }] : []), { $group: { _id: '$status', n: { $sum: 1 } } }]);
   res.json(out);
 });
+
+// ---- Job openings (Career page): Super Admin and HR ----
+const jw = requirePerm('jobs:write');
+const lines = (max, each) => z.array(text(each, 1)).max(max);
+const jobSchema = z.object({
+  title: text(90, 3),
+  cardName: text(40).optional(),
+  cardType: text(60).optional(),
+  department: text(60).optional(),
+  location: text(60).optional(),
+  type: text(40).optional(),
+  experience: text(40).optional(),
+  rarity: z.coerce.number().int().min(1).max(5),
+  rarityLabel: text(30).optional(),
+  theme: z.enum(Object.keys(JOB_THEMES)),
+  image: z.string().trim().max(200).regex(/^(\/images\/[\w.-]+|\/api\/jobs\/image\/[a-f0-9]{24})?$/, 'Invalid picture').optional(),
+  frontBlurb: text(160).optional(),
+  keySkills: lines(8, 30),
+  shortSummary: text(400).optional(),
+  responsibilities: lines(12, 300),
+  eligibility: lines(12, 300),
+  perks: lines(10, 200),
+  active: z.boolean(),
+  order: z.coerce.number().int().min(0).max(999),
+}).strict();
+const slugify = (t) => t.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'job';
+const jobErr = (p) => p.error.issues[0] ? `${p.error.issues[0].path.join(' ') || 'Form'}: ${p.error.issues[0].message}` : 'Please check the form.';
+
+r.get('/jobs', jw, async (_req, res) => {
+  const jobs = await Job.find().sort({ order: 1, createdAt: 1 }).lean();
+  const counts = await Application.aggregate([{ $group: { _id: '$roleSlug', n: { $sum: 1 } } }]);
+  const n = Object.fromEntries(counts.map((c) => [c._id, c.n]));
+  res.json({ jobs: jobs.map((j) => ({ ...j, applications: n[j.slug] || 0 })), themes: Object.entries(JOB_THEMES).map(([id, t]) => ({ id, ...t })) });
+});
+r.post('/jobs', jw, async (req, res) => {
+  const p = jobSchema.safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: jobErr(p) });
+  // a unique web address from the title: web-developer, web-developer-2, …
+  const base = slugify(p.data.title);
+  let slug = base;
+  for (let i = 2; await Job.exists({ slug }); i++) slug = `${base}-${i}`;
+  const job = await Job.create({ ...p.data, slug, updatedBy: req.admin.email });
+  await audit(req, 'job.create', 'job', job._id, { slug, title: job.title });
+  res.status(201).json(job);
+});
+r.patch('/jobs/:id', jw, idParam, async (req, res) => {
+  const p = jobSchema.safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: jobErr(p) });
+  const job = await Job.findByIdAndUpdate(req.params.id, { ...p.data, updatedBy: req.admin.email }, { new: true }).lean();
+  if (!job) return res.status(404).json({ error: 'Not found' });
+  await audit(req, 'job.update', 'job', job._id, { slug: job.slug, active: job.active });
+  res.json(job);
+});
+r.post('/jobs/:id/delete', jw, idParam, async (req, res) => {
+  const job = await Job.findByIdAndDelete(req.params.id).lean();
+  if (!job) return res.status(404).json({ error: 'Not found' });
+  const m = /^\/api\/jobs\/image\/([a-f0-9]{24})$/.exec(job.image || '');
+  if (m) await JobImage.findByIdAndDelete(m[1]);
+  await audit(req, 'job.delete', 'job', job._id, { slug: job.slug, title: job.title });
+  res.json({ ok: true });
+});
+// upload a picture for a job card → returns its address, saved with the job when the form is saved
+const jobUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_JOB_IMAGE, files: 1, fields: 0 } });
+r.post('/jobs/image', jw, (req, res, next) =>
+  jobUpload.single('image')(req, res, (err) => (err ? res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'Picture must be smaller than 2 MB.' : 'Invalid upload.' }) : next())),
+  async (req, res) => {
+    const mime = imageType(req.file?.buffer);
+    if (!mime) return res.status(400).json({ error: 'Please choose a JPG, PNG or WebP picture.' });
+    const img = await JobImage.create({ data: req.file.buffer, mime, size: req.file.size });
+    await audit(req, 'job.image', 'jobImage', img._id, { size: req.file.size });
+    res.status(201).json({ image: `/api/jobs/image/${img._id}` });
+  });
 
 // ---- Users & audit (Super Admin only) ----
 const sa = requireRole('super_admin');
