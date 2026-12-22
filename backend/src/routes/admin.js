@@ -166,7 +166,7 @@ r.get('/analytics', async (req, res) => {
 // ---- Job openings (Career page): Super Admin and HR ----
 const jw = requirePerm('jobs:write');
 const lines = (max, each) => z.array(text(each, 1)).max(max);
-const jobSchema = z.object({
+export const jobSchema = z.object({
   title: text(90, 3),
   cardName: text(40).optional(),
   cardType: text(60).optional(),
@@ -179,7 +179,8 @@ const jobSchema = z.object({
   theme: z.enum(Object.keys(JOB_THEMES)),
   image: z.string().trim().max(200).regex(/^(\/images\/[\w.-]+|\/api\/jobs\/image\/[a-f0-9]{24})?$/, 'Invalid picture').optional(),
   frontBlurb: text(160).optional(),
-  keySkills: lines(8, 30),
+  cardSkills: lines(5, 24).default([]),
+  keySkills: lines(8, 60),
   shortSummary: text(400).optional(),
   responsibilities: lines(12, 300),
   eligibility: lines(12, 300),

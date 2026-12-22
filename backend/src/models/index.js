@@ -76,11 +76,11 @@ for (const op of ['updateOne', 'updateMany', 'findOneAndUpdate', 'findOneAndDele
 
 // Website controls set in the admin panel (one document, _id "site"):
 //  - homeServices: the services (max 10) shown in the home page service orbit; empty = the default 10
-//  - jobsSeeded: the 5 starting jobs were added once (so deleted jobs never come back after a restart)
+//  - jobsVersion: which job list (config/seedJobs.js) was copied in (so deleted jobs never come back after a restart)
 const siteSettingsSchema = new Schema({
   _id: { type: String, default: 'site' },
   homeServices: { type: [String], default: [] },
-  jobsSeeded: { type: Boolean, default: false },
+  jobsVersion: { type: Number, default: 0 },
   updatedBy: String,
 }, { timestamps: true, versionKey: false });
 
@@ -108,7 +108,8 @@ const jobSchema = new Schema({
   theme: { type: String, default: 'midnight' },
   image: String,
   frontBlurb: String,
-  keySkills: [String],
+  cardSkills: [String], // short words on the card
+  keySkills: [String],  // the full list on the job page
   shortSummary: String,
   responsibilities: [String],
   eligibility: [String],

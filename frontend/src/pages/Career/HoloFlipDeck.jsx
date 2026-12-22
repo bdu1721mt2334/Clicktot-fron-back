@@ -784,7 +784,8 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
                     Key Skills
                   </div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: px(5) }}>
-                    {role.keySkills.map((sk) => (
+                    {/* short words here; the job page has the full list */}
+                    {(role.cardSkills?.length ? role.cardSkills : role.keySkills.slice(0, 4)).map((sk) => (
                       <span
                         key={sk}
                         style={{
@@ -804,9 +805,14 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
                   </div>
                 </div>
 
+                {/* in brief: the first sentence of the job description */}
                 <p
                   style={{
                     margin: 0,
+                    display: "-webkit-box",
+                    WebkitBoxOrient: "vertical",
+                    WebkitLineClamp: 4,
+                    overflow: "hidden",
                     fontSize: px(12),
                     lineHeight: 1.45,
                     fontWeight: 600,
@@ -814,7 +820,7 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
                     color: "#0B0E16",
                   }}
                 >
-                  {role.shortSummary}
+                  {(role.shortSummary.match(/^.*?[.!?](?=\s|$)/) || [role.shortSummary])[0]}
                 </p>
               </div>
 
@@ -1129,6 +1135,19 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
 
       {/* Dots + Direct "More Details" Actions */}
       <div className="flex flex-col items-center gap-4 -mt-2">
+        {/* many jobs: pick one by name instead of tapping through them all */}
+        {count > 8 ? (
+          <select
+            aria-label="Jump to a role"
+            value={currentIndex}
+            onChange={(e) => goToCard(Number(e.target.value), Number(e.target.value) > currentIndex ? 1 : -1)}
+            className="ct-input w-[min(320px,86vw)] cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium"
+          >
+            {roles.map((item, idx) => (
+              <option key={item.slug} value={idx} style={{ color: "#0a0d14", background: "#fff" }}>{`${idx + 1}. ${item.title}`}</option>
+            ))}
+          </select>
+        ) : (
         <div className="ct-chip inline-flex items-center gap-2 rounded-full px-3.5 py-2 backdrop-blur-md">
           {roles.map((item, idx) => {
             const isShown = idx === currentIndex || (twoUp && idx === (currentIndex + 1) % count);
@@ -1149,6 +1168,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
             );
           })}
         </div>
+        )}
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <span className="ct-mute text-xs flex items-center gap-1.5">

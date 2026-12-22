@@ -7,7 +7,7 @@ import { ErrorNote, Spinner, fmt } from '../components/ui.jsx';
 
 const EMPTY = {
   title: '', cardName: '', cardType: '', department: '', location: 'Chennai · Hybrid', type: 'Full-Time', experience: '1–3 Years',
-  rarity: 4, rarityLabel: 'Open Role', theme: 'midnight', image: '', frontBlurb: '', keySkills: [], shortSummary: '',
+  rarity: 4, rarityLabel: 'Open Role', theme: 'midnight', image: '', frontBlurb: '', cardSkills: [], keySkills: [], shortSummary: '',
   responsibilities: [], eligibility: [], perks: [], active: true, order: 100,
 };
 const TYPES = ['Full-Time', 'Part-Time', 'Internship', 'Contract', 'Freelance'];
@@ -60,7 +60,7 @@ function Picture({ value, onChange }) {
 
 function JobForm({ job, themes, onDone, onCancel }) {
   const [f, setF] = useState(() => ({ ...EMPTY, ...job }));
-  const [t, setT] = useState(() => ({ keySkills: (job?.keySkills || []).join(', '), responsibilities: toLines(job?.responsibilities), eligibility: toLines(job?.eligibility), perks: toLines(job?.perks) }));
+  const [t, setT] = useState(() => ({ cardSkills: toLines(job?.cardSkills), keySkills: toLines(job?.keySkills), responsibilities: toLines(job?.responsibilities), eligibility: toLines(job?.eligibility), perks: toLines(job?.perks) }));
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e?.target ? (e.target.type === 'checkbox' ? e.target.checked : e.target.value) : e }));
@@ -73,7 +73,7 @@ function JobForm({ job, themes, onDone, onCancel }) {
       title: f.title.trim(), cardName: f.cardName.trim() || f.title.trim().slice(0, 40), cardType: f.cardType.trim(), department: f.department.trim(),
       location: f.location.trim(), type: f.type, experience: f.experience.trim(), rarity: Number(f.rarity), rarityLabel: f.rarityLabel.trim(),
       theme: f.theme, image: f.image || '', frontBlurb: f.frontBlurb.trim(), shortSummary: f.shortSummary.trim(),
-      keySkills: t.keySkills.split(',').map((x) => x.trim()).filter(Boolean),
+      cardSkills: fromLines(t.cardSkills), keySkills: fromLines(t.keySkills),
       responsibilities: fromLines(t.responsibilities), eligibility: fromLines(t.eligibility), perks: fromLines(t.perks),
       active: !!f.active, order: Number(f.order) || 0,
     };
@@ -120,11 +120,12 @@ function JobForm({ job, themes, onDone, onCancel }) {
           <Field label="Job type"><select className="input" value={f.type} onChange={set('type')}>{TYPES.map((x) => <option key={x}>{x}</option>)}</select></Field>
           <Field label="Experience" hint="e.g. 1–3 Years or Fresher"><input className="input" maxLength={40} value={f.experience} onChange={set('experience')} /></Field>
         </div>
-        <Field label="Key skills" hint="Separate with commas, up to 8. e.g. Figma, UI/UX, Prototyping"><input className="input" value={t.keySkills} onChange={setTxt('keySkills')} /></Field>
-        <Field label="Short summary" hint="Two or three lines under the job title."><textarea className="input" rows={3} maxLength={400} value={f.shortSummary} onChange={set('shortSummary')} /></Field>
-        <Field label='What they will do (one per line) *' hint="Shown as “What You’ll Build”."><textarea className="input" rows={5} value={t.responsibilities} onChange={setTxt('responsibilities')} /></Field>
+        <Field label="Short skills on the card (one per line)" hint="One or two words each, 4 look best. e.g. Figma, Tally, SEO"><textarea className="input" rows={4} value={t.cardSkills} onChange={setTxt('cardSkills')} /></Field>
+        <Field label="Key skills on the job page (one per line)" hint="The full list, up to 8."><textarea className="input" rows={5} value={t.keySkills} onChange={setTxt('keySkills')} /></Field>
+        <Field label="Job description" hint="Shown on the job page. The card back shows its first sentence."><textarea className="input" rows={3} maxLength={400} value={f.shortSummary} onChange={set('shortSummary')} /></Field>
+        <Field label='What they will do (one per line) *' hint="Shown as “What Will You Do?”."><textarea className="input" rows={5} value={t.responsibilities} onChange={setTxt('responsibilities')} /></Field>
         <Field label="Eligibility & skills (one per line)"><textarea className="input" rows={4} value={t.eligibility} onChange={setTxt('eligibility')} /></Field>
-        <Field label="Why ClickTots (one per line)" hint="Perks, shown as “Why ClickTots”."><textarea className="input" rows={3} value={t.perks} onChange={setTxt('perks')} /></Field>
+        <Field label="Why choose Clicktots (one per line)" hint="Shown as “Why should you choose Clicktots?”."><textarea className="input" rows={3} value={t.perks} onChange={setTxt('perks')} /></Field>
       </section>
 
       <section className="card grid gap-4 sm:grid-cols-2">

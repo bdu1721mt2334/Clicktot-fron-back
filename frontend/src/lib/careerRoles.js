@@ -17,6 +17,7 @@ function clean(list) {
     .map((j) => ({
       ...j,
       image: fixImage(j.image),
+      cardSkills: strs(j.cardSkills, 5),
       keySkills: strs(j.keySkills, 8),
       responsibilities: strs(j.responsibilities, 12),
       eligibility: strs(j.eligibility, 12),

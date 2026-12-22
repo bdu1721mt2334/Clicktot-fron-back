@@ -1,6 +1,6 @@
-// Job openings: card colour themes, the public shape, and the one-time copy of the starting jobs.
+// Job openings: card colour themes, the public shape, and the one-time copy of the job list.
 import { Job, JobImage, SiteSettings } from '../models/index.js';
-import { SEED_JOBS } from '../config/seedJobs.js';
+import { SEED_JOBS, SEED_VERSION } from '../config/seedJobs.js';
 import mongoose from 'mongoose';
 
 // card colour sets (the 5 the site started with)
@@ -19,24 +19,32 @@ export function publicJob(j) {
     slug: j.slug, title: j.title, cardName: j.cardName || j.title, cardType: j.cardType || j.department || '',
     department: j.department || '', location: j.location || '', type: j.type || '', experience: j.experience || '',
     rarity: j.rarity || 4, rarityLabel: j.rarityLabel || 'Open Role', image: j.image || '',
-    frontBlurb: j.frontBlurb || '', keySkills: j.keySkills || [], shortSummary: j.shortSummary || '',
+    frontBlurb: j.frontBlurb || '', cardSkills: j.cardSkills || [], keySkills: j.keySkills || [], shortSummary: j.shortSummary || '',
     responsibilities: j.responsibilities || [], eligibility: j.eligibility || [], perks: j.perks || [],
     edition: j.location || '', skyTop: t.skyTop, skyBottom: t.skyBottom, holoTint: t.holoTint, holoMint: t.holoMint,
   };
 }
 
-/** very first start: copy the starting 5 jobs in, so they can be edited. Never again after that, even if all are deleted. */
+/** Copy the job list in config/seedJobs.js into the database ONCE per SEED_VERSION. The listed jobs are created (or
+ *  updated when the same web address exists) and every other job is hidden, not deleted, so its applications stay.
+ *  After that the admin panel is the boss: edits, hidden and deleted jobs are never touched again by a restart. */
 export async function seedJobs() {
   try {
     const site = await SiteSettings.findById('site').lean();
-    if (site?.jobsSeeded) return;
-    if (!(await Job.estimatedDocumentCount())) {
-      await Job.insertMany(SEED_JOBS.map((j) => ({ ...j, updatedBy: 'system' })), { ordered: false });
-      console.log(`Jobs: added the ${SEED_JOBS.length} starting job openings`);
+    if ((site?.jobsVersion || 0) >= SEED_VERSION) return;
+    if (site?.jobsVersion === 2) {
+      // the 21 jobs are already in (and maybe edited): only add the short card skills where there are none
+      for (const { slug, cardSkills } of SEED_JOBS)
+        await Job.updateOne({ slug, 'cardSkills.0': mongoose.trusted({ $exists: false }) }, { cardSkills });
+    } else {
+      for (const { slug, ...job } of SEED_JOBS)
+        await Job.findOneAndUpdate({ slug }, { ...job, updatedBy: 'system' }, { upsert: true });
+      await Job.updateMany({ slug: mongoose.trusted({ $nin: SEED_JOBS.map((j) => j.slug) }) }, { active: false });
     }
-    await SiteSettings.findByIdAndUpdate('site', { jobsSeeded: true }, { upsert: true });
+    await SiteSettings.findByIdAndUpdate('site', { jobsVersion: SEED_VERSION }, { upsert: true }); // last: if something failed above, the next start tries again
+    console.log(`Jobs: the ${SEED_JOBS.length} job openings are in; other jobs are hidden`);
   } catch (e) {
-    if (e.code !== 11000) console.error('Jobs: could not add the starting jobs', e.message);
+    console.error('Jobs: could not add the job openings', e.message);
   }
 }
 

@@ -94,7 +94,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
       </section>
 
       {/* 2. Hanging Holo Flip Deck Section */}
-      <section id="career-roles-deck" className="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
+      <section id="career-roles-deck" className="scroll-mt-14 mx-auto max-w-6xl px-5 pt-10 sm:px-8">
         {roleCount ? (<>
         <div className="text-center mb-2">
           <span className="ct-accent-ink text-[13px] font-mono uppercase tracking-[0.18em]">

@@ -191,14 +191,25 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
               <BlurReveal key={flying ? "wait" : "go"} text={role.title} by="word" delay={0.05} />
             </h1>
 
-            <p className="ct-lead ct-soft mt-4 max-w-2xl"><MobileWords>{role.shortSummary}</MobileWords></p>
+            <p className="ct-lead ct-soft mt-4 max-w-3xl"><MobileWords>{role.shortSummary}</MobileWords></p>
+
+            {role.keySkills.length > 0 && (
+              <div className="mt-7">
+                <h2 className="ct-accent-ink text-sm font-semibold uppercase tracking-wider mb-3">Key Skills</h2>
+                <ul className="flex flex-wrap gap-2">
+                  {role.keySkills.map((sk) => (
+                    <li key={sk} className="ct-chip ct-soft rounded-full px-3.5 py-1.5 text-[13px]">{sk}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </motion.div>
         </div>
 
-        {/* Job Description & Eligibility */}
+        {/* What you will do + eligibility + why Clicktots */}
         <motion.div {...reveal(0.2)} className="mt-8 grid gap-6 sm:grid-cols-2">
           <div className="ct-surface-soft rounded-3xl p-6 sm:p-8">
-            <h2 className="ct-h3 ct-ink font-semibold mb-4">What You&apos;ll Build</h2>
+            <h2 className="ct-h3 ct-ink font-semibold mb-4">What Will You Do?</h2>
             <ul className="ct-soft space-y-3 text-sm leading-relaxed">
               {role.responsibilities.map((item) => (
                 <li key={item} className="flex gap-2.5">
@@ -220,10 +231,13 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
               ))}
             </ul>
 
-            <h3 className="ct-accent-ink text-sm font-semibold uppercase tracking-wider mt-7 mb-3">Why ClickTots</h3>
-            <ul className="ct-mute space-y-2 text-xs">
+            <h3 className="ct-accent-ink text-sm font-semibold uppercase tracking-wider mt-7 mb-3">Why should you choose Clicktots?</h3>
+            <ul className="ct-soft space-y-3 text-sm leading-relaxed">
               {role.perks.map((perk) => (
-                <li key={perk}>• {perk}</li>
+                <li key={perk} className="flex gap-2.5">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0A84FF]" />
+                  <span>{perk}</span>
+                </li>
               ))}
             </ul>
           </div>
@@ -370,13 +384,13 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
                     </div>
 
                     <div>
-                      <label className={labelCls}>GitHub / Portfolio / LinkedIn URL *</label>
+                      <label className={labelCls}>LinkedIn / Portfolio / GitHub URL *</label>
                       <input
                         required
                         type="url"
                         value={formData.portfolioUrl}
                         onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
-                        placeholder="https://github.com/username"
+                        placeholder="https://linkedin.com/in/your-name"
                         className={inputCls}
                       />
                     </div>

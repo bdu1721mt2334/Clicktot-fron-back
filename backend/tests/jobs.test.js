@@ -32,14 +32,55 @@ test('hidden, deleted and unknown jobs take no applications', async () => {
   assert.equal(await jobTitleFor('accountant'), 'Accountant');
 });
 
-test('the starting jobs are added once only', async () => {
-  let added = 0; let site = null;
+test('the 21 jobs are copied in once, other jobs are hidden, and admin changes survive a restart', async () => {
+  const db = new Map([['web-developer', { active: true }], ['hr-manager', { active: false, title: 'old' }]]); let site = { jobsSeeded: true };
+  M.SiteSettings.findById = () => q(site);
+  M.SiteSettings.findByIdAndUpdate = async (_id, d) => { site = { ...site, ...d }; };
+  M.Job.findOneAndUpdate = async ({ slug }, d) => { db.set(slug, { ...db.get(slug), ...d }); };
+  M.Job.updateMany = async (f, d) => { for (const [k, v] of db) if (!f.slug.$nin.includes(k)) Object.assign(v, d); };
+  await seedJobs();
+  assert.equal([...db.values()].filter((j) => j.active).length, 21);
+  assert.equal(db.get('web-developer').active, false);
+  assert.equal(db.get('hr-manager').title, 'HR Manager');
+  db.delete('videographer'); db.get('hr-manager').title = 'Edited in admin';
+  await seedJobs();
+  assert.equal(db.has('videographer'), false); assert.equal(db.get('hr-manager').title, 'Edited in admin');
+});
+
+test('when the 21 jobs are already in, only missing card skills are added', async () => {
+  let site = { jobsVersion: 2 }; const done = [];
   M.SiteSettings.findById = () => q(site);
   M.SiteSettings.findByIdAndUpdate = async (_id, d) => { site = d; };
-  M.Job.estimatedDocumentCount = async () => 0;
-  M.Job.insertMany = async (l) => { added += l.length; };
-  await seedJobs(); await seedJobs();
-  assert.equal(added, 5);
+  M.Job.findOneAndUpdate = async () => { throw new Error('must not overwrite'); };
+  M.Job.updateMany = async () => { throw new Error('must not hide'); };
+  M.Job.updateOne = async (f, d) => { assert.equal(f['cardSkills.0'].$exists, false); assert.deepEqual(Object.keys(d), ['cardSkills']); done.push(f.slug); };
+  await seedJobs();
+  assert.equal(done.length, 21); assert.equal(site.jobsVersion, 3);
+});
+
+test('a failed copy is tried again at the next start', async () => {
+  let site = null; let n = 0;
+  M.SiteSettings.findById = () => q(site);
+  M.SiteSettings.findByIdAndUpdate = async (_id, d) => { site = d; };
+  M.Job.findOneAndUpdate = async () => { if (++n === 3) throw new Error('database is away'); };
+  M.Job.updateMany = async () => {};
+  await seedJobs(); assert.equal(site, null);
+  await seedJobs(); assert.equal(site.jobsVersion, 3);
+});
+
+test('every job in the list can be saved in the admin panel and has its own picture', async () => {
+  const { SEED_JOBS } = await import('../src/config/seedJobs.js');
+  const { jobSchema } = await import('../src/routes/admin.js');
+  const { existsSync } = await import('node:fs');
+  assert.equal(new Set(SEED_JOBS.map((j) => j.slug)).size, 21);
+  assert.equal(new Set(SEED_JOBS.map((j) => j.image)).size, 21);
+  for (const { slug, ...job } of SEED_JOBS) {
+    const p = jobSchema.safeParse(job);
+    assert.ok(p.success, `${slug}: ${JSON.stringify(p.error?.issues)}`);
+    assert.deepEqual(p.data, job, slug);
+    assert.ok(existsSync(new URL(`../../frontend/public${job.image}`, import.meta.url)), job.image);
+    await new M.Job({ slug, ...job }).validate();
+  }
 });
 
 test('a job picture is removed only when no job uses it', async () => {
