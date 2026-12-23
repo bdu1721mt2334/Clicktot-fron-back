@@ -256,56 +256,6 @@ export const CAREER_ROLES = [
     holoMint: "#EFC6E9"
   },
   {
-    slug: "full-stack-web-developer",
-    cardName: "Full Stack Developer",
-    title: "Full Stack Web Developer",
-    cardType: "Engineering · Full-Stack",
-    department: "Web Development",
-    location: "Chennai · Hybrid",
-    type: "Full-Time",
-    experience: "Min. 3 Years",
-    rarity: 5,
-    rarityLabel: "Open Role",
-    image: "/images/job-full-stack-web-developer.webp",
-    frontBlurb: "Build responsive websites, APIs and databases from front end to back end.",
-    cardSkills: [
-      "React",
-      "Node.js",
-      "Databases",
-      "APIs"
-    ],
-    keySkills: [
-      "Front-end and back-end development",
-      "HTML, CSS and JavaScript",
-      "React, Node.js or equivalent frameworks",
-      "Database management",
-      "API integration and website optimisation"
-    ],
-    shortSummary: "We are looking for a Full Stack Web Developer to build, maintain and enhance responsive websites and web applications. The candidate should be comfortable working across front-end and back-end technologies. Strong problem-solving skills and attention to detail are essential.",
-    responsibilities: [
-      "Develop responsive and user-friendly websites and applications.",
-      "Build and maintain back-end systems, databases and APIs.",
-      "Test, debug and optimize website performance and security.",
-      "Collaborate with designers and project teams to translate business requirements into functional web solutions.",
-      "Implement website security measures, troubleshoot technical issues and maintain existing applications through regular updates."
-    ],
-    eligibility: [
-      "Bachelor's degree in Computer Science, IT or a related field.",
-      "Minimum 3 years of experience in full-stack web development.",
-      "Proficiency in front-end and back-end technologies, databases and version control."
-    ],
-    perks: [
-      "Full ownership of responsive builds, APIs, databases, and performance optimization without endless ticket red tape.",
-      "Varied product and campaign challenges across client sites and web applications.",
-      "Direct influence on technical standards, site speed, and conversion architecture."
-    ],
-    edition: "Chennai · Hybrid",
-    skyTop: "#0B1230",
-    skyBottom: "#2E4A6E",
-    holoTint: "#D8CBF3",
-    holoMint: "#CFF1E3"
-  },
-  {
     slug: "senior-content-writer",
     cardName: "Senior Content Writer",
     title: "Senior Content Writer",
@@ -1051,6 +1001,57 @@ export const CAREER_ROLES = [
     skyTop: "#0B1230",
     skyBottom: "#2E4A6E",
     holoTint: "#D8CBF3",
+    holoMint: "#CFF1E3"
+  },
+  {
+    slug: "website-mobile-application-developer",
+    cardName: "Web & App Developer",
+    title: "Website & Mobile Application Developer",
+    cardType: "Engineering · Web & Mobile",
+    department: "Web & App Development",
+    location: "Chennai · Hybrid",
+    type: "Full-Time",
+    experience: "2–5 Years",
+    rarity: 5,
+    rarityLabel: "Open Role",
+    image: "/images/job-website-mobile-application-developer.webp",
+    frontBlurb: "Build websites and mobile apps with React, WordPress, Shopify and Flutter.",
+    cardSkills: [
+      "React.js",
+      "Node.js",
+      "Flutter",
+      "WordPress"
+    ],
+    keySkills: [
+      "MongoDB and REST API integration",
+      "Figma and UI/UX implementation",
+      "Apache Server, hosting and deployment",
+      "Responsive website development"
+    ],
+    shortSummary: "We are looking for a skilled Website & Mobile Application Developer with hands-on experience in website development, CMS platforms, UI/UX implementation and mobile application development. The candidate should be capable of independently developing, maintaining and optimizing websites and mobile applications.",
+    responsibilities: [
+      "Develop and maintain responsive websites using React.js, HTML, CSS, JavaScript, WordPress and Shopify.",
+      "Convert Figma designs into functional web interfaces and develop Android and iOS applications using Flutter.",
+      "Build backend systems and database integrations using Node.js, Express.js and MongoDB, including REST API and third-party service integration.",
+      "Handle Apache server configuration, website hosting, deployment, performance optimization, security and browser compatibility.",
+      "Troubleshoot technical issues, provide ongoing website maintenance, coordinate with cross-functional teams and deliver multiple projects within deadlines."
+    ],
+    eligibility: [
+      "2–5 years of experience in web and application development, with strong knowledge of React.js, HTML5, CSS3 and JavaScript.",
+      "Hands-on experience in WordPress and Shopify CMS development, customization and responsive website design.",
+      "Proficiency in Flutter for Android and iOS app development, along with Node.js and Express.js for backend development.",
+      "Strong understanding of APIs, databases, deployment, debugging and problem-solving, with good communication and project management skills."
+    ],
+    perks: [
+      "Work on diverse web development and mobile application projects across industries.",
+      "Gain exposure to modern technologies, tools and innovative development practices.",
+      "Collaborate with experienced professionals across design, development and digital marketing teams.",
+      "Build technical expertise, take ownership of projects and grow your career with us."
+    ],
+    edition: "Chennai · Hybrid",
+    skyTop: "#0C2420",
+    skyBottom: "#1E6659",
+    holoTint: "#BBEFE0",
     holoMint: "#CFF1E3"
   }
 ];

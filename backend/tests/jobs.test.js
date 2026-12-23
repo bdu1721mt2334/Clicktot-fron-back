@@ -47,15 +47,20 @@ test('the 21 jobs are copied in once, other jobs are hidden, and admin changes s
   assert.equal(db.has('videographer'), false); assert.equal(db.get('hr-manager').title, 'Edited in admin');
 });
 
-test('when the 21 jobs are already in, only missing card skills are added', async () => {
-  let site = { jobsVersion: 2 }; const done = [];
+test('when the list is already in, only the new job is added and the dropped one hidden', async () => {
+  let site = { jobsVersion: 3 }; const made = []; let hidden; let there = null;
   M.SiteSettings.findById = () => q(site);
   M.SiteSettings.findByIdAndUpdate = async (_id, d) => { site = d; };
   M.Job.findOneAndUpdate = async () => { throw new Error('must not overwrite'); };
-  M.Job.updateMany = async () => { throw new Error('must not hide'); };
-  M.Job.updateOne = async (f, d) => { assert.equal(f['cardSkills.0'].$exists, false); assert.deepEqual(Object.keys(d), ['cardSkills']); done.push(f.slug); };
+  M.Job.exists = async () => there;
+  M.Job.create = async (d) => { await new M.Job(d).validate(); made.push(d.slug); };
+  M.Job.updateMany = async (f, d) => { hidden = [f.slug.$in, d]; };
   await seedJobs();
-  assert.equal(done.length, 21); assert.equal(site.jobsVersion, 3);
+  assert.deepEqual(made, ['website-mobile-application-developer']);
+  assert.deepEqual(hidden, [['full-stack-web-developer'], { active: false }]); assert.equal(site.jobsVersion, 4);
+  site = { jobsVersion: 3 }; there = { _id: 1 }; await seedJobs();
+  assert.equal(made.length, 1); assert.equal(site.jobsVersion, 4);
+  await seedJobs(); assert.equal(made.length, 1);
 });
 
 test('a failed copy is tried again at the next start', async () => {
@@ -65,7 +70,7 @@ test('a failed copy is tried again at the next start', async () => {
   M.Job.findOneAndUpdate = async () => { if (++n === 3) throw new Error('database is away'); };
   M.Job.updateMany = async () => {};
   await seedJobs(); assert.equal(site, null);
-  await seedJobs(); assert.equal(site.jobsVersion, 3);
+  await seedJobs(); assert.equal(site.jobsVersion, 4);
 });
 
 test('every job in the list can be saved in the admin panel and has its own picture', async () => {

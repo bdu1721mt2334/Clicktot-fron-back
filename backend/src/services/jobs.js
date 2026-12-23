@@ -1,6 +1,6 @@
 // Job openings: card colour themes, the public shape, and the one-time copy of the job list.
 import { Job, JobImage, SiteSettings } from '../models/index.js';
-import { SEED_JOBS, SEED_VERSION } from '../config/seedJobs.js';
+import { SEED_JOBS, SEED_VERSION, SEED_ADDED, SEED_REMOVED } from '../config/seedJobs.js';
 import mongoose from 'mongoose';
 
 // card colour sets (the 5 the site started with)
@@ -32,17 +32,18 @@ export async function seedJobs() {
   try {
     const site = await SiteSettings.findById('site').lean();
     if ((site?.jobsVersion || 0) >= SEED_VERSION) return;
-    if (site?.jobsVersion === 2) {
-      // the 21 jobs are already in (and maybe edited): only add the short card skills where there are none
-      for (const { slug, cardSkills } of SEED_JOBS)
-        await Job.updateOne({ slug, 'cardSkills.0': mongoose.trusted({ $exists: false }) }, { cardSkills });
+    if (site?.jobsVersion >= 2) {
+      // the list is already in (and maybe edited in admin): only add what is new and hide what was dropped
+      for (const { slug, ...job } of SEED_JOBS.filter((j) => SEED_ADDED.includes(j.slug)))
+        if (!(await Job.exists({ slug }))) await Job.create({ slug, ...job, updatedBy: 'system' });
+      await Job.updateMany({ slug: mongoose.trusted({ $in: SEED_REMOVED }) }, { active: false });
     } else {
       for (const { slug, ...job } of SEED_JOBS)
         await Job.findOneAndUpdate({ slug }, { ...job, updatedBy: 'system' }, { upsert: true });
       await Job.updateMany({ slug: mongoose.trusted({ $nin: SEED_JOBS.map((j) => j.slug) }) }, { active: false });
     }
     await SiteSettings.findByIdAndUpdate('site', { jobsVersion: SEED_VERSION }, { upsert: true }); // last: if something failed above, the next start tries again
-    console.log(`Jobs: the ${SEED_JOBS.length} job openings are in; other jobs are hidden`);
+    console.log(`Jobs: list version ${SEED_VERSION} is in`);
   } catch (e) {
     console.error('Jobs: could not add the job openings', e.message);
   }
