@@ -11,7 +11,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin, Clock } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
-import { useCareerRoles } from "@/lib/careerRoles";
+import { imageFocus, useCareerRoles } from "@/lib/careerRoles";
 import RolePicker from "./RolePicker";
 
 const CARD_W = 296;
@@ -488,6 +488,7 @@ const HangingRoleCard = forwardRef(function HangingRoleCard(
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
+                    objectPosition: imageFocus(role.image),
                     display: "block",
                   }}
                 />

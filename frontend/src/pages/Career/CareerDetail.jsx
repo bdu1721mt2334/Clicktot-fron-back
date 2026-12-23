@@ -2,6 +2,7 @@
 //   NEW: when opened from a card, `flying` is true while the role image glides up from the card.
 //   The page frame is already here, the image lands in it, then the role text fades in.
 //   Back buttons: "Back to All Careers" (top) and "Back to role details" (inside the form).
+import { imageFocus } from "@/lib/careerRoles";
 import { usePageTitle } from "@/lib/pageTitle";
 import { useEffect, useRef, useState } from "react";
 import { notifyPromise } from "@/lib/notify";
@@ -150,7 +151,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
             className="ct-frame relative h-[260px] sm:h-[380px] w-full overflow-hidden rounded-3xl shadow-2xl"
             style={{ opacity: flying ? 0 : 1 }}
           >
-            <img src={role.image} alt={role.title} className="h-full w-full object-cover" />
+            <img src={role.image} alt={role.title} className="h-full w-full object-cover" style={{ objectPosition: imageFocus(role.image) }} />
             <div className="ct-img-shade pointer-events-none absolute inset-0" />
             <motion.div
               className="absolute bottom-5 left-5 right-5"

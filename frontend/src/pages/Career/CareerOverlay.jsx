@@ -17,7 +17,7 @@ import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB } from "@/components/PageCrumbs/PageCrumbs";
 import useSiteTheme from "@/hooks/useSiteTheme";
 import { phoneView } from "@/components/MobileEntry";
-import { useCareerRoles, findRole } from "@/lib/careerRoles";
+import { useCareerRoles, findRole, imageFocus } from "@/lib/careerRoles";
 import "./career.css";
 
 const BAR_COUNT = 5;
@@ -216,7 +216,7 @@ function CareerContent({ slug, onClose }) {
             src={fly.src}
             alt=""
             draggable={false}
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: imageFocus(fly.src), display: "block" }}
           />
           <motion.div
             className="ct-img-shade"

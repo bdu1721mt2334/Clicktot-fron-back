@@ -9,6 +9,15 @@ const KEY = "ct_jobs_v1";
 
 // uploaded pictures live on the backend; built-in ones (/images/…) on the website itself
 const fixImage = (src) => (typeof src === "string" && src.startsWith("/api/") ? `${API}${src}` : src || "");
+// The job page shows the picture very wide, so its top and bottom are cut. For these pictures the important part
+// is near the top; every other picture stays centred.
+const FOCUS = {
+  "/images/job-hr-manager.webp": "50% 8%",
+  "/images/job-social-media-executive.webp": "50% 15%",
+  "/images/job-social-media-manager.webp": "50% 30%",
+  "/images/job-ad-campaign-executive.webp": "50% 40%",
+};
+export const imageFocus = (src) => FOCUS[src] || "50% 50%";
 const strs = (a, n) => (Array.isArray(a) ? a.filter((x) => typeof x === "string").slice(0, n) : []);
 function clean(list) {
   if (!Array.isArray(list)) return null;

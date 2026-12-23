@@ -48,7 +48,7 @@ export function securityHeaders(): Plugin {
         `frame-ancestors 'self'`,
         `upgrade-insecure-requests`,
       ].join('; ');
-      const kinds = ['webp', 'avif', 'png', 'svg', 'woff2', 'glb'];
+      const kinds = ['woff2', 'glb'];
       const lines = [
         '/*',
         `  Content-Security-Policy: ${csp}`,
@@ -57,7 +57,8 @@ export function securityHeaders(): Plugin {
         '  Referrer-Policy: strict-origin-when-cross-origin',
         '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()',
         '  Strict-Transport-Security: max-age=15552000',
-        // pictures and fonts are kept on the visitor's phone for an hour, so the next page opens without asking again
+        // fonts and the 3D model rarely change: kept on the visitor's device for an hour. Pictures are not in this list on
+        // purpose: the browser asks each time if there is a newer one, so a replaced picture shows right after an update
         // (by file type: page addresses such as /blog/… must never be kept, or an update would show late)
         ...kinds.flatMap((k) => [`/*.${k}`, '  Cache-Control: public, max-age=3600']),
       ];
