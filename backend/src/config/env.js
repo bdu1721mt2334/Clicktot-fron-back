@@ -68,7 +68,7 @@ if (!parsed.success) {
 export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 
-// The 19 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
+// The 21 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
 // are shown in the home page service orbit, chosen in the admin panel (Website page).
 export const SITE_SERVICES = {
   'seo': 'Search Engine Optimization (SEO)',
@@ -79,6 +79,8 @@ export const SITE_SERVICES = {
   'social-media-marketing': 'Social Media Marketing',
   'content-marketing': 'Content Marketing',
   'influencer-marketing': 'Influencer Marketing',
+  'ott-marketing': 'OTT Marketing',
+  'q-commerce-marketing': 'Q-Commerce Marketing',
   'logo-design': 'Logo Design',
   'graphic-design': 'Graphic Design',
   'ui-ux-design': 'UI/UX Design',

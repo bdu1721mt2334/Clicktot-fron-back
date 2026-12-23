@@ -27,6 +27,9 @@ import { attachTextFade } from "@/hooks/useTextFade";
 
 const EASE = [0.22, 1, 0.36, 1];
 
+// a service name inside a sentence: small letters, but SEO, OTT, UI/UX, WhatsApp and Q-Commerce stay as they are
+const inSentence = (name) => name.split(" ").map((w) => ((w.match(/[A-Z]/g) || []).length > 1 ? w : w.toLowerCase())).join(" ");
+
 const rise = (delay = 0) => ({
   // phones: no waiting for "in view" (that could leave the page blank) – shown at once
   initial: PHONE_STILL ? false : { opacity: 0, y: 26, filter: "blur(8px)" },
@@ -129,7 +132,7 @@ function FlowList({ service, isDark }) {
           isDark ? "text-white" : "text-[#121110]"
         }`}
       >
-        Our {service.name.toLowerCase()} process, step by step
+        Our {inSentence(service.name)} process, step by step
       </motion.h2>
 
       <ol className="relative mt-10 m-0 p-0 list-none">
@@ -569,7 +572,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 isDark ? "text-white" : "text-[#121110]"
               }`}
             >
-              Ready to start your {service.name.toLowerCase()} project?
+              Ready to start your {inSentence(service.name)} project?
             </h2>
             <div className="mt-7 flex flex-wrap gap-3">
               <LiquidDyeButton

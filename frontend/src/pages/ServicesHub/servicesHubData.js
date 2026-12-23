@@ -40,11 +40,13 @@ export const HUB_CATEGORIES = [
     short: "Content Engine",
     color: "#A78BFA",
     icon: "palette",
-    blurb: "Social, content and creator campaigns built to compound attention.",
+    blurb: "Social, content, creator, OTT and quick-commerce campaigns built to compound attention.",
     services: [
       { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Content and community that keeps you in the feed.", image: "/services/pages/social-media-marketing.webp", page: "marketing" },
       { slug: "content-marketing", name: "Content Marketing", desc: "Blogs, scripts and stories that sell quietly.", image: "/services/pages/content-marketing.webp", page: "marketing" },
       { slug: "influencer-marketing", name: "Influencer Marketing", desc: "The right creators, briefed and measured.", image: "/services/pages/influencer-marketing.webp", page: "marketing" },
+      { slug: "ott-marketing", name: "OTT Marketing", desc: "Your brand on the streaming screens people watch.", image: "/services/pages/ott-marketing.webp", page: "marketing" },
+      { slug: "q-commerce-marketing", name: "Q-Commerce Marketing", desc: "Get noticed and bought on quick-commerce apps.", image: "/services/pages/q-commerce-marketing.webp", page: "marketing" },
     ],
   },
   {
@@ -129,6 +131,8 @@ export const NAV_SERVICE_GROUPS = [
       "social-media-marketing",
       "content-marketing",
       "influencer-marketing",
+      "ott-marketing",
+      "q-commerce-marketing",
     ]),
   },
   {

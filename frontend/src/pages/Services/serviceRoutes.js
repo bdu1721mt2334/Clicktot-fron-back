@@ -19,7 +19,7 @@ const LEGACY_PAGE_TO_SERVICE = {
   marketing: "performance-marketing",
 };
 // short names people may type or that older links used
-const SERVICE_ALIASES = { "google-ads": "performance-marketing", ppc: "performance-marketing", ecommerce: "ecommerce-website-development" };
+const SERVICE_ALIASES = { "google-ads": "performance-marketing", ppc: "performance-marketing", ecommerce: "ecommerce-website-development", ott: "ott-marketing", "q-commerce": "q-commerce-marketing", "quick-commerce-marketing": "q-commerce-marketing" };
 
 const cache = new Map();
 /** The page data for one individual service: its own name / description / picture / URL, with the full page
