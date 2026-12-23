@@ -46,7 +46,9 @@ The order of sections on the page is set in `src/App.jsx`, where each act is mar
 - If a new global hub falls outside the world map, widen `LON0/LON1/LAT0/LAT1` in that file, then run `npm run build:world-map` (regenerates the vector land, borders, graticule and country outlines).
 - The heading counts hubs automatically ("Now 9 hubs on 3 continents."). Update the continent count and the narrative paragraph in `BranchesMap.jsx` if they change.
 
-**Change a service card (section 05).** In `SERVICE_CARDS` (`servicesData.js`), the order = No. 01 … No. 10, and `category` picks which service page the card opens.
+**Change the services on the home page (section 05).** Admin panel → Website: pick up to 10 services.
+
+**Change a service's pictures.** Front picture: `public/services/pages/<service>.webp`. Phase pictures: `public/services/steps/<service>/phase-1.webp` … `phase-5.webp`. Replace the file and keep the same name.
 
 **Swap a case-study image or metric (section 04).** Edit `projects.ts`. Images live in `public/projects/`.
 

@@ -35,17 +35,16 @@ export const HUB_CATEGORIES = [
   {
     slug: "content-engine",
     urlSlug: "content-engine",
-    legacy: ["marketing", "digitalmarketing", "digital-marketing", "guerrilla-marketing"] /* guerrilla-marketing was a service; old links open this folder */,
+    legacy: ["marketing", "digitalmarketing", "digital-marketing", "guerrilla-marketing", "video-production"] /* the last two were services; old links open this folder */,
     name: "Content Engine",
     short: "Content Engine",
     color: "#A78BFA",
     icon: "palette",
-    blurb: "Social, content, creator campaigns and video production built to compound attention.",
+    blurb: "Social, content and creator campaigns built to compound attention.",
     services: [
       { slug: "social-media-marketing", name: "Social Media Marketing", desc: "Content and community that keeps you in the feed.", image: "/services/pages/social-media-marketing.webp", page: "marketing" },
       { slug: "content-marketing", name: "Content Marketing", desc: "Blogs, scripts and stories that sell quietly.", image: "/services/pages/content-marketing.webp", page: "marketing" },
       { slug: "influencer-marketing", name: "Influencer Marketing", desc: "The right creators, briefed and measured.", image: "/services/pages/influencer-marketing.webp", page: "marketing" },
-      { slug: "video-production", name: "Video Production", desc: "Ads, reels and explainers, shot and edited.", image: "/services/pages/video-production.webp", page: "marketing" },
     ],
   },
   {
@@ -78,7 +77,7 @@ export const HUB_CATEGORIES = [
     blurb: "Fast, secure, search-ready builds – websites, online stores, web apps and mobile apps.",
     services: [
       { slug: "website-development", name: "Website Development", desc: "Fast, SEO-ready sites built to convert.", image: "/services/pages/website-development.webp", page: "webdevelopment" },
-      { slug: "ecommerce-website-development", name: "E-commerce Website Development", desc: "Online stores with smooth checkout.", image: "/services/pages/ecommerce-website-development.webp", page: "webdevelopment" },
+      { slug: "ecommerce-website-development", name: "E-commerce Website Development", desc: "Online stores with smooth checkout.", image: "/services/pages/ecommerce-website-development.webp", focus: "12% 50%", page: "webdevelopment" },
       { slug: "web-application-development", name: "Web Application Development", desc: "Dashboards, portals and custom tools.", image: "/services/pages/web-application-development.webp", page: "webdevelopment" },
       { slug: "app-development", name: "App Development", desc: "iOS and Android apps your customers keep.", image: "/services/pages/app-development.webp", page: "webdevelopment" },
     ],
@@ -130,7 +129,6 @@ export const NAV_SERVICE_GROUPS = [
       "social-media-marketing",
       "content-marketing",
       "influencer-marketing",
-      "video-production",
     ]),
   },
   {

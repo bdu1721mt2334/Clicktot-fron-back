@@ -38,6 +38,7 @@ export function serviceDetail(hubService) {
     crumb: hubService.crumb || hubService.name,
     tagline: hubService.desc,
     image: hubService.image,
+    focus: hubService.focus,
     path: hubService.path,
     n: pad2(i + 1),
     hubCategory: cat ? { slug: cat.slug, name: cat.name, path: cat.path, color: cat.color } : null,

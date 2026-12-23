@@ -41,12 +41,9 @@ import {
      mission : the name of this stop on the rocket's journey
      story   : one or two sentences, told like a mission log
      ai      : how AI speeds this step up (people still make the calls)
-     image   : the explainer picture for this step.
-               Placeholders live in public/services/<slug>/step-<n>.webp –
-               overwrite those files with your own pictures (same names), or change the path here.
+   Pictures: every service has its own five, public/services/steps/<service>/phase-<n>.webp –
+   replace a file (same name) to change it. They are added by storyFor() at the end of this file.
    ───────────────────────────────────────────────────────────────────────────── */
-
-const img = (slug, n) => `/services/${slug}/step-${n}.webp`;
 
 export const STORY = {
   webdevelopment: {
@@ -59,7 +56,6 @@ export const STORY = {
         mission: "Mission briefing",
         story: "Every flight starts with a destination. We sit down with you and agree exactly where this website needs to take your business.",
         ai: "AI summarises your competitors' sites and customer reviews, so the first call starts with facts, not guesses.",
-        image: img("webdevelopment", 1),
       },
       {
         short: "Plan every page",
@@ -67,7 +63,6 @@ export const STORY = {
         mission: "Flight plan",
         story: "Now we chart the route: which pages exist, what each one says, and the path a visitor takes from 'just looking' to 'contact us'.",
         ai: "AI groups real search queries into page topics, so the sitemap matches what people actually look for.",
-        image: img("webdevelopment", 2),
       },
       {
         short: "Design in your brand",
@@ -75,7 +70,6 @@ export const STORY = {
         mission: "Building the cabin",
         story: "The plan gets a face – your colours, your tone, designed for a thumb on a phone first and the big screen after.",
         ai: "AI drafts layout and copy variations quickly; our designers pick, refine and keep everything on brand.",
-        image: img("webdevelopment", 3),
       },
       {
         short: "Build it fast & clean",
@@ -83,7 +77,6 @@ export const STORY = {
         mission: "Engines on",
         story: "Designs turn into clean, fast code and a CMS your team can run without calling us for every comma.",
         ai: "AI-assisted code review catches bugs and accessibility issues early, before they ever reach staging.",
-        image: img("webdevelopment", 4),
       },
       {
         short: "Test & go live",
@@ -91,7 +84,6 @@ export const STORY = {
         mission: "Lift-off",
         story: "Real phones, real browsers, slow networks – we press every button. Then countdown done: the site goes live, tracking switches on and we stay in orbit for support.",
         ai: "Automated tests and AI analytics alerts catch slow pages early and show what visitors do from day one.",
-        image: img("webdevelopment", 5),
       },
     ],
   },
@@ -105,7 +97,6 @@ export const STORY = {
         mission: "Pre-flight scan",
         story: "Before we climb, we inspect everything that could keep you grounded – crawl errors, slow pages, duplicate content and weak links.",
         ai: "AI crawls every URL and ranks issues by impact, so the fix list starts with what moves rankings.",
-        image: img("seo", 1),
       },
       {
         short: "Find real searches",
@@ -113,7 +104,6 @@ export const STORY = {
         mission: "Reading the stars",
         story: "We map the exact words your customers type, sorted by intent – learning, comparing or ready to buy.",
         ai: "AI clusters thousands of search terms by intent in minutes; we choose the ones that bring revenue.",
-        image: img("seo", 2),
       },
       {
         short: "Fix what blocks Google",
@@ -121,7 +111,6 @@ export const STORY = {
         mission: "Clearing the runway",
         story: "Titles, schema, speed, redirects, internal links – we remove everything that stops Google understanding your pages.",
         ai: "AI drafts meta titles and schema at scale; every line is reviewed by our SEO team before it goes live.",
-        image: img("seo", 3),
       },
       {
         short: "Publish & earn links",
@@ -129,7 +118,6 @@ export const STORY = {
         mission: "Gaining altitude",
         story: "Helpful pages and guides that answer real questions, backed by genuine links and local listings that build trust.",
         ai: "AI spots content gaps against your competitors; our writers create pages people actually want to read.",
-        image: img("seo", 4),
       },
       {
         short: "Track & scale up",
@@ -137,7 +125,6 @@ export const STORY = {
         mission: "Mission control",
         story: "Rankings, traffic and enquiries on one dashboard with a plain-language note on what moved – then what works gets more fuel in new keywords, locations and services.",
         ai: "AI flags unusual drops or spikes instantly and forecasts which pages are closest to page one.",
-        image: img("seo", 5),
       },
     ],
   },
@@ -151,7 +138,6 @@ export const STORY = {
         mission: "Scouting the planet",
         story: "We study the people who will use your product and what already works in your market, before drawing a single line.",
         ai: "AI summarises user feedback and reviews into clear themes, so research takes days, not weeks.",
-        image: img("design", 1),
       },
       {
         short: "Sketch the layout",
@@ -159,7 +145,6 @@ export const STORY = {
         mission: "Drawing the blueprint",
         story: "Simple grey boxes first – so we can test the flow and structure quickly, before colour gets in the way.",
         ai: "AI suggests layout patterns from proven UX research; we test them and keep only what fits your users.",
-        image: img("design", 2),
       },
       {
         short: "Add colour & type",
@@ -167,7 +152,6 @@ export const STORY = {
         mission: "Adding the colours",
         story: "Typography, colour, imagery and motion come together into screens that feel unmistakably yours.",
         ai: "AI explores palettes and image concepts fast; our designers craft the final look by hand.",
-        image: img("design", 3),
       },
       {
         short: "Click through a prototype",
@@ -175,7 +159,6 @@ export const STORY = {
         mission: "Test flight",
         story: "A clickable prototype lets you and real users try it out before a single line of code is written.",
         ai: "AI-assisted usability analysis highlights where testers hesitate or get lost.",
-        image: img("design", 4),
       },
       {
         short: "Hand over & polish",
@@ -183,7 +166,6 @@ export const STORY = {
         mission: "Packing the toolkit",
         story: "Every component and spacing rule organised in Figma for developers – then we compare the live build with the design and fix the small things users notice.",
         ai: "AI checks files for inconsistent styles and flags spacing or colour differences between design and build.",
-        image: img("design", 5),
       },
     ],
   },
@@ -197,7 +179,6 @@ export const STORY = {
         mission: "Finding the north star",
         story: "Workshops and interviews uncover your vision, your values and the gap in the market only you can fill.",
         ai: "AI analyses competitor messaging and reviews to show where your market all sounds the same.",
-        image: img("branding", 1),
       },
       {
         short: "Own your place",
@@ -205,7 +186,6 @@ export const STORY = {
         mission: "Setting coordinates",
         story: "We define your purpose, positioning and personality in one short document your whole team can use.",
         ai: "AI tests positioning lines against your audience's own words, so the message lands in their language.",
-        image: img("branding", 2),
       },
       {
         short: "Find your voice",
@@ -213,7 +193,6 @@ export const STORY = {
         mission: "Finding the voice",
         story: "Naming, taglines and a tone of voice, so the way you speak is as consistent as the way you look.",
         ai: "AI generates hundreds of name and tagline ideas; we shortlist, check availability and refine.",
-        image: img("branding", 3),
       },
       {
         short: "Logo, colour & type",
@@ -221,7 +200,6 @@ export const STORY = {
         mission: "Designing the emblem",
         story: "Logo, colour, typography and graphic elements – a few strong routes, then one refined in detail.",
         ai: "AI helps explore mood boards and mock-ups quickly; every logo is designed and drawn by our team.",
-        image: img("branding", 4),
       },
       {
         short: "Write rules & roll out",
@@ -229,7 +207,6 @@ export const STORY = {
         mission: "Flight manual & flag",
         story: "One clear rulebook keeps every designer and printer on course – then your new identity lands everywhere at once: website, social, stationery and signage.",
         ai: "AI adapts templates for every platform so the launch looks consistent everywhere.",
-        image: img("branding", 5),
       },
     ],
   },
@@ -243,7 +220,6 @@ export const STORY = {
         mission: "Locking the target",
         story: "We agree what success means – leads, sales or installs – and define exactly who we are trying to reach.",
         ai: "AI builds audience personas from your customer data and market signals.",
-        image: img("marketing", 1),
       },
       {
         short: "Choose the channels",
@@ -251,7 +227,6 @@ export const STORY = {
         mission: "Plotting the route",
         story: "The right mix of social, search, email and content for your budget, planned month by month.",
         ai: "AI models budget splits across channels to forecast cost per lead before a rupee is spent.",
-        image: img("marketing", 2),
       },
       {
         short: "Make scroll-stopping ads",
@@ -259,7 +234,6 @@ export const STORY = {
         mission: "Loading the payload",
         story: "Posts, reels, ads and landing pages built around one message – and approved by you before launch.",
         ai: "AI produces quick creative variations to test; our team writes and designs the winners.",
-        image: img("marketing", 3),
       },
       {
         short: "Launch & manage",
@@ -267,7 +241,6 @@ export const STORY = {
         mission: "Ignition",
         story: "Campaigns go live with tracking in place, and we manage bids, audiences and replies every day.",
         ai: "Platform AI bidding is tuned and watched by our team, so automation never runs unchecked.",
-        image: img("marketing", 4),
       },
       {
         short: "Optimise & scale up",
@@ -275,7 +248,6 @@ export const STORY = {
         mission: "Course correction",
         story: "We test, cut what isn't working and push budget to what is – then a clear monthly report and the winners scale into new audiences and channels.",
         ai: "AI spots tired ads early and writes plain-language insight summaries for your team.",
-        image: img("marketing", 5),
       },
     ],
   },
@@ -385,15 +357,6 @@ export const TEAM = {
   },
 };
 
-/** services that have their own phase pictures: public/services/steps/<slug>/phase-<n>.webp
- *  (any service not listed here keeps its group's shared step pictures) */
-const OWN_PICS = new Set([
-  "seo", "online-reputation-management", "performance-marketing", "whatsapp-marketing", "email-marketing",
-  "website-development", "social-media-marketing", "content-marketing", "influencer-marketing",
-  "logo-design", "graphic-design", "packaging-design", "business-card-design", "brochure-design",
-  "corporate-identity-branding", "ui-ux-design",
-]);
-
 /** the story of a service, with the team layer merged into every step */
 export const storyFor = (service) => {
   if (!service) return null;
@@ -408,7 +371,7 @@ export const storyFor = (service) => {
     stages: team.stages || [],
     steps: base.steps.map((st, i) => {
       const step = { ...st, ...(team.steps?.[i] || {}) };
-      if (OWN_PICS.has(service.slug)) step.image = `/services/steps/${service.slug}/phase-${i + 1}.webp`;
+      step.image = `/services/steps/${service.slug}/phase-${i + 1}.webp`;
       const p = service.phases?.[i]; // the service's own text (serviceContent.js)
       return p ? { ...step, mission: p.mission, short: p.badge, line: p.line, text: p.text || null, how: p.how || null, team: p.team, story: null, ai: null } : step;
     }),

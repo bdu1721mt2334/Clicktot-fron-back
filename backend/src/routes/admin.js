@@ -246,8 +246,10 @@ const catalog = () => ({
   services: Object.entries(SITE_SERVICES).map(([id, title]) => ({ id, title })),
   maxHomeServices: HOME_SERVICES_MAX,
 });
+// a list saved earlier may still name a service that was removed from the website since
+const liveServices = (s) => (s?.homeServices || []).filter((id) => SITE_SERVICES[id]);
 const settingsOut = (s) => ({
-  homeServices: s?.homeServices?.length ? s.homeServices : DEFAULT_HOME_SERVICES,
+  homeServices: liveServices(s).length ? liveServices(s) : DEFAULT_HOME_SERVICES,
   updatedAt: s?.updatedAt, updatedBy: s?.updatedBy,
 });
 r.get('/site-settings', sa, async (_req, res) => {

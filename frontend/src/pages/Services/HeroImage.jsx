@@ -42,6 +42,8 @@ export default function HeroImage({ service }) {
   const [origin] = useState(() => getOriginImage());
   const fallback = SERVICE_CARDS.find((c) => c.category === service.category);
   const src = origin?.src || service.image || fallback?.image;
+  // which part of the picture stays in view when the frame crops it (`focus` in servicesHubData.js)
+  const position = service.focus || "50% 50%";
   const [mobile] = useState(phoneView);
   const [flying] = useState(() => !mobile && !!origin?.rect && !prefersReduced());
   const [landed, setLanded] = useState(!flying);
@@ -104,7 +106,7 @@ export default function HeroImage({ service }) {
       const img = document.createElement("img");
       img.src = src;
       img.alt = "";
-      Object.assign(img.style, { width: "100%", height: "100%", objectFit: "cover", display: "block" });
+      Object.assign(img.style, { width: "100%", height: "100%", objectFit: "cover", objectPosition: position, display: "block" });
       fly.appendChild(img);
       document.body.appendChild(fly);
       if (imgRef.current) imgRef.current.style.opacity = "0";
@@ -147,7 +149,7 @@ export default function HeroImage({ service }) {
           alt=""
           draggable={false}
           className="absolute inset-0 h-full w-full object-cover"
-          style={{ opacity: landed ? 1 : 0 }}
+          style={{ objectPosition: position, opacity: landed ? 1 : 0 }}
         />
 
         {/* No label box: the picture stays clear. Top-left a glass tag with the number + service,
@@ -182,7 +184,7 @@ export default function HeroImage({ service }) {
             className="pointer-events-none fixed overflow-hidden"
             style={{ zIndex: 9500, left: origin.rect.left, top: origin.rect.top, width: origin.rect.width, height: origin.rect.height, borderRadius: 16, willChange: "left, top, width, height" }}
           >
-            <img src={src} alt="" draggable={false} className="h-full w-full object-cover" />
+            <img src={src} alt="" draggable={false} className="h-full w-full object-cover" style={{ objectPosition: position }} />
           </div>,
           document.body
         )}

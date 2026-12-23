@@ -50,5 +50,5 @@ export const useSiteSettings = () => useSyncExternalStore(subscribe, () => state
 /** shown in the home orbit until the admin saves a choice (same list as the backend's DEFAULT_HOME_SERVICES) */
 export const DEFAULT_HOME_SERVICES = [
   "seo", "performance-marketing", "social-media-marketing", "website-development", "content-marketing",
-  "ecommerce-website-development", "video-production", "ui-ux-design", "logo-design", "whatsapp-marketing",
+  "ecommerce-website-development", "app-development", "ui-ux-design", "logo-design", "whatsapp-marketing",
 ];

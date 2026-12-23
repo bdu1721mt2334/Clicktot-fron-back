@@ -68,7 +68,7 @@ if (!parsed.success) {
 export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 
-// The 20 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
+// The 19 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
 // are shown in the home page service orbit, chosen in the admin panel (Website page).
 export const SITE_SERVICES = {
   'seo': 'Search Engine Optimization (SEO)',
@@ -79,7 +79,6 @@ export const SITE_SERVICES = {
   'social-media-marketing': 'Social Media Marketing',
   'content-marketing': 'Content Marketing',
   'influencer-marketing': 'Influencer Marketing',
-  'video-production': 'Video Production',
   'logo-design': 'Logo Design',
   'graphic-design': 'Graphic Design',
   'ui-ux-design': 'UI/UX Design',
@@ -96,7 +95,7 @@ export const HOME_SERVICES_MAX = 10;
 // shown until the admin saves a choice (the website has the same list)
 export const DEFAULT_HOME_SERVICES = [
   'seo', 'performance-marketing', 'social-media-marketing', 'website-development', 'content-marketing',
-  'ecommerce-website-development', 'video-production', 'ui-ux-design', 'logo-design', 'whatsapp-marketing',
+  'ecommerce-website-development', 'app-development', 'ui-ux-design', 'logo-design', 'whatsapp-marketing',
 ];
 export const ROLES = ['super_admin', 'hr', 'sales'];
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'qualified', 'won', 'lost', 'spam'];
