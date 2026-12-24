@@ -58,7 +58,7 @@ export function Btn({ onClick, busy, busyText, disabled, className = 'btn', chil
 export const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 export const Empty = ({ children }) => <p className="px-5 py-10 text-center text-[15px] text-mute">{children}</p>;
 
-const TONES = { new: 'blue', queued: 'amber', sending: 'amber', contacted: 'amber', reviewing: 'amber', qualified: 'blue', shortlisted: 'blue', interview: 'blue', offered: 'blue', won: 'green', hired: 'green', sent: 'green', lost: 'gray', rejected: 'gray', spam: 'red', failed: 'red', suppressed: 'gray', 'not sent': 'red', 'daily limit': 'gray', 'waiting for you': 'amber', active: 'green', disabled: 'red' };
+const TONES = { new: 'blue', queued: 'amber', sending: 'amber', contacted: 'amber', reviewing: 'amber', qualified: 'blue', shortlisted: 'blue', interview: 'blue', offered: 'blue', won: 'green', hired: 'green', sent: 'green', lost: 'gray', rejected: 'gray', spam: 'red', failed: 'red', suppressed: 'gray', 'waiting for you': 'amber', active: 'green', disabled: 'red' };
 const CLS = {
   blue: 'bg-brand/10 text-link', amber: 'bg-tamber/15 text-[#8a5a00]', green: 'bg-ok/10 text-ok', red: 'bg-tred/10 text-[#b3121a]', gray: 'bg-chalk text-mute',
 };

@@ -155,7 +155,7 @@ export default function Dashboard() {
     e?.held > 0 && { to: '/enquiries', n: e.held, text: 'Tried more than 3 times. Send or not?', color: AMBER, icon: 'alert' },
     e && get(e.status, 'new') > 0 && { to: '/enquiries', n: get(e.status, 'new'), text: 'New enquiries to follow up', color: BLUE, icon: 'enquiries' },
     a && get(a.status, 'new') > 0 && { to: '/applications', n: get(a.status, 'new'), text: 'Applications to review', color: AMBER, icon: 'applications' },
-    failed > 0 && { to: '/emails', n: failed, text: 'Emails not sent', color: RED, icon: 'alert' },
+    failed > 0 && { to: '/emails', n: failed, text: 'Emails that failed to send', color: RED, icon: 'alert' },
   ].filter(Boolean);
 
   return (
@@ -175,7 +175,7 @@ export default function Dashboard() {
         {e && <Kpi icon="enquiries" color={BLUE} label="Enquiries" value={e.total} sub={<><b className="text-ink">{e.last30}</b> in the last 30 days</>} extra={<Spark vals={eV} color={BLUE} />} />}
         {e && <Kpi icon="trophy" color={GREEN} label="Win rate" value={`${e.winRate}%`} sub="of all enquiries ended in a win" extra={<div className="h-2 rounded-full bg-chalk"><div className="h-full rounded-full" style={{ width: `${Math.min(100, e.winRate)}%`, background: GREEN }} /></div>} />}
         {a && <Kpi icon="applications" color={AMBER} label="Applications" value={a.total} sub={<><b className="text-ink">{a.last30}</b> in the last 30 days · {get(a.status, 'hired')} hired</>} extra={<Spark vals={aV} color={AMBER} />} />}
-        {emails && <Kpi icon={failed ? 'alert' : 'send'} color={failed ? RED : NAVY} label="Emails sent" value={em('sent')} sub={failed ? <span className="font-semibold text-[#b3121a]">{failed} not sent. Open the email log to send.</span> : 'All emails are sent'} />}
+        {emails && <Kpi icon={failed ? 'alert' : 'send'} color={failed ? RED : NAVY} label="Emails sent" value={em('sent')} sub={failed ? <span className="font-semibold text-[#b3121a]">{failed} failed. Open the email log to retry.</span> : 'All emails are sent'} />}
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
