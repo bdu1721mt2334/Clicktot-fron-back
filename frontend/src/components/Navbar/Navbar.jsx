@@ -7,6 +7,7 @@ import { onFrame, getScrollY } from "@/lib/scroll";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeButton } from "@/components/ThemeToggle/SiteThemeToggle";
 import { sendLead as sendLeadToApi } from "@/lib/sendLead";
+import { warmTurnstile } from "@/lib/turnstile";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButtonLazy";
 import { OrbitalButton } from "@/components/OrbitalButton/OrbitalButton";
 import { SideNav } from "@/components/SideNav/SideNav";
@@ -34,9 +35,11 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const firstField = useRef(null);
+  const sending = useRef(false); // blocks a second click at once
 
   useEffect(() => {
     if (!open) return undefined;
+    warmTurnstile();
     const onKey = (e) => {
       if (e.key !== "Escape") return;
       e.stopPropagation();
@@ -52,19 +55,22 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
 
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setError("");
     try {
       await notifyPromise(sendLead(Object.fromEntries(new FormData(e.currentTarget))), {
-        loading: "Sending your request…",
-        success: "Request sent!",
+        loading: "Sending request…",
+        success: "Request sent",
         successText: "Our experts will contact you soon.",
-        error: "Couldn’t send your request",
+        error: "Request not sent",
       });
       onSubmitted();
     } catch (err) {
       setError(err.message || "That didn’t go through. Please try again.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
@@ -142,11 +148,11 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
                     ))}
                   </select>
                   <textarea name="message" rows={3} placeholder="A line about your business (optional)" className={`${field} resize-none`} />
-                  {error && <p role="alert" className="text-[13px] text-red-300">{error}</p>}
+                  {error && <p role="alert" className="rounded-lg border border-red-300/40 bg-red-400/10 px-3 py-2.5 text-[13.5px] text-red-200">{error}</p>}
                   <div className="mt-2 flex justify-center">
                     <LiquidDyeButton
                       type="submit"
-                      disabled={busy}
+                      loading={busy}
                       label={busy ? "Sending..." : "Request my call"}
                       size="md"
                       buttonWidth={230}

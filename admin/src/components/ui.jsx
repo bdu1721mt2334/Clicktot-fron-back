@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const BASE = import.meta.env.BASE_URL; // "/admin/"
 export const Logo = ({ className = 'h-10' }) => (
@@ -36,7 +36,29 @@ export const Spinner = ({ full }) => (
   </div>
 );
 
-const TONES = { new: 'blue', queued: 'amber', sending: 'amber', contacted: 'amber', reviewing: 'amber', qualified: 'blue', shortlisted: 'blue', interview: 'blue', offered: 'blue', won: 'green', hired: 'green', sent: 'green', lost: 'gray', rejected: 'gray', spam: 'red', failed: 'red', suppressed: 'gray', active: 'green', disabled: 'red' };
+// Every button that saves, sends or deletes. While the work runs it looks pressed, shows a small spinner and ignores more
+// clicks; when the work is finished (or fails) it goes back to normal. Give it an async onClick, or `busy` for form buttons.
+export function Btn({ onClick, busy, busyText, disabled, className = 'btn', children, ...rest }) {
+  const [own, setOwn] = useState(false);
+  const lock = useRef(false); // set at once, so a fast double click counts as one
+  const on = own || Boolean(busy);
+  const click = async (e) => {
+    if (lock.current || on) { e.preventDefault(); return; }
+    const p = onClick?.(e);
+    if (!p?.then) return;
+    lock.current = true; setOwn(true);
+    try { await p; } finally { lock.current = false; setOwn(false); }
+  };
+  return (
+    <button {...rest} className={`${className}${on ? ' is-busy' : ''}`} disabled={disabled || on} aria-busy={on || undefined} onClick={click}>
+      {on && <span className="btn-spin" aria-hidden="true" />}{on && busyText ? busyText : children}
+    </button>
+  );
+}
+export const nth = (n) => `${n}${n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
+export const Empty = ({ children }) => <p className="px-5 py-10 text-center text-[15px] text-mute">{children}</p>;
+
+const TONES = { new: 'blue', queued: 'amber', sending: 'amber', contacted: 'amber', reviewing: 'amber', qualified: 'blue', shortlisted: 'blue', interview: 'blue', offered: 'blue', won: 'green', hired: 'green', sent: 'green', lost: 'gray', rejected: 'gray', spam: 'red', failed: 'red', suppressed: 'gray', 'not sent': 'red', 'daily limit': 'gray', 'waiting for you': 'amber', active: 'green', disabled: 'red' };
 const CLS = {
   blue: 'bg-brand/10 text-link', amber: 'bg-tamber/15 text-[#8a5a00]', green: 'bg-ok/10 text-ok', red: 'bg-tred/10 text-[#b3121a]', gray: 'bg-chalk text-mute',
 };

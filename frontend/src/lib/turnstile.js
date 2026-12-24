@@ -13,6 +13,9 @@ const load = () =>
     document.head.appendChild(s);
   }));
 
+/** Call when someone starts filling a form: the check is then already downloaded when they press send. */
+export const warmTurnstile = () => { if (SITE_KEY) load().catch(() => {}); };
+
 export async function getTurnstileToken() {
   if (!SITE_KEY) return "";
   const ts = await load();

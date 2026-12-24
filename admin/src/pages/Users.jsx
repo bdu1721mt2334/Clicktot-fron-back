@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from '../api';
-import { Badge, ErrorNote, Icon, Spinner, fmt } from '../components/ui.jsx';
+import { Badge, Btn, ErrorNote, Icon, Spinner, fmt } from '../components/ui.jsx';
 import { useAuth } from '../auth.jsx';
 
 const ROLES = ['super_admin', 'hr', 'sales'];
@@ -41,21 +41,21 @@ export default function Users() {
           <label htmlFor="new-role" className="mb-1.5 block text-sm font-semibold">Role</label>
           <select id="new-role" className="input" value={inv.role} onChange={(e) => setInv({ ...inv, role: e.target.value })}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select>
         </div>
-        <button className="btn" disabled={busy}>{busy ? 'Creating' : 'Create user'}</button>
+        <Btn busy={busy} busyText="Creating…">Create user</Btn>
       </form>
       <ErrorNote e={err} />
       {note && <p className="text-sm text-ok">{note}</p>}
       <div className="card overflow-x-auto !p-0">
         {!items ? <Spinner /> : (
-          <table className="w-full min-w-[640px]"><thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th /></tr></thead>
+          <table className="w-full min-w-[860px]"><thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Last login</th><th /></tr></thead>
             <tbody>{items.map((u) => (
               <tr key={u._id} >
                 <td>{u.email}</td>
                 <td><select className="input w-36" value={u.role} onChange={(e) => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { role: e.target.value }, toast: `Role changed to ${e.target.value}.` }))}>{ROLES.map((r) => <option key={r}>{r}</option>)}</select></td>
-                <td><Badge v={u.status} /></td><td className="text-mute">{fmt(u.lastLoginAt)}</td>
+                <td><Badge v={u.status} /></td><td className="whitespace-nowrap text-mute">{fmt(u.lastLoginAt)}</td>
                 <td className="space-x-2 whitespace-nowrap">
-                  <button className="btn-ghost" disabled={u.email === me.email} onClick={() => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { status: u.status === 'active' ? 'disabled' : 'active' }, toast: u.status === 'active' ? `${u.email} is disabled.` : `${u.email} is enabled.` }))}>{u.status === 'active' ? 'Disable' : 'Enable'}</button>
-                  <button className="btn-ghost" disabled={!u.uid} onClick={() => run(() => api(`/users/${u._id}/revoke`, { method: 'POST', toast: 'Sessions revoked: they must sign in again.' }))}>Revoke sessions</button>
+                  <Btn className="btn-ghost" busyText="Saving…" disabled={u.email === me.email} onClick={() => run(() => api(`/users/${u._id}`, { method: 'PATCH', body: { status: u.status === 'active' ? 'disabled' : 'active' }, toast: u.status === 'active' ? `${u.email} is disabled.` : `${u.email} is enabled.` }))}>{u.status === 'active' ? 'Disable' : 'Enable'}</Btn>
+                  <Btn className="btn-ghost" busyText="Revoking…" disabled={!u.uid} onClick={() => run(() => api(`/users/${u._id}/revoke`, { method: 'POST', toast: 'Sessions revoked: they must sign in again.' }))}>Revoke sessions</Btn>
                 </td>
               </tr>))}</tbody></table>)}
       </div>

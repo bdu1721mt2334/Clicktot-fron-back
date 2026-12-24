@@ -33,4 +33,7 @@ export async function api(path, { method = 'GET', body, toast, quiet } = {}) {
 }
 export const qs = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== '' && v != null)).toString();
 // Authenticated same-origin download (cookie is sent; server answers with Content-Disposition: attachment)
-export const download = (path) => { info('Your download is starting…'); window.location.href = '/api/admin' + path; };
+export const download = (path) => {
+  info('Download starting…'); window.location.href = '/api/admin' + path;
+  return new Promise((r) => setTimeout(r, 2500)); // keeps the button busy until the browser has picked the file up
+};

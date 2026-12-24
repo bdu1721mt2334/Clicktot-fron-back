@@ -12,6 +12,9 @@ const enquirySchema = new Schema({
   source: { type: String, enum: ['contact-page', 'expert-modal'], default: 'contact-page' },
   status: { type: String, enum: ENQUIRY_STATUSES, default: 'new', index: true },
   notes: [note],
+  tryNo: { type: Number, default: 1 }, // 4 = the person's 4th message that day
+  held: { type: Boolean, default: false, index: true }, // over the daily limit: no email goes out until an admin allows it
+  phoneKey: { type: String, index: true, select: false }, // last 10 digits, so +91 98765 43210 and 9876543210 count as one person
   dedupeKey: { type: String, unique: true, select: false },
   ipHash: { type: String, select: false },
   userAgent: { type: String, maxlength: 200, select: false },
@@ -35,9 +38,11 @@ const applicationSchema = new Schema({
   },
   status: { type: String, enum: APPLICATION_STATUSES, default: 'new', index: true },
   notes: [note],
+  phoneKey: { type: String, select: false },
   dedupeKey: { type: String, unique: true, select: false },
   ipHash: { type: String, select: false },
 }, { timestamps: true });
+applicationSchema.index({ roleSlug: 1, createdAt: -1 });
 applicationSchema.index({ createdAt: -1 });
 
 const adminUserSchema = new Schema({
@@ -57,7 +62,7 @@ const emailLogSchema = new Schema({
   subject: String,
   context: Schema.Types.Mixed,
   refId: Schema.Types.ObjectId,
-  status: { type: String, enum: ['queued', 'sending', 'sent', 'failed', 'suppressed'], default: 'queued', index: true },
+  status: { type: String, enum: ['queued', 'sending', 'sent', 'failed', 'suppressed', 'held'], default: 'queued', index: true },
   attempts: { type: Number, default: 0 },
   nextAttemptAt: { type: Date, default: Date.now, index: true },
   lockedAt: Date,

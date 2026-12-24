@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../auth.jsx';
-import { Icon, Logo } from '../components/ui.jsx';
+import { Btn, Icon, Logo } from '../components/ui.jsx';
 
 // The four tiles of the logo (static). Colors match the logo: red t, green o, navy t, amber s.
 const TILES = [['t', '#f02028', -7], ['o', '#5cbf38', 5], ['t', '#003c98', -4], ['s', '#f8a000', 6]];
@@ -93,7 +93,7 @@ export default function Login() {
                 <button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-2 text-mute hover:text-ink" onClick={() => setShowPassword(!showPassword)}><Icon name={showPassword ? 'eyeoff' : 'eye'} size={18} /></button>
               </div>
             </div>
-            <button type="submit" className="btn w-full !py-3" disabled={busy}>{busy ? 'Signing in' : 'Sign in'}</button>
+            <Btn type="submit" className="btn w-full !py-3" busy={busy} busyText="Signing in…">Sign in</Btn>
           </form>
 
           <p className="mt-8 border-t border-rule pt-5 text-sm text-mute">Access is by invitation. Only verified, approved administrators can sign in.</p>

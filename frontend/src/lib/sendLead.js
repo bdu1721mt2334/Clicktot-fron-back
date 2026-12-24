@@ -13,7 +13,7 @@ export async function sendLead(data, _to, source = "contact-page") {
   });
   if (!res.ok) {
     const j = await res.json().catch(() => ({}));
-    throw new Error(j.error || `Request failed (${res.status})`);
+    throw Object.assign(new Error(j.error || `Request failed (${res.status})`), { code: j.code });
   }
   return "sent";
 }

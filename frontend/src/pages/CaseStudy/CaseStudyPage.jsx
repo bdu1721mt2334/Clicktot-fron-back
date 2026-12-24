@@ -33,7 +33,8 @@ function setupGsap() {
   );
 }
 
-const HERO_IMG = "/case-study/hero-office.webp";
+const HERO_IMG = "/case-study/hero-office.webp"; // tablets and computers (wide)
+const HERO_IMG_PHONE = "/case-study/hero-mobile.webp"; // phones (tall): client pictures on top, empty dark area below for the text
 
 export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = false, onOpenCase }) {
   const root = useRef(null);
@@ -245,7 +246,10 @@ export default function CaseStudyPage({ scrollRef, skipIntro = false, leaving = 
             {/* the photo sits in a rounded frame (same width as a case-study page), the copy on top of it */}
             <div className="hero-frame">
               <div className="hero-img">
-                <img src={HERO_IMG} alt="Two Clicktots strategists reviewing campaign results on a laptop" />
+                <picture>
+                  <source media="(max-width: 767px)" srcSet={HERO_IMG_PHONE} />
+                  <img src={HERO_IMG} alt="Client work by Clicktots: Anil Foods, KingMakers IAS Academy, an eye care clinic, Shaya and SSI TMT Bars" />
+                </picture>
               </div>
               <div className="hero-content">
                 <div className="content-main">

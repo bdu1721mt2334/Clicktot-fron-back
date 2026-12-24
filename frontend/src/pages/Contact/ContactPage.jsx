@@ -6,6 +6,7 @@ import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { CONTACT } from "@/components/Footer/Footer";
 import { NAV_SERVICE_GROUPS } from "@/pages/ServicesHub/servicesHubData";
 import { sendLead } from "@/lib/sendLead";
+import { warmTurnstile } from "@/lib/turnstile";
 import "./contact.css";
 
 const chennaiNow = () => {
@@ -64,27 +65,48 @@ function useNarrow() {
 export default function ContactPage() {
   const narrow = useNarrow();
   const [status, setStatus] = useState("idle"); // idle | busy | sent | email | error
+  const [limit, setLimit] = useState(""); // "you have already contacted us 3 times today…"
   const [pass, setPass] = useState({ name: "", service: "" });
   const onType = (e) => {
     const { name, value } = e.target;
     if (name in pass) setPass((p) => ({ ...p, [name]: value }));
   };
 
+  const sending = useRef(false); // blocks a second click at once, before the button has time to redraw
+  const form = useRef(null);
+
+  // a few seconds after a message is sent, the form is empty and the button is back to normal
+  useEffect(() => {
+    if (status !== "sent") return undefined;
+    const t = setTimeout(() => {
+      form.current?.reset();
+      setPass({ name: "", service: "" });
+      setStatus("idle");
+    }, 7000);
+    return () => clearTimeout(t);
+  }, [status]);
+
   const onSubmit = async (e) => {
     e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setStatus("busy");
+    setLimit("");
     try {
       setStatus(
         await notifyPromise(sendLead(data, CONTACT.email), {
-          loading: "Sending your message…",
-          success: "Message sent!",
+          loading: "Sending message…",
+          success: "Message sent",
           successText: "Thanks for reaching out. Our team will get back to you soon.",
-          error: "Couldn’t send your message",
+          error: "Message not sent",
         })
       );
-    } catch {
+    } catch (err) {
+      if (err.code === "daily-limit") setLimit(err.message);
       setStatus("error");
+    } finally {
+      sending.current = false;
     }
   };
 
@@ -93,12 +115,13 @@ export default function ContactPage() {
       {status === "sent" ? (
         <p className="cn-note" role="status"><strong>We have lift-off.</strong> Your message is with our team.</p>
       ) : (
-        <LiquidDyeButton type="submit" disabled={status === "busy"} label={status === "busy" ? "Launching..." : "Launch"} size="md" buttonWidth={220} buttonHeight={48} />
+        <LiquidDyeButton type="submit" loading={status === "busy"} label={status === "busy" ? "Launching..." : "Launch"} size="md" buttonWidth={220} buttonHeight={48} />
       )}
       <p className="cn-note" aria-live="polite">
         {status === "email" && "Your email app should open. Press send there to reach us."}
-        {status === "error" && `That didn’t go through. Try again or email ${CONTACT.email}.`}
+        {status === "error" && !limit && `That didn’t go through. Try again or email ${CONTACT.email}.`}
       </p>
+      {limit && <p className="cn-limit" role="alert">{limit}</p>}
     </div>
   );
 
@@ -109,7 +132,7 @@ export default function ContactPage() {
         <p className="ct-lead"><MobileWords>Fill in your boarding pass. We reply within one business day.</MobileWords></p>
       </header>
 
-      <form className={`cn-pass${status === "sent" ? " is-sent" : ""}`} onSubmit={onSubmit} onChange={onType}>
+      <form className={`cn-pass${status === "sent" ? " is-sent" : ""}`} ref={form} onSubmit={onSubmit} onChange={onType} onFocus={warmTurnstile}>
         <fieldset className="cn-main" disabled={status === "busy" || status === "sent"}>
           <label>Your name<input name="name" required autoComplete="name" spellCheck={false} /></label>
           <label>Phone<input name="phone" type="tel" required autoComplete="tel" /></label>

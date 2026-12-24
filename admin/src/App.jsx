@@ -41,7 +41,7 @@ export default function App() {
   return (
     <AuthProvider>
       <Suspense fallback={<Spinner full />}><Gate /></Suspense>
-      <ToastContainer position="top-right" theme="colored" autoClose={5000} newestOnTop closeOnClick pauseOnHover style={{ top: 76 }} />
+      <ToastContainer position="top-right" theme="colored" autoClose={4000} newestOnTop closeOnClick pauseOnHover />
     </AuthProvider>
   );
 }

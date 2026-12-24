@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { notifyPromise } from "@/lib/notify";
 import { MobileWords } from "@/components/MobileEntry";
 import { PHONE_STILL } from "@/lib/perf";
-import { getTurnstileToken } from "@/lib/turnstile";
+import { getTurnstileToken, warmTurnstile } from "@/lib/turnstile";
 import { motion, AnimatePresence } from "motion/react";
 import {
   ArrowLeft,
@@ -98,30 +98,35 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
 
   const [busy, setBusy] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const sending = useRef(false); // blocks a second click at once, before the button has time to redraw
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (busy) return;
+    if (sending.current) return;
+    sending.current = true;
     setBusy(true);
     setSubmitError("");
     try {
       const fd = new FormData();
       Object.entries({ roleSlug: role.slug, ...formData }).forEach(([k, v]) => v && fd.append(k, v));
       fd.append("resume", resumeFile);
-      const token = await getTurnstileToken();
-      if (token) fd.append("turnstileToken", token);
-      const send = fetch(`${import.meta.env.VITE_API_URL || ""}/api/applications`, { method: "POST", body: fd }).then(async (res) => {
+      const send = async () => {
+        const token = await getTurnstileToken();
+        if (token) fd.append("turnstileToken", token);
+        const res = await fetch(`${import.meta.env.VITE_API_URL || ""}/api/applications`, { method: "POST", body: fd });
         if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || `Request failed (${res.status})`);
-      });
-      await notifyPromise(send, {
-        loading: "Uploading your application…",
-        success: "Application submitted!",
+      };
+      await notifyPromise(send(), {
+        loading: "Sending application…",
+        success: "Application sent",
         successText: `Thanks for applying for ${role.title}. Our HR team will review it and get back to you.`,
-        error: "Couldn’t submit your application",
+        error: "Application not sent",
       });
       setSubmitted(true);
+      setTimeout(() => document.getElementById("career-apply-form")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80); // the form is gone now: show the "received" message, not the footer
     } catch (err) {
       setSubmitError(err.message || "That didn’t go through. Please try again.");
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
@@ -322,7 +327,7 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form onSubmit={handleSubmit} onFocus={warmTurnstile} className="space-y-5">
                     <div className="grid gap-5 sm:grid-cols-2">
                       <div>
                         <label className={labelCls}>Full Name *</label>
@@ -436,10 +441,10 @@ export default function CareerDetail({ role, flying = false, onHeroMeasured, onB
                       />
                     </div>
 
-                    {submitError && <p role="alert" className="text-sm text-red-500">{submitError}</p>}
+                    {submitError && <p role="alert" className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm font-medium text-red-500">{submitError}</p>}
                     <LiquidDyeButton
                       type="submit"
-                      disabled={busy}
+                      loading={busy}
                       label={busy ? "Submitting..." : "Submit Application"}
                       size="md"
                       buttonWidth={216}

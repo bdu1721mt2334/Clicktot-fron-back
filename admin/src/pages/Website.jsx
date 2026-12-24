@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
-import { ErrorNote, Spinner, fmt } from '../components/ui.jsx';
+import { Btn, ErrorNote, Spinner, fmt } from '../components/ui.jsx';
 
 // Website controls: tick what shows on the live website, untick what should disappear, then Confirm.
 // The website reads this within about a minute (visitors who already have the page open see it on their next visit).
@@ -72,7 +72,7 @@ export default function Website() {
           <p className="card text-[15px] text-mute">Career cards are now managed on the <b>Job openings</b> page (create, edit, show or hide jobs).</p>
           <Pick items={data.services} chosen={services} setChosen={setServices} max={data.maxHomeServices || 10} />
           <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-xl border border-rule bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-            <button className="btn" disabled={!changed || busy} onClick={confirm}>{busy ? 'Saving' : 'Confirm'}</button>
+            <Btn disabled={!changed} busy={busy} busyText="Saving…" onClick={confirm}>Confirm</Btn>
             <button className="btn-ghost" disabled={!changed || busy} onClick={() => { setServices(data.homeServices); setNote(''); }}>Undo changes</button>
             <span className="text-sm text-mute">
               {changed ? 'You have unsaved changes.' : note || (data.updatedAt ? `Last saved ${fmt(data.updatedAt)}${data.updatedBy ? ` by ${data.updatedBy}` : ''}` : 'Showing the default choices.')}

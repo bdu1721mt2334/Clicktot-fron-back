@@ -18,7 +18,11 @@ export function readSiteTheme() {
 }
 
 const WIPE_MS = 380; // circular day/dark wipe – short so the switch feels instant
+// Safari (and every browser on iPhone / iPad) takes a flat picture of the page for the wipe. That picture loses the blur behind
+// the menu and shows the back of flip cards mirrored, so there the colours simply switch at once, with no picture in between.
+const NO_WIPE = typeof navigator !== "undefined" && /AppleWebKit/i.test(navigator.userAgent) && !/Chrome\/|Chromium\/|Android/i.test(navigator.userAgent);
 let activeWipe = null; // the running view transition, if any
+let switchTimer = 0;
 
 function applyDomTheme(next) {
   if (typeof document !== "undefined") {
@@ -80,8 +84,12 @@ export default function useSiteTheme() {
       apply();
       return;
     }
-    if (!document.startViewTransition || reduced) {
+    if (!document.startViewTransition || reduced || NO_WIPE) {
+      // every colour lands in the same frame, then normal hover fades come back
+      root.classList.add("ct-theme-switching");
       apply();
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => root.classList.remove("ct-theme-switching"), 260);
       return;
     }
 

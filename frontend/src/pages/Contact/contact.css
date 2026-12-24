@@ -177,3 +177,5 @@ html:not([data-site-theme="light"]) .cn-pass .cn-main {
   color: var(--menu-fg);
   -webkit-text-fill-color: var(--menu-fg) !important;
 }
+/* "you have already contacted us 3 times today" */
+.cn-limit { margin: 0; padding: 12px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; line-height: 1.45; text-align: center; color: #fff; background: #c4232b; }

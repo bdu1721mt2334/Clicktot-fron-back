@@ -611,6 +611,7 @@ export const LiquidDyeButton = forwardRef(function LiquidDyeButton(
     onFocus,
     type = "button",
     disabled = false,
+    loading = false, // shows a spinner in a pressed-look button and blocks more clicks until it is false again
     style,
     "aria-label": ariaLabel,
     ...rest
@@ -2123,7 +2124,7 @@ export const LiquidDyeButton = forwardRef(function LiquidDyeButton(
   };
 
   const handleClick = (e) => {
-    if (disabled) {
+    if (disabled || loading) {
       e.preventDefault();
       return;
     }
@@ -2191,7 +2192,13 @@ export const LiquidDyeButton = forwardRef(function LiquidDyeButton(
         {rawHref ? (
           <a {...targetProps} href={rawHref} target={ext ? "_blank" : undefined} rel={ext ? "noopener noreferrer" : undefined} />
         ) : (
-          <button {...targetProps} type={type} disabled={disabled} />
+          <button {...targetProps} type={type} disabled={disabled || loading} aria-busy={loading || undefined} />
+        )}
+        {loading && (
+          <span aria-hidden="true" className="clicktots-dye__busy" style={pillStyle}>
+            <i />
+            <span style={labelFontStyle}>{displayLabel}</span>
+          </span>
         )}
       </div>
     </div>

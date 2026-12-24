@@ -16,7 +16,12 @@ function load() {
         #ct-toasts .Toastify__toast{border-radius:14px;font-size:15px;font-family:inherit;line-height:1.4}
         #ct-toasts .ct-toast-title{font-weight:600;margin:0}
         #ct-toasts .ct-toast-text{margin:2px 0 0;opacity:.85;font-size:14px}
-        @media (max-width:480px){#ct-toasts .Toastify__toast-container--top-right{top:72px;left:12px;right:12px;width:auto}}
+        /* phones: a small message in the corner, only the short title */
+        @media (max-width:480px){
+          #ct-toasts .Toastify__toast-container--top-right{top:72px;left:auto;right:12px;width:auto;max-width:76vw;transform:none;align-items:flex-end}
+          #ct-toasts .Toastify__toast{width:auto;min-height:0;margin:0 0 8px;padding:9px 14px;border-radius:12px;font-size:14px}
+          #ct-toasts .ct-toast-text,#ct-toasts .Toastify__close-button{display:none}
+        }
       `;
       document.head.appendChild(style);
       const dark = () => document.documentElement.dataset.siteTheme === "dark";
@@ -31,7 +36,7 @@ function load() {
         return React.createElement(t.ToastContainer, {
           position: "top-right",
           theme: theme === "dark" ? "dark" : "colored",
-          autoClose: 6000,
+          autoClose: window.matchMedia("(max-width: 480px)").matches ? 3500 : 6000,
           newestOnTop: true,
           closeOnClick: true,
           pauseOnHover: true,

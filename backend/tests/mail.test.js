@@ -5,7 +5,7 @@ process.env.REPLY_TO = 'team@example.com';
 import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 const { EmailLog } = await import('../src/models/index.js');
-const { processQueue } = await import('../src/services/mailQueue.js');
+const { processQueue, enqueue, startMailWorker, sendNow } = await import('../src/services/mailQueue.js');
 
 const realFetch = globalThis.fetch;
 after(() => { globalThis.fetch = realFetch; });
@@ -30,7 +30,7 @@ const sales = { _id: 9, attempts: 1, to: 'sales@example.com', template: 'enquiry
 test('Gmail API: an expired refresh token keeps the job and explains the fix', async () => {
   const { updates, calls } = await run([ack(1)], () => json(400, { error: 'invalid_grant' }), () => json(200, {}));
   assert.equal(calls.sent.length, 0);
-  assert.equal(updates[0].status, 'queued');
+  assert.equal(updates[0].status, 'failed');
   assert.match(updates[0].lastError, /gmail-token/);
 });
 test('Gmail API: sends both emails with logo and reply address, reusing one access token', async () => {
@@ -50,6 +50,35 @@ test('Gmail API: a rejected access token is refreshed once and the email still g
 });
 test('Gmail API: a send error is recorded and the job is retried later', async () => {
   const { updates } = await run([ack(1)], () => json(200, { access_token: 'C' }), () => json(403, { error: { message: 'Gmail API has not been used in project' } }));
-  assert.equal(updates[0].status, 'queued');
+  assert.equal(updates[0].status, 'failed');
   assert.match(updates[0].lastError, /has not been used/);
+});
+
+test('a new email is sent at once, and one that arrives while sending goes straight after', async () => {
+  const queue = []; const sent = [];
+  EmailLog.updateMany = async () => {}; EmailLog.countDocuments = async () => 0;
+  EmailLog.create = async (d) => { const job = { _id: queue.length + 1, attempts: 1, ...d }; queue.push(job); return job; };
+  EmailLog.findOneAndUpdate = async () => queue.shift() || null;
+  EmailLog.updateOne = async (_q, u) => { if (u.status === 'sent') sent.push(Date.now()); };
+  globalThis.fetch = async (url) => (url.includes('token') ? json(200, { access_token: 'D', expires_in: 3600 }) : new Promise((r) => setTimeout(() => r(json(200, {})), 40)));
+  startMailWorker();
+  await new Promise((r) => setTimeout(r, 20));
+  const t0 = Date.now();
+  await enqueue({ to: 'sales@example.com', template: 'enquirySales', kind: 'enquiry', context: sales.context });
+  await new Promise((r) => setTimeout(r, 15));
+  await enqueue({ to: 'cust@example.com', template: 'enquiryAck', kind: 'enquiry', context: ack(1).context });
+  await new Promise((r) => setTimeout(r, 600));
+  assert.equal(sent.length, 2);
+  assert.ok(sent[1] - t0 < 600, 'must not wait for the 15 second timer');
+});
+test('Send now sends while the button waits, and gives the reason when it cannot', async () => {
+  let job = ack(7); const saved = [];
+  EmailLog.findOneAndUpdate = async () => { const j = job; job = null; return j; };
+  EmailLog.updateOne = async (_q, u) => { saved.push(u.status); };
+  globalThis.fetch = async (url) => (url.includes('token') ? json(200, { access_token: 'E', expires_in: 3600 }) : json(200, {}));
+  assert.deepEqual(await sendNow(7), { sent: true });
+  assert.match((await sendNow(7)).error, /already sent/);
+  job = ack(8); globalThis.fetch = async (url) => (url.includes('token') ? json(200, { access_token: 'E', expires_in: 3600 }) : json(400, { error: { message: 'Invalid To header' } }));
+  assert.match((await sendNow(8)).error, /Invalid To header/);
+  assert.deepEqual(saved, ['sent', 'failed']);
 });

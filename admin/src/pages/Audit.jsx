@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api, qs } from '../api';
-import { ErrorNote, Pager, Spinner, fmt, useDebounced } from '../components/ui.jsx';
+import { Btn, ErrorNote, Pager, Spinner, fmt, useDebounced } from '../components/ui.jsx';
 
 const ACTIONS = {
   login: 'Signed in', 'login.denied': 'Sign-in refused', logout: 'Signed out',
-  'enquiries.status': 'Changed an enquiry status', 'enquiries.note': 'Added a note to an enquiry', 'enquiries.export': 'Exported enquiries', 'enquiries.delete': 'Deleted an enquiry',
+  'enquiries.status': 'Changed an enquiry status', 'enquiries.note': 'Added a note to an enquiry', 'enquiries.export': 'Exported enquiries', 'enquiries.delete': 'Deleted an enquiry', 'enquiries.allow': 'Allowed an extra enquiry (over 3 a day)', 'enquiries.refuse': 'Refused an extra enquiry (over 3 a day)',
   'applications.status': 'Changed an application status', 'applications.note': 'Added a note to an application', 'applications.export': 'Exported applications',
   'applications.delete': 'Deleted an application', 'applications.resume.download': 'Downloaded a resume',
-  'emails.retry': 'Retried a failed email',
+  'emails.retry': 'Sent an email again',
   'users.create': 'Added an admin user', 'users.update': 'Changed an admin user', 'users.revoke': 'Signed a user out everywhere',
   'audit.purge': 'Deleted old audit logs',
 };
@@ -77,7 +77,7 @@ export default function Audit() {
             <p className="text-sm text-mute">All entries <strong>older than {days} days</strong> will be permanently deleted. Newer entries stay. The deletion itself is recorded in the log. This cannot be undone.</p>
             <div className="flex justify-end gap-2">
               <button type="button" className="btn-ghost" disabled={busy} onClick={() => setAsk(false)}>Cancel</button>
-              <button type="button" className="btn" style={{ background: '#f02028' }} disabled={busy} onClick={purge}>{busy ? 'Deleting...' : 'Yes, delete'}</button>
+              <Btn type="button" className="btn" style={{ background: '#f02028' }} busy={busy} busyText="Deleting…" onClick={purge}>Yes, delete</Btn>
             </div>
           </div>
         </div>

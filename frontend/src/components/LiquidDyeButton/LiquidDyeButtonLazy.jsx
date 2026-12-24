@@ -13,14 +13,14 @@ if (typeof window !== "undefined") {
   else window.addEventListener("load", () => setTimeout(warm, 2500), { once: true });
 }
 
-function Stand({ ref, label, buttonWidth, buttonHeight, onClick, type = "button", disabled, href, className }) {
+function Stand({ ref, label, buttonWidth, buttonHeight, onClick, type = "button", disabled, loading, href, className }) {
   const style = {
     width: buttonWidth, height: buttonHeight, borderRadius: 999, display: "inline-flex", alignItems: "center",
     justifyContent: "center", background: "#0a84ff", color: "#fff", font: `600 ${Math.round((buttonHeight || 44) * 0.3)}px "Inter Tight Variable", system-ui, sans-serif`,
     border: 0, cursor: "pointer",
   };
   if (href) return <a ref={ref} href={href} className={className} style={style}>{label}</a>;
-  return <button ref={ref} type={type} disabled={disabled} onClick={onClick} className={className} style={style}>{label}</button>;
+  return <button ref={ref} type={type} disabled={disabled || loading} onClick={onClick} className={className} style={style}>{label}</button>;
 }
 
 export function LiquidDyeButton(props) {

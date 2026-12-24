@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import { ErrorNote, Spinner, fmt } from '../components/ui.jsx';
+import { Btn, ErrorNote, Spinner, fmt } from '../components/ui.jsx';
 
 // Job openings on the website's Career page: create, edit, switch on/off, delete.
 // Each job becomes a card on the Career page and its own page (/career/<web address>) with the Apply form.
@@ -51,7 +51,7 @@ function Picture({ value, onChange }) {
       </div>
       <div className="space-y-2">
         <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
-        <button type="button" className="btn-ghost" disabled={busy} onClick={() => input.current.click()}>{busy ? 'Uploading…' : value ? 'Change picture' : 'Upload picture'}</button>
+        <Btn type="button" className="btn-ghost" busy={busy} busyText="Uploading…" onClick={() => input.current.click()}>{value ? 'Change picture' : 'Upload picture'}</Btn>
         <p className="text-xs text-mute">JPG, PNG or WebP, up to 2 MB. A wide picture (about 1200 × 800) looks best.</p>
       </div>
     </div>
@@ -134,7 +134,7 @@ function JobForm({ job, themes, onDone, onCancel }) {
       </section>
 
       <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-xl border border-rule bg-white/95 px-4 py-3 shadow-lg backdrop-blur">
-        <button className="btn" disabled={busy}>{busy ? 'Saving…' : job?._id ? 'Save changes' : 'Create job opening'}</button>
+        <Btn busy={busy} busyText="Saving…">{job?._id ? 'Save changes' : 'Create job opening'}</Btn>
         <button type="button" className="btn-ghost" disabled={busy} onClick={onCancel}>Cancel</button>
       </div>
     </form>
@@ -153,7 +153,7 @@ export default function Jobs() {
     try {
       const { _id, slug, createdAt, updatedAt, updatedBy, applications, ...rest } = j;
       await api(`/jobs/${j._id}`, { method: 'PATCH', body: { ...rest, active: !j.active }, toast: j.active ? `${j.title} is hidden from the website.` : `${j.title} is showing on the website.` });
-      load();
+      await load();
     } catch { /* notified */ }
   };
   const remove = async () => {
@@ -186,7 +186,7 @@ export default function Jobs() {
               <p className="text-sm text-mute">Position {j.order} · {j.applications} application{j.applications === 1 ? '' : 's'} · updated {fmt(j.updatedAt)}</p>
               <div className="mt-auto flex flex-wrap gap-2">
                 <button className="btn-ghost" onClick={() => setEdit(j)}>Edit</button>
-                <button className="btn-ghost" onClick={() => toggle(j)}>{j.active ? 'Hide from website' : 'Show on website'}</button>
+                <Btn className="btn-ghost" busyText="Saving…" onClick={() => toggle(j)}>{j.active ? 'Hide from website' : 'Show on website'}</Btn>
                 <button className="btn-ghost text-tred" onClick={() => setDel(j)}>Delete</button>
               </div>
             </li>
@@ -198,7 +198,7 @@ export default function Jobs() {
           <div className="card max-w-md space-y-4">
             <h2 className="text-lg font-semibold">Delete “{del.title}”?</h2>
             <p className="text-[15px] text-mute">The card and its page are removed from the website. Applications already received stay in Applications. To keep it for later, use “Hide from website” instead.</p>
-            <div className="flex gap-2"><button className="btn bg-tred hover:bg-tred/90" onClick={remove}>Delete</button><button className="btn-ghost" onClick={() => setDel(null)}>Cancel</button></div>
+            <div className="flex gap-2"><Btn className="btn bg-tred hover:bg-tred/90" busyText="Deleting…" onClick={remove}>Delete</Btn><button className="btn-ghost" onClick={() => setDel(null)}>Cancel</button></div>
           </div>
         </div>
       )}

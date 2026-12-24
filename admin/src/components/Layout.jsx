@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
-import { Icon, Logo } from './ui.jsx';
+import { Icon, Logo, nth } from './ui.jsx';
+import { useHeld } from '../held.js';
+import { info } from '../toast.js';
 
 const NAV = [
   { group: 'Main', items: [['/', 'Overview', 'overview', ['super_admin', 'hr', 'sales']]] },
@@ -25,6 +27,15 @@ export default function Layout() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   useEffect(() => { setOpen(false); }, [pathname]);
+  // someone wrote a 4th, 5th… time today: tell the admin once, and keep a number beside "Enquiries"
+  const held = useHeld(['super_admin', 'sales'].includes(user.role));
+  const told = useRef(new Set());
+  useEffect(() => {
+    const fresh = held.filter((h) => !told.current.has(h._id));
+    fresh.forEach((h) => told.current.add(h._id));
+    if (fresh.length === 1) info(`${fresh[0].name}: ${nth(fresh[0].tryNo)} try today. Open Enquiries to send or not.`);
+    else if (fresh.length) info(`${fresh.length} enquiries need your OK. Open Enquiries to send or not.`);
+  }, [held]);
   const initial = (user.email || '?')[0].toUpperCase();
   const today = new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -45,6 +56,7 @@ export default function Layout() {
                       {({ isActive }) => <>
                         {isActive && <span className="absolute -left-4 top-2 bottom-2 w-1 rounded-r bg-brand" />}
                         <Icon name={icon} size={20} className={isActive ? 'text-[#5aa8ff]' : ''} />{label}
+                        {to === '/enquiries' && held.length > 0 && <span className="ml-auto rounded-full bg-tamber px-2 py-0.5 text-xs font-bold text-ink">{held.length}</span>}
                       </>}
                     </NavLink>
                   </li>

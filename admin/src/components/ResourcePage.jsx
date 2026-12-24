@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, qs, download } from '../api';
-import { Badge, ErrorNote, Pager, Spinner, fmt, useDebounced } from './ui.jsx';
+import { Badge, Btn, Empty, ErrorNote, Pager, Spinner, fmt, useDebounced } from './ui.jsx';
 import { useAuth } from '../auth.jsx';
 
-export default function ResourcePage({ path, title, statuses, columns, fields, extraFilter, resume }) {
+export default function ResourcePage({ path, title, statuses, columns, fields, extraFilter, resume, top }) {
   const [f, setF] = useState({ q: '', status: '', from: '', to: '', page: 1, ...(extraFilter ? { [extraFilter.key]: '' } : {}) });
   const [data, setData] = useState(null); const [err, setErr] = useState(''); const [sel, setSel] = useState(null);
   const { user: me } = useAuth();
@@ -33,11 +33,12 @@ export default function ResourcePage({ path, title, statuses, columns, fields, e
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="page-title">{title}</h1>
         <div className="flex gap-2">
-          <button className="btn-ghost" onClick={() => download(`/${path}/export?${exportQ}&format=csv`)}>Export CSV</button>
-          <button className="btn-ghost" onClick={() => download(`/${path}/export?${exportQ}&format=xlsx`)}>Export Excel</button>
+          <Btn className="btn-ghost" busyText="Exporting…" onClick={() => download(`/${path}/export?${exportQ}&format=csv`)}>Export CSV</Btn>
+          <Btn className="btn-ghost" busyText="Exporting…" onClick={() => download(`/${path}/export?${exportQ}&format=xlsx`)}>Export Excel</Btn>
         </div>
       </div>
-      <div className="card grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      {top?.(load)}
+      <div className="card grid gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-6">
         <input className="input lg:col-span-2" placeholder="Search name, email, phone..." value={f.q} onChange={(e) => set('q', e.target.value)} />
         <select className="input" value={f.status} onChange={(e) => set('status', e.target.value)}>
           <option value="">All statuses</option>{statuses.map((s) => <option key={s}>{s}</option>)}
@@ -47,18 +48,18 @@ export default function ResourcePage({ path, title, statuses, columns, fields, e
             <option value="">{extraFilter.label}</option>{extraFilter.options.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         )}
-        <input className="input" type="date" aria-label="From" value={f.from} onChange={(e) => set('from', e.target.value)} />
-        <input className="input" type="date" aria-label="To" value={f.to} onChange={(e) => set('to', e.target.value ? `${e.target.value}T23:59:59` : '')} />
+        <label className="input input-date"><span>From</span><input type="date" value={f.from} max={f.to.slice(0, 10) || undefined} onChange={(e) => set('from', e.target.value)} /></label>
+        <label className="input input-date"><span>To</span><input type="date" value={f.to.slice(0, 10)} min={f.from || undefined} onChange={(e) => set('to', e.target.value ? `${e.target.value}T23:59:59` : '')} /></label>
       </div>
       <ErrorNote e={err} />
       <div className="card overflow-x-auto !p-0">
-        {!data ? <Spinner /> : (
+        {!data ? <Spinner /> : !data.items.length ? <Empty>{query.q || f.status || f.from || f.to ? 'Nothing matches these filters.' : 'Nothing here yet.'}</Empty> : (
           <table className="w-full min-w-[640px]">
             <thead><tr>{columns.map((c) => <th key={c.key}>{c.label}</th>)}<th>Received</th>{canDelete && <th />}</tr></thead>
             <tbody>
               {data.items.map((row) => (
                 <tr key={row._id} tabIndex={0} onClick={() => setSel(row)} onKeyDown={(e) => e.key === 'Enter' && setSel(row)} className="cursor-pointer hover:bg-chalk">
-                  {columns.map((c) => <td key={c.key}>{c.key === 'status' ? <Badge v={row.status} /> : row[c.key] || '-'}</td>)}
+                  {columns.map((c) => <td key={c.key}>{c.key === 'status' ? (row.held ? <Badge v="waiting for you" /> : <Badge v={row.status} />) : row[c.key] || '-'}</td>)}
                   <td className="whitespace-nowrap text-mute">{fmt(row.createdAt)}</td>
                   {canDelete && (
                     <td className="w-10">
@@ -70,7 +71,6 @@ export default function ResourcePage({ path, title, statuses, columns, fields, e
                   )}
                 </tr>
               ))}
-              {!data.items.length && <tr><td colSpan={columns.length + 1 + (canDelete ? 1 : 0)} className="py-8 text-center text-mute">Nothing here yet.</td></tr>}
             </tbody>
           </table>
         )}
@@ -86,7 +86,7 @@ export default function ResourcePage({ path, title, statuses, columns, fields, e
             <ErrorNote e={delErr} />
             <div className="flex justify-end gap-2">
               <button type="button" className="btn-ghost" disabled={delBusy} onClick={() => setDel(null)}>Cancel</button>
-              <button type="button" className="btn" style={{ background: '#f02028' }} disabled={delBusy} onClick={confirmDelete}>{delBusy ? 'Deleting...' : 'Yes, delete'}</button>
+              <Btn type="button" className="btn" style={{ background: '#f02028' }} busy={delBusy} busyText="Deleting…" onClick={confirmDelete}>Yes, delete</Btn>
             </div>
           </div>
         </div>
@@ -122,7 +122,7 @@ function Drawer({ item, path, statuses, fields, resume, onClose, onChange }) {
         </dl>
 
         {resume && item.resume?.scan === 'skipped' && <p className="rounded-lg border border-tred/30 bg-tred/5 px-4 py-3 text-sm">This resume was not virus scanned. Scan it with your antivirus before opening it.</p>}
-        {resume && item.resume && <button className="btn w-full" onClick={() => download(`/${path}/${item._id}/resume`)}>Download resume ({item.resume.originalName})</button>}
+        {resume && item.resume && <Btn className="btn w-full" busyText="Downloading…" onClick={() => download(`/${path}/${item._id}/resume`)}><span className="min-w-0 break-words">Download resume ({item.resume.originalName})</span></Btn>}
 
         <div className="card space-y-2">
           <label htmlFor="drawer-status" className="block text-xs font-semibold uppercase tracking-wide text-mute">Status</label>
@@ -138,7 +138,7 @@ function Drawer({ item, path, statuses, fields, resume, onClose, onChange }) {
             <ul className="space-y-2">{item.notes.map((n, i) => <li key={i} className="rounded-lg bg-chalk p-3 text-[15px]">{n.text}<div className="mt-1 text-xs text-mute">{n.by} · {fmt(n.at)}</div></li>)}</ul>
           )}
           <textarea className="input" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add an internal note" />
-          <button className="btn w-full" disabled={busy || !note.trim()} onClick={() => act(async () => { const u = await api(`/${path}/${item._id}/notes`, { method: 'POST', toast: 'Note added.', body: { text: note } }); setNote(''); return u; })}>Add note</button>
+          <Btn className="btn w-full" disabled={busy || !note.trim()} busyText="Saving…" onClick={() => act(async () => { const u = await api(`/${path}/${item._id}/notes`, { method: 'POST', toast: 'Note added.', body: { text: note } }); setNote(''); return u; })}>Add note</Btn>
         </div>
       </aside>
     </div>

@@ -12,7 +12,7 @@ const series30 = (perDay) => [...Array(30)].map((_, i) => perDay.find((x) => x._
 
 const Panel = ({ title, action, children, className = '' }) => (
   <section className={`card min-w-0 ${className}`}>
-    <div className="mb-4 flex items-center justify-between gap-3"><h2 className="h-section">{title}</h2>{action}</div>
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1"><h2 className="h-section">{title}</h2>{action}</div>
     {children}
   </section>
 );
@@ -145,17 +145,17 @@ export default function Dashboard() {
   if (!d) return <Spinner />;
   const { enquiries: e, applications: a, emails } = d;
   const em = (s) => get(emails, s);
-  const failed = em('failed');
+  const failed = em('failed') + em('queued');
   const name = (user.email || '').split('@')[0].split(/[._-]+/)[0].replace(/^\w/, (c) => c.toUpperCase());
   const h = new Date().getHours();
   const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
   const eV = e && series30(e.perDay), aV = a && series30(a.perDay);
   const lines = [e && { name: 'Enquiries', color: BLUE, vals: eV }, a && { name: 'Applications', color: AMBER, vals: aV }].filter(Boolean);
   const todo = [
+    e?.held > 0 && { to: '/enquiries', n: e.held, text: 'Tried more than 3 times. Send or not?', color: AMBER, icon: 'alert' },
     e && get(e.status, 'new') > 0 && { to: '/enquiries', n: get(e.status, 'new'), text: 'New enquiries to follow up', color: BLUE, icon: 'enquiries' },
     a && get(a.status, 'new') > 0 && { to: '/applications', n: get(a.status, 'new'), text: 'Applications to review', color: AMBER, icon: 'applications' },
-    failed > 0 && { to: '/emails', n: failed, text: 'Emails that failed to send', color: RED, icon: 'alert' },
-    emails && em('queued') > 0 && { to: '/emails', n: em('queued'), text: 'Emails waiting in the queue', color: NAVY, icon: 'send' },
+    failed > 0 && { to: '/emails', n: failed, text: 'Emails not sent', color: RED, icon: 'alert' },
   ].filter(Boolean);
 
   return (
@@ -175,7 +175,7 @@ export default function Dashboard() {
         {e && <Kpi icon="enquiries" color={BLUE} label="Enquiries" value={e.total} sub={<><b className="text-ink">{e.last30}</b> in the last 30 days</>} extra={<Spark vals={eV} color={BLUE} />} />}
         {e && <Kpi icon="trophy" color={GREEN} label="Win rate" value={`${e.winRate}%`} sub="of all enquiries ended in a win" extra={<div className="h-2 rounded-full bg-chalk"><div className="h-full rounded-full" style={{ width: `${Math.min(100, e.winRate)}%`, background: GREEN }} /></div>} />}
         {a && <Kpi icon="applications" color={AMBER} label="Applications" value={a.total} sub={<><b className="text-ink">{a.last30}</b> in the last 30 days · {get(a.status, 'hired')} hired</>} extra={<Spark vals={aV} color={AMBER} />} />}
-        {emails && <Kpi icon={failed ? 'alert' : 'send'} color={failed ? RED : NAVY} label="Emails sent" value={em('sent')} sub={failed ? <span className="font-semibold text-[#b3121a]">{failed} failed. Open the email log to retry.</span> : `${em('queued')} waiting in the queue`} />}
+        {emails && <Kpi icon={failed ? 'alert' : 'send'} color={failed ? RED : NAVY} label="Emails sent" value={em('sent')} sub={failed ? <span className="font-semibold text-[#b3121a]">{failed} not sent. Open the email log to send.</span> : 'All emails are sent'} />}
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">

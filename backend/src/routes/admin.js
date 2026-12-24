@@ -11,7 +11,7 @@ import { idParam, text } from '../middleware/validate.js';
 import { audit } from '../utils/audit.js';
 import { safeRouter } from '../utils/safeRouter.js';
 import { toCsv, toXlsx } from '../utils/export.js';
-import { retryJob } from '../services/mailQueue.js';
+import { sendNow, decideHeld } from '../services/mailQueue.js';
 import { readDecrypted, deleteStored } from '../services/files.js';
 
 const r = safeRouter();
@@ -112,6 +112,20 @@ r.get('/applications/:id/resume', requirePerm('applications:resume'), idParam, a
   } catch { res.status(500).json({ error: 'File could not be read (integrity check failed).' }); }
 });
 
+// ---- Enquiries over the daily limit: they wait here until an admin allows or refuses the emails ----
+r.get('/held-enquiries', requirePerm('enquiries:read'), async (_req, res) => {
+  const items = await Enquiry.find({ held: true }).select('name email phone service message tryNo createdAt').sort({ createdAt: -1 }).limit(50).lean();
+  res.json({ items });
+});
+r.post('/held-enquiries/:id', requirePerm('enquiries:write'), idParam, async (req, res) => {
+  const p = z.object({ allow: z.boolean() }).strict().safeParse(req.body);
+  if (!p.success) return res.status(400).json({ error: 'Invalid input' });
+  const result = await decideHeld(req.params.id, p.data.allow);
+  if (result.error) return res.status(422).json({ error: result.error });
+  await audit(req, p.data.allow ? 'enquiries.allow' : 'enquiries.refuse', 'enquiries', req.params.id);
+  res.json({ ok: true });
+});
+
 // ---- Email management ----
 const emailKinds = (role) => (can(role, '*') || PERM_ALL(role) ? undefined : can(role, 'emails:enquiry') ? 'enquiry' : can(role, 'emails:application') ? 'application' : null);
 const PERM_ALL = (role) => role === 'super_admin';
@@ -122,20 +136,22 @@ r.get('/emails', async (req, res) => {
   if (!q.success) return res.status(400).json({ error: 'Invalid query' });
   const f = {};
   if (kind) f.kind = kind;
-  if (q.data.status && ['queued', 'sending', 'sent', 'failed', 'suppressed'].includes(q.data.status)) f.status = q.data.status;
+  if (q.data.status === 'unsent') f.status = T({ $in: ['queued', 'sending', 'failed'] });
+  else if (['sent', 'suppressed', 'held'].includes(q.data.status)) f.status = q.data.status;
   if (q.data.q) f.to = T({ $regex: esc(q.data.q), $options: 'i' });
   const { page, limit } = q.data;
   const [items, total] = await Promise.all([
     EmailLog.find(f).select('-context').sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(), EmailLog.countDocuments(f)]);
   res.json({ items, total, page, pages: Math.ceil(total / limit) });
 });
-r.post('/emails/:id/retry', idParam, async (req, res) => {
+r.post('/emails/:id/send', idParam, async (req, res) => {
   const kind = emailKinds(req.admin.role);
-  const job = await EmailLog.findOne({ _id: req.params.id, ...(kind && { kind }) }).select('_id');
+  const job = await EmailLog.findOne({ _id: req.params.id, ...(kind && { kind }) }).select('status refId');
   if (!job) return res.status(404).json({ error: 'Not found' });
-  const updated = await retryJob(job._id);
-  if (!updated) return res.status(409).json({ error: 'Only failed or suppressed emails can be retried' });
+  const held = job.status === 'held' && await decideHeld(job.refId, true); // allows the whole enquiry (both emails)
+  const result = held ? { sent: held.ok, error: held.error } : await sendNow(job._id);
   await audit(req, 'emails.retry', 'emails', job._id);
+  if (!result.sent) return res.status(422).json({ error: result.error });
   res.json({ ok: true });
 });
 
@@ -146,11 +162,12 @@ r.get('/analytics', async (req, res) => {
   const byStatus = (M) => M.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]);
   const out = {};
   if (can(role, 'enquiries:read')) {
-    const [total, last30, status, perDay, services] = await Promise.all([
+    const [held, total, last30, status, perDay, services] = await Promise.all([
+      Enquiry.countDocuments({ held: true }),
       Enquiry.countDocuments(), Enquiry.countDocuments({ createdAt: T({ $gte: since }) }), byStatus(Enquiry), daily(Enquiry),
       Enquiry.aggregate([{ $match: { service: { $nin: [null, ''] } } }, { $group: { _id: '$service', n: { $sum: 1 } } }, { $sort: { n: -1 } }, { $limit: 6 }])]);
     const won = status.find((s) => s._id === 'won')?.n || 0;
-    out.enquiries = { total, last30, status, perDay, services, winRate: total ? +(won / total * 100).toFixed(1) : 0 };
+    out.enquiries = { held, total, last30, status, perDay, services, winRate: total ? +(won / total * 100).toFixed(1) : 0 };
   }
   if (can(role, 'applications:read')) {
     const [total, last30, status, perDay, roles] = await Promise.all([
