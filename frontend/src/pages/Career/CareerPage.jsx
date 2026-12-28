@@ -78,14 +78,15 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
             className="w-full h-[260px] sm:h-[420px] md:h-[480px] object-cover"
           />
           <div className="ct-hero-fade pointer-events-none absolute inset-0" />
-          <div className="absolute bottom-5 left-5 right-5 flex flex-wrap items-end justify-between gap-4">
-            <div className="rounded-2xl border border-white/15 bg-black/50 px-4 py-2.5 backdrop-blur-md">
-              <p className="text-[13px] uppercase tracking-widest text-[#0A84FF] font-semibold">
+          <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5">
+            {/* a small label, so the picture stays visible */}
+            <div className="w-fit rounded-xl border border-white/15 bg-black/60 px-3 py-1.5 backdrop-blur-md">
+              <p className="!text-[10px] leading-tight uppercase tracking-wider text-[#5AB0FF] font-semibold">
                 Chennai · Hybrid Studio
               </p>
-              <p className="text-xs sm:text-sm text-white/90 mt-0.5">
+              <p className="!text-[12px] leading-tight text-white/90 mt-0.5">
                 {roleCount
-                  ? `${roleCount} Open Role${roleCount === 1 ? "" : "s"}${roleCount > 2 ? " Across Engineering, Design & Growth" : ""}`
+                  ? `${roleCount} Open Role${roleCount === 1 ? "" : "s"}`
                   : "No open roles right now"}
               </p>
             </div>

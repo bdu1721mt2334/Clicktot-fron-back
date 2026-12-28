@@ -52,6 +52,7 @@ export default function ContactSpotlight({
   const letters = squareC ? LETTERS.square : LETTERS.round;
   const rootRef = useRef(null);
   const frontSvgRef = useRef(null);
+  const placeRef = useRef(null);
   const iGroupRef = useRef(null);
   const iPathRef = useRef(null);
   const rectRef = useRef(null);
@@ -64,6 +65,7 @@ export default function ContactSpotlight({
     const section = root.querySelector(".spotlight");
     const headers = Array.from(root.querySelectorAll(".spotlight-header"));
     const svg = frontSvgRef.current;
+    const place = placeRef.current;
     const group = iGroupRef.current;
     const iPath = iPathRef.current;
     const rect = rectRef.current;
@@ -125,6 +127,7 @@ export default function ContactSpotlight({
     let slideDistance = 0;
     let targetScale = 1;
     let shiftStep = 0;
+    let box = { x: 0, y: 0, w: 0, h: 0, k: 1 }; // where the front word sits inside its header, and px per drawing unit
     const measure = () => {
       const w = window.innerWidth;
       const isPhone = w < 768;
@@ -134,6 +137,7 @@ export default function ContactSpotlight({
       const pxPerUnit = svgW / viewBoxWidth;
       const pad = parseFloat(cs.paddingTop) || 24;
       const headerHeight = headers[0].offsetHeight; // layout size: not affected by the scale
+      box = { x: parseFloat(cs.paddingLeft), y: pad, w: headers[0].offsetWidth, h: headerHeight, k: pxPerUnit };
       const frontScale = 1 - (headers.length - 1) * 0.075;
       shiftStep = isPhone
         ? 22
@@ -178,6 +182,12 @@ export default function ContactSpotlight({
         const s = lerp(1, 1 - i * 0.075, cp);
         const y = i * shiftStep * cp;
         h.style.transform = `translate3d(0,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
+        // the "I" lives in its own layer over the whole section and follows the front word exactly
+        if (i === headers.length - 1) {
+          const tx = (box.w / 2) * (1 - s) + box.x * s;
+          const ty = y + box.h * (1 - s) + box.y * s;
+          place.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${(box.k * s).toFixed(5)})`);
+        }
       });
 
       // 0.5 -> 1 : the "I" rotates, drops and becomes the button
@@ -265,23 +275,21 @@ export default function ContactSpotlight({
                 {letters.paths.map((d, i) =>
                   isFront && i === I_INDEX ? null : <path key={i} d={d} />
                 )}
-                {isFront && (
-                  <g
-                    ref={iGroupRef}
-                    className="i-button"
-                    role="link"
-                    aria-label={labelText}
-                    tabIndex={-1}
-                  >
-                    <path ref={iPathRef} d={letters.paths[I_INDEX]} />
-                    <rect ref={rectRef} />
-                    <text ref={labelRef} className="i-link-text" />
-                  </g>
-                )}
               </svg>
             </div>
           );
         })}
+        {/* the falling "I": drawn above every layer. Inside the front word, iPhone Safari cut it off as soon as it left
+            that layer, so it seemed to go behind the page */}
+        <svg className="spotlight-i" xmlns="http://www.w3.org/2000/svg">
+          <g ref={placeRef}>
+            <g ref={iGroupRef} className="i-button" role="link" aria-label={labelText} tabIndex={-1}>
+              <path ref={iPathRef} d={letters.paths[I_INDEX]} />
+              <rect ref={rectRef} />
+              <text ref={labelRef} className="i-link-text" />
+            </g>
+          </g>
+        </svg>
       </section>
     </div>
   );

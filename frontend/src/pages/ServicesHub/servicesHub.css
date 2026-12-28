@@ -606,3 +606,9 @@
 
 /* the new pinned showcase starts at the very top of the page (it clears the navbar itself) */
 .sh-page.hs-page{padding-top:0}
+
+/* phones: the box sits close to the last category, and the footer close to the box */
+@media (max-width: 767px) {
+  .sh-page.hs-page { padding-bottom: 20px; }
+  .hs-page .sh-cta-banner { margin-top: 20px; }
+}

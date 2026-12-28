@@ -35,6 +35,17 @@
   fill: #434343;
 }
 
+.contact-spotlight .spotlight-i {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #434343;
+  pointer-events: none;
+}
+
 .contact-spotlight .i-button {
   pointer-events: none; /* only clickable once it has become the button */
   outline: none;

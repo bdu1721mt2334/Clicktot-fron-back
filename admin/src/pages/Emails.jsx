@@ -29,12 +29,13 @@ export default function Emails() {
       <div className="card overflow-x-auto !p-0">
         {!data ? <Spinner /> : !data.items.length ? <Empty>No emails yet.</Empty> : (
           <table className="w-full min-w-[720px]">
-            <thead><tr><th>To</th><th>Subject</th><th>Status</th><th>Tries</th><th>Last error</th><th>Created</th><th /></tr></thead>
+            <thead><tr><th>To</th><th>Subject</th><th>Status</th><th>Tries</th><th>Last error</th><th>Created</th><th className="sticky right-0 !bg-[#f6f8fb]" /></tr></thead>
             <tbody>{data.items.map((m) => (
               <tr key={m._id} >
                 <td>{m.to}</td><td className="max-w-56 truncate" title={m.subject}>{m.subject}</td><td className="whitespace-nowrap"><Badge v={label(m)} /></td><td>{m.attempts}</td>
                 <td className="max-w-44 truncate text-mute" title={m.lastError}>{m.lastError || '-'}</td><td className="whitespace-nowrap text-mute">{fmt(m.createdAt)}</td>
-                <td>{['failed', 'suppressed', 'waiting for you'].includes(label(m)) && <Btn className="btn-ghost whitespace-nowrap" busyText="Sending…" onClick={() => retry(m._id)}>{m.status === 'held' ? 'Send' : 'Retry'}</Btn>}</td>
+                {/* the button stays at the right edge, so it is never cut off on a small screen */}
+                <td className="sticky right-0 w-px bg-white !pl-3">{['failed', 'suppressed', 'waiting for you'].includes(label(m)) && <Btn className="btn-ghost whitespace-nowrap" busyText="Sending…" onClick={() => retry(m._id)}>{m.status === 'held' ? 'Send' : 'Retry'}</Btn>}</td>
               </tr>))}
             </tbody>
           </table>)}

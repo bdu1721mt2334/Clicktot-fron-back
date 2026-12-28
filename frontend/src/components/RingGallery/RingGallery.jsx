@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { onFrame, scrollRect, wakeLoop, keepLoopAlive } from "@/lib/scroll";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate } from "@/lib/router";
-import { SERVICE_CARDS, serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
+import { serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
 import { servicePathFor } from "@/pages/Services/serviceRoutes";
 import { useSiteSettings, DEFAULT_HOME_SERVICES } from "@/lib/siteSettings";
 import { findHubService } from "@/pages/ServicesHub/servicesHubData";
@@ -24,8 +24,10 @@ const CAN_HOVER = typeof window !== "undefined" && window.matchMedia("(hover: ho
 const DWELL = 0.45;
 const DRAG_DEG_PER_PX = 0.24; // hold-and-drag: 150px of drag ≈ one card
 const DRAG_SLOP = 6; // px before a press becomes a drag (below that it is a click)
+const TOUCH_SLOP = 14; // a finger always rolls a little: below this it is still a tap
 const FOCUS_LIFT = 520;
 const FOCUS_DIM = 0.6;
+const PHONE_ASIDE = 0.2;
 const RADIUS_GROW = 950;
 const CARD_BASE = 0.86;
 const CARD_GROW = 2.11;
@@ -124,12 +126,12 @@ export default function RingGallery({ overlapTop = true }) {
   const activeRef = useRef(null);
   const [active, setActive] = useState(null);
 
+  // the underlined words: picture, name and text come from the service page they open, so they are always the newest ones
   const PREVIEWS = useMemo(() => {
     const out = {};
     for (const cat of Object.keys(SERVICES)) {
-      const svc = serviceByCategory(cat);
-      const card = SERVICE_CARDS.find((c) => c.category === cat);
-      out[cat] = { image: card.image, name: svc.name, color: svc.color, text: svc.tagline };
+      const svc = findHubService(CATEGORY_SERVICE[cat]);
+      out[cat] = { image: svc.image, name: svc.name, color: SERVICES[cat].color, text: svc.desc };
     }
     return out;
   }, []);
@@ -200,17 +202,48 @@ export default function RingGallery({ overlapTop = true }) {
     resetTilt(slot);
   };
 
-  const onCardClick = (ev, slot) => {
-    ev.preventDefault();
-    if (performance.now() - lastDragRef.current < 250) return; // this click ended a drag
+  /* the card you actually see under a point: the one most in front. (iPhone Safari can report a card behind it, or none
+     at all, for a tap on a turned 3D card, so the position decides, not the browser.) */
+  const slotAt = (x, y) => {
+    let best = -1;
+    let bestAngle = 999;
+    cardRefs.current.forEach((el, slot) => {
+      if (!el || el.style.pointerEvents === "none" || el.style.opacity === "0") return;
+      const r = el.getBoundingClientRect();
+      if (x < r.left || x > r.right || y < r.top || y > r.bottom) return;
+      const angle = Math.abs(mod((360 * slot) / COUNT + st.current.rot + 180, 360) - 180);
+      if (angle < bestAngle) {
+        bestAngle = angle;
+        best = slot;
+      }
+    });
+    return best;
+  };
+  const openedAt = useRef(0);
+  const tapTimer = useRef(0);
+  useEffect(() => () => clearTimeout(tapTimer.current), []);
+  const openCard = (slot) => {
+    const el = cardRefs.current[slot];
+    if (!el || performance.now() - openedAt.current < 700) return;
+    clearTimeout(tapTimer.current);
+    openedAt.current = performance.now();
     const card = cardAt(slot);
-    const img = ev.currentTarget.querySelector(".rg-card-face img");
+    const img = el.querySelector(".rg-card-face img");
     navigate(card.path, {
-      rect: ev.currentTarget.getBoundingClientRect(),
+      rect: el.getBoundingClientRect(),
       image: card.image,
       imageRect: img ? img.getBoundingClientRect() : null,
       imageTitle: card.title,
     });
+  };
+  /* every click inside the ring ends up here, on a card or beside it */
+  const onRingClick = (ev) => {
+    const link = ev.target.closest?.(".rg-card");
+    if (link) ev.preventDefault();
+    if (performance.now() - lastDragRef.current < 250) return; // this click ended a drag
+    const seen = ev.detail ? slotAt(ev.clientX, ev.clientY) : -1; // detail 0 = opened with the keyboard
+    const slot = seen >= 0 ? seen : link ? cardRefs.current.indexOf(link) : -1;
+    if (slot >= 0) openCard(slot);
   };
 
   /* ── Hold and drag (mouse, pen or touch) to spin the ring, on the cards too ──
@@ -244,7 +277,8 @@ export default function RingGallery({ overlapTop = true }) {
     if (ev.pointerType === "mouse" && ev.button !== 0) return;
     const s = st.current;
     s.dragging = false;
-    s.dragStart = { x: ev.clientX, y: ev.clientY, base: s.dragRot, moved: false, id: ev.pointerId, lastX: ev.clientX, lastT: performance.now(), v: 0 };
+    clearTimeout(tapTimer.current);
+    s.dragStart = { touch: ev.pointerType === "touch", t: performance.now(), x: ev.clientX, y: ev.clientY, base: s.dragRot, moved: false, id: ev.pointerId, lastX: ev.clientX, lastT: performance.now(), v: 0 };
   };
   const onPointerMove = (ev) => {
     const s = st.current;
@@ -254,7 +288,7 @@ export default function RingGallery({ overlapTop = true }) {
     const dx = ev.clientX - d.x;
     if (!d.moved) {
       // touch: a mostly vertical swipe is a page scroll, not a drag
-      if (Math.abs(dx) < DRAG_SLOP || Math.abs(dx) < Math.abs(ev.clientY - d.y)) return;
+      if (Math.abs(dx) < (d.touch ? TOUCH_SLOP : DRAG_SLOP) || Math.abs(dx) < Math.abs(ev.clientY - d.y)) return;
       d.moved = true;
       s.dragging = true;
       wallRef.current?.classList.add("rg-dragging");
@@ -281,6 +315,10 @@ export default function RingGallery({ overlapTop = true }) {
       s.dragRot = Math.round((s.dragRot + throwDeg) / STEP_DEG) * STEP_DEG;
       wallRef.current?.releasePointerCapture?.(d.id);
       holdLoop(false);
+    } else if (ev?.type === "pointerup" && d.touch && performance.now() - d.t < 600) {
+      // a tap: the browser's own click normally follows and opens the card; if it never comes (iPhone), open it here
+      const slot = slotAt(ev.clientX, ev.clientY);
+      if (slot >= 0) tapTimer.current = setTimeout(() => openCard(slot), 350);
     }
     s.dragging = false;
     s.dragStart = null;
@@ -509,7 +547,9 @@ export default function RingGallery({ overlapTop = true }) {
         const yawRad = (yaw * Math.PI) / 180;
         // pull only the two outer cards in a little, so both show beside their neighbours
         const outer = ww >= 1024 ? clamp01(Math.abs(yaw) / STEP_DEG - 1) * expansion * expansion : 0;
-        const x = -Math.sin(yawRad) * c * (1 - 0.1 * outer);
+        // phones: the neighbours step aside, so they sit next to the front card and never cover it
+        const aside = ww <= 767 ? clamp01((Math.abs(yaw) - 14) / 22) : 0;
+        const x = -Math.sin(yawRad) * c * (1 - 0.1 * outer) * (1 + PHONE_ASIDE * aside * aside * (3 - 2 * aside) * expSq);
         const z = -Math.cos(yawRad) * c;
         const appear = Math.min(1, 2.5 * i);
         const hidden = z * tiltCos >= pers - 70 || (entered && absAngle > 96);
@@ -645,7 +685,7 @@ export default function RingGallery({ overlapTop = true }) {
       <div ref={stageRef} className="rg-stage" style={{ "--rg-text-bg": TEXT_BG, "--rg-text-ink": TEXT_INK }}>
         <div ref={pageRef} className="rg-page" aria-hidden="true" />
 
-        <div ref={frameRef} className="rg-frame">
+        <div ref={frameRef} className="rg-frame" onClick={onRingClick}>
           <div className="rg-scene rg-parallax" data-depth="10" aria-hidden="true" />
 
           <div
@@ -671,7 +711,6 @@ export default function RingGallery({ overlapTop = true }) {
                       onMouseEnter={CAN_HOVER ? () => onCardEnter(slot) : undefined}
                       onMouseLeave={CAN_HOVER ? () => onCardLeave(slot) : undefined}
                       onMouseMove={CAN_HOVER ? (ev) => tiltCard(slot, ev) : undefined}
-                      onClick={(ev) => onCardClick(ev, slot)}
                       draggable={false}
                       onDragStart={(ev) => ev.preventDefault()}
                     >

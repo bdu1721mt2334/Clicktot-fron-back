@@ -243,7 +243,8 @@ html[data-site-theme="light"] .contact-spotlight .spotlight {
 html[data-site-theme="light"] .contact-spotlight .spotlight-header {
   background-color: #e9e6df;
 }
-html[data-site-theme="light"] .contact-spotlight .spotlight-header svg {
+html[data-site-theme="light"] .contact-spotlight .spotlight-header svg,
+html[data-site-theme="light"] .contact-spotlight .spotlight-i {
   fill: #262421;
 }
 
@@ -645,7 +646,8 @@ html[data-site-theme="dark"] .contact-spotlight .spotlight {
 html[data-site-theme="dark"] .contact-spotlight .spotlight-header {
   background-color: #0b0e14;
 }
-html[data-site-theme="dark"] .contact-spotlight .spotlight-header svg {
+html[data-site-theme="dark"] .contact-spotlight .spotlight-header svg,
+html[data-site-theme="dark"] .contact-spotlight .spotlight-i {
   fill: #f1f5f9;
 }
 html[data-site-theme="dark"] .contact-spotlight .i-link-text {

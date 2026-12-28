@@ -231,7 +231,7 @@
 
 /* phones: a more compact footer, so the whole thing fits on one screen under the navbar (needed for the reveal) */
 @media (max-width: 767px) {
-  .ft-top { padding-top: 76px; padding-bottom: 0.75rem; row-gap: 1.6rem; }
+  .ft-top { padding-top: 48px; padding-bottom: 0.75rem; row-gap: 1.6rem; }
   .ft-tag { font-size: 1.062rem; margin-bottom: 0.4rem; }
   .ft-col h4 { margin-bottom: 0.75rem; }
   .ft-col ul { gap: 0.5rem; }
@@ -429,7 +429,7 @@
 
 /* phones: two clean left-aligned columns for services (with centered SERVICES heading), Menu on left + Our Partner on right */
 @media (max-width: 767px) {
-  .ft-top { padding-top: 76px; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; row-gap: 1.75rem; }
+  .ft-top { padding-top: 48px; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; row-gap: 1.75rem; }
   .ft-col.ft-services, .ft-col.ft-services-2 { justify-self: stretch; text-align: left; }
   .ft-col.ft-services:not(.ft-services-2) h4 { width: calc(200% + 1.25rem); text-align: center; }
   .ft-col.ft-services ul { align-items: flex-start; gap: 0.55rem; }

@@ -285,6 +285,7 @@ html[data-perf="low"] .cs-ball:not(:hover, .cs-held, .cs-lit) .cs-face {
     z-index: 1;
     pointer-events: none;
     white-space: nowrap;
+    width: max-content;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;

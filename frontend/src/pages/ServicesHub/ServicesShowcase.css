@@ -644,6 +644,7 @@ html[data-site-theme="light"] .ss-scope {
   animation: none;
 }
 .ss-static .ss-row-pic,
+.ss-static .ss-row.is-flip .ss-row-pic, /* without this, pictures 2 and 4 sat 30px too low, over the "2 / 5" line */
 .ss-static .ss-row-text {
   opacity: 1;
   transform: none;
@@ -764,7 +765,23 @@ html[data-site-theme="light"] .ss-scope {
 
 /* ───────────── phones: no grid, the category rows start right under the card stack ───────────── */
 .ss-phone .ss-rows {
-  margin-top: 12px;
+  margin-top: 0;
+}
+/* phones: even, small gaps between the buttons, the five categories and the box below them */
+.ss-phone.ss-scope {
+  padding-bottom: 0;
+}
+.ss-phone .ss-hero {
+  padding-bottom: 10px;
+}
+.ss-phone .ss-row,
+.ss-phone .ss-row.is-flip {
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 0;
+}
+.ss-phone .ss-eyebrow {
+  margin-bottom: 10px;
 }
 /* the individual services arrive one by one after their picture and heading */
 .ss-phone:not(.ss-static) .ss-list li {
