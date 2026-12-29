@@ -178,6 +178,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
   const [onLightSurface, setOnLightSurface] = useState(false);
   // true while an always-dark section (space hero, About robot reveal, Branches, footer…) sits under the day / dark switch
   const [themeLocked, setThemeLocked] = useState(false);
+  const [fadeColor, setFadeColor] = useState(""); // "r, g, b" of the dark section behind the top bar
   const [overScene, setOverScene] = useState(true); // a full-screen space scene is behind the top bar
 
   useEffect(() => {
@@ -283,6 +284,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
       const shutterLight = shutterEl?.getAttribute("data-shutter-light") === "1";
       let verdict = false;
       let scene = false;
+      let fade = "";
       const marked = document.querySelectorAll("[data-theme-lock]");
       for (let i = 0; i < marked.length; i++) {
         const el = marked[i];
@@ -302,8 +304,10 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
         }
         verdict = el.dataset.themeLock === "dark"; // later in the page = on top = wins
         scene = el.dataset.navBar === "off";
+        fade = el.dataset.navFade || "";
       }
       setOverScene(scene);
+      setFadeColor(fade);
       if (verdict !== last) {
         last = verdict;
         setThemeLocked(verdict);
@@ -336,7 +340,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
 
   const headerRef = useRef(null);
 
-  // Once a page is scrolled, a solid bar sits behind the logo, so page text never runs through it.
+  // Once a page is scrolled, its text fades out before it reaches the logo (index.css, "Page scrolled").
   // It stays away over the space scenes (hero, rocket flight …): those are marked data-nav-bar="off".
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -356,7 +360,17 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
       window.removeEventListener("scroll", onScroll, { capture: true });
     };
   }, [pathname]);
-  const stuck = scrolled && !overScene;
+  // inner pages on computers: the page itself fades (its real background shows); everywhere else: a fade in the
+  // colour of the section behind the top row (data-nav-fade)
+  const byPage = scrolled && !overScene && !fadeColor && pathname.replace(/\/+$/, "") !== "" && typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
+  const stuck = scrolled && !overScene && !byPage;
+  useEffect(() => {
+    if (!byPage) return undefined;
+    const pages = document.querySelectorAll("[data-entry-page]:not([data-entry-page='home'])");
+    const page = pages[pages.length - 1];
+    page?.setAttribute("data-nav-mask", "1");
+    return () => page?.removeAttribute("data-nav-mask");
+  }, [byPage, pathname]);
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) return undefined;
     let t = 0;
@@ -401,6 +415,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
         ref={headerRef}
         data-stuck={stuck ? "1" : undefined}
         data-tone={onLightSurface ? "light" : "dark"}
+        style={fadeColor ? { "--nav-fade": fadeColor } : undefined}
         className="ct-nav fixed top-0 inset-x-0 z-[9150] pointer-events-none pt-4 sm:pt-6"
       >
         <div className="ct-container relative flex items-center justify-between gap-3">

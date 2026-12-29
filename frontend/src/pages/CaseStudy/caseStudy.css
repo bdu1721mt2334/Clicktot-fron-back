@@ -164,6 +164,9 @@
 .cs-iron .hero-section > .wrapper {
   max-width: 1240px;
 }
+@media (min-width: 1024px) {
+  .cs-iron .hero-section > .wrapper { width: min(var(--ct-max), calc(100% - 2 * var(--ct-gutter))); max-width: none; margin-inline: auto; padding-inline: 0; }
+}
 .cs-iron .hero-frame {
   position: relative;
   display: flex;
@@ -713,7 +716,6 @@
 @media (min-width: 1280px) and (max-width: 1599px) {
   /* /case-study: the big front picture */
   .cs-iron .hero-section { padding: 104px 0 22px; }
-  .cs-iron .hero-section > .wrapper { max-width: 1040px; }
   .cs-iron .hero-frame {
     aspect-ratio: 21 / 8.5;
     min-height: 0;

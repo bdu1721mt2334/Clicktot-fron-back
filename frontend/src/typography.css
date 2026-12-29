@@ -161,6 +161,17 @@ html:not([data-perf="low"]) p { text-wrap: pretty; }
   --ct-lead: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   --ct-p: 1rem;
 }
+/* computers: the logo, menu, page text and footer all start at the same small gap from the screen edge
+   (about 60px on a 1920px screen). Change 3.2vw to make that gap smaller or bigger. */
+@media (min-width: 1024px) {
+  :root {
+    --ct-gutter: clamp(24px, 3.2vw, 4rem);
+    --ct-max: 108rem; /* only reached on ultrawide screens: keeps the text lines readable there */
+  }
+}
+
+/* the top bar always reaches the edges, on ultrawide screens too */
+.ct-nav .ct-container.ct-container { width: calc(100% - 2 * var(--ct-gutter)) !important; }
 
 /* the one content container: the navbar and every page line up on the same left / right edges */
 .ct-container {
@@ -200,7 +211,7 @@ html:not([data-perf="low"]) p { text-wrap: pretty; }
 
 /* breadcrumb ("Home / About") starts on the same left edge as the navbar and the page content */
 .ct-crumbs.ct-crumbs {
-  left: max(var(--ct-gutter), calc((100% - var(--ct-max)) / 2));
+  left: var(--ct-gutter);
 }
 
 /* Bigger field labels */

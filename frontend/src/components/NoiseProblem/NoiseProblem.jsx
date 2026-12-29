@@ -180,7 +180,7 @@ export default function NoiseProblem({ scrollRef }) {
   }, [scrollRef, reduced]);
 
   return (
-    <section ref={secRef} className="nz" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" data-text-fade="off" aria-label="Lost in the noise">
+    <section ref={secRef} className="nz" data-nav-surface="dark" data-theme-lock="dark" data-nav-fade="0, 0, 0" data-theme-scope="home" data-text-fade="off" aria-label="Lost in the noise">
       <div className="nz-stage">
         <div className="ct-container">
           <Reveal>

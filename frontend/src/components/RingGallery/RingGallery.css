@@ -41,7 +41,7 @@
   left: 0;
   right: 0;
   z-index: 30;
-  padding: 104px 44px 22px; /* top padding clears the fixed navbar */
+  padding: 104px var(--ct-gutter) 22px; /* top padding clears the fixed navbar */
   pointer-events: none;
 }
 /* "Our Services" label above the sentence */

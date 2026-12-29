@@ -12,8 +12,8 @@ export default function Testimonials({ base, flightVh = 0 }) {
   return (
     <ScrollOverHero id="c-testimonials" base={base} flightVh={flightVh} holdVh={20} rise={0.15}>
       {/* the board keeps its own design; only the section behind it is white. Same width as the navbar
-          content (max-w-7xl), so its edges line up with the logo on the left and the blue button on the right */}
-      <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.5rem]">
+          content (--ct-max), so its edges line up with the logo on the left and the blue button on the right */}
+      <div className="mx-auto max-w-[var(--ct-max)] overflow-hidden rounded-[1.5rem]">
         <HandwrittenNotes
           eyebrow="CLICKTOTS TECHNOLOGIES"
           title="Real Stories. Real Experiences."

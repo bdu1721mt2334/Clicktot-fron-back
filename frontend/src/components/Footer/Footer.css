@@ -16,7 +16,7 @@
   background: #05070c;
 }
 @media (min-width: 640px) { .ft-wrap { --ft-padx: 24px; } }
-@media (min-width: 1280px) { .ft-wrap { --ft-padx: 32px; } }
+@media (min-width: 1024px) { .ft-wrap { --ft-padx: var(--ct-gutter); } }
 .ft {
   position: fixed;
   left: 0;
@@ -93,7 +93,7 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 5rem);
-  width: min(80rem, calc(100% - 2 * var(--ft-padx)));
+  width: min(var(--ct-max), calc(100% - 2 * var(--ft-padx)));
   margin-inline: auto;
   padding: clamp(26px, 3.8vh, 42px) 0 0;
   will-change: transform, opacity;
@@ -314,7 +314,7 @@
   position: relative; z-index: 3;
   /* same edges as the navbar logo and button; the three lists are spread evenly between them */
   display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: clamp(1.5rem, 3vw, 3.5rem);
-  width: min(80rem, calc(100% - 2 * var(--ft-padx)));
+  width: min(var(--ct-max), calc(100% - 2 * var(--ft-padx)));
   margin: clamp(1.5rem, 3vh, 2.5rem) auto 0;
   padding-top: clamp(1.4rem, 3vh, 2rem);
   border-top: 1px solid rgba(255, 255, 255, 0.18);

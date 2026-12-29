@@ -107,7 +107,7 @@ html[data-site-theme="dark"] .ab {
 .ab .abx-intro { color: var(--ab-body); font-size: clamp(1rem, .5vw + .9rem, 1.2rem); line-height: 1.7; opacity: 0; animation: abk-fadeUp 1s var(--ab-ease) .75s forwards; }
 .ab .abx-hero-cta { opacity: 0; animation: abk-fadeUp 1s var(--ab-ease) 1s forwards; }
 @keyframes abk-fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.ab .abx-photo-tag { position: absolute; z-index: 4; right: clamp(16px, 3vw, 40px); top: 112px; padding: 9px 16px; border-radius: 999px;
+.ab .abx-photo-tag { position: absolute; z-index: 4; right: var(--ct-gutter); top: 112px; padding: 9px 16px; border-radius: 999px;
   background: rgba(255, 255, 255, .85); color: #121110; font-size: .78rem; font-weight: 600; letter-spacing: .03em; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   opacity: 0; animation: abk-fadeUp 1s var(--ab-ease) 1.2s forwards; }
 @media (max-width: 859px) {

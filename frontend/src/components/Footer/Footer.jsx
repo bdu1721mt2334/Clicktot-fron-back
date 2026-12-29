@@ -267,7 +267,7 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
   }, [standalone, flat]);
 
   return (
-    <div ref={wrapRef} data-nav-surface="dark" data-theme-lock="dark" data-theme-scope={standalone ? "inner" : "home"} className={`ft-wrap${standalone ? " ft-standalone" : ""}${flat ? " ft-loc" : ""}`} data-text-fade="off">
+    <div ref={wrapRef} data-nav-surface="dark" data-theme-lock="dark" data-nav-fade="4, 6, 12" data-theme-scope={standalone ? "inner" : "home"} className={`ft-wrap${standalone ? " ft-standalone" : ""}${flat ? " ft-loc" : ""}`} data-text-fade="off">
       <footer ref={rootRef} className="ft" aria-label="Footer">
         {/* ── background: light → Milky Way over the moon ── */}
         <div className="ft-bg" aria-hidden="true">

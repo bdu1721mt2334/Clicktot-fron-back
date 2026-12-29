@@ -895,7 +895,7 @@ export default function BranchesMap() {
   const abs = { position: "absolute", inset: 0 };
 
   return (
-    <div ref={root} id="c-branches" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" data-text-fade="off" aria-label="Our branches" role="region" style={rootStyle}>
+    <div ref={root} id="c-branches" data-nav-surface="dark" data-theme-lock="dark" data-nav-fade="4, 7, 13" data-theme-scope="home" data-text-fade="off" aria-label="Our branches" role="region" style={rootStyle}>
       <div ref={stage} style={stageStyle}>
         <style>{CSS}</style>
         <style>{SPACE_CSS}</style>
@@ -1075,7 +1075,7 @@ export default function BranchesMap() {
         />
 
         {/* title (top-left, arrives with the map; its second line turns over when the network goes global) */}
-        <div ref={title} className="bm-title" style={{ position: "absolute", left: "6vw", right: "6vw", top: "max(9vh, 7rem)", opacity: 0, willChange: "transform, opacity" }}>
+        <div ref={title} className="bm-title" style={{ position: "absolute", left: "var(--ct-gutter)", right: "var(--ct-gutter)", top: "max(9vh, 7rem)", opacity: 0, willChange: "transform, opacity" }}>
           <p className="bm-title-eyebrow" style={{ margin: "0 0 0.75rem", font: `500 0.875rem/1rem ${MONO}`, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(255,255,255,.7)" }}>
             Command center · Where our AI scales brands
           </p>
@@ -1131,7 +1131,7 @@ export default function BranchesMap() {
         </div>
 
         {/* hub list: each name is typed in as its signal arrives (01–06 India & Gulf, 07–09 global) */}
-        <div ref={list} className="bm-list" style={{ position: "absolute", left: "6vw", width: "min(30vw,26.25rem)", opacity: 0, willChange: "opacity", transform: "translateZ(0)" }}>
+        <div ref={list} className="bm-list" style={{ position: "absolute", left: "var(--ct-gutter)", width: "min(30vw,26.25rem)", opacity: 0, willChange: "opacity", transform: "translateZ(0)" }}>
           {STEPS.map(({ hub }, i) => (
             <div key={hub.id} ref={(el) => (rows.current[i] = el)} className={`bm-row${i === INDIA_HUBS.length ? " bm-row-global" : ""}`} style={{ opacity: 0.3 }}>
               <span className="bm-num">{pad2(i + 1)}</span>

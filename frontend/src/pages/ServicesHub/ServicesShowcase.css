@@ -184,7 +184,7 @@ html[data-site-theme="light"] .ss-scope {
   width: 100%;
   /* all 5 cards on one line, so the whole set fits on one screen (13"–16" laptops and up).
      The width cap also keeps a card's height (5:4) inside short laptop viewports. */
-  max-width: min(1280px, calc(100vw - 64px), calc((100vh - 300px) * 4 + 120px));
+  max-width: min(var(--ct-max), 100%, calc((100vh - 300px) * 4 + 120px));
   margin: 0 auto;
   padding: 0 clamp(0px, 1vw, 12px);
   display: grid;

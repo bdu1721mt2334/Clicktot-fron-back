@@ -410,25 +410,30 @@ html[data-site-theme="light"] .ct-crumbs.is-line ol {
 @media (min-width: 1024px) and (max-width: 1279px), (min-width: 1600px) {
   .ct-crumbs.is-line { top: 74px; }
 }
-/* Page scrolled: a solid bar behind the menu button, logo and switch, so page text never shows through the logo */
+/* Page scrolled: no band behind the logo. On computers the page itself fades out just before it reaches the top row
+   (data-nav-mask, set by Navbar.jsx), so the real page background shows there and text never runs through the logo.
+   On the home page, over the footer and on phones a soft fade in that section's own colour does the same job. */
+@property --nav-m { syntax: "<number>"; inherits: false; initial-value: 1; }
+[data-entry-page] { transition: --nav-m 0.3s; }
+[data-entry-page][data-nav-mask="1"] {
+  --nav-m: 0;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--nav-m)) 0, rgba(0, 0, 0, var(--nav-m)) 80px, #000 118px);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, var(--nav-m)) 0, rgba(0, 0, 0, var(--nav-m)) 80px, #000 118px);
+}
+.ct-nav { --nav-fade: 13, 17, 24; }
+.ct-nav[data-tone="light"] { --nav-fade: 233, 230, 223; }
 .ct-nav::before {
   content: "";
   position: absolute;
-  inset: 0 0 -12px;
+  inset: 0 0 -40px;
   z-index: -1;
-  background: #080f1c;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(to bottom, rgb(var(--nav-fade)) 0, rgb(var(--nav-fade)) calc(100% - 42px), rgba(var(--nav-fade), 0.5) calc(100% - 20px), rgba(var(--nav-fade), 0) 100%);
   opacity: 0;
-  transition: opacity 0.25s;
+  transition: opacity 0.3s;
   pointer-events: none;
 }
-.ct-nav[data-tone="light"]::before {
-  background: #f6f3ec;
-  border-bottom-color: rgba(18, 17, 16, 0.12);
-  box-shadow: 0 12px 26px -20px rgba(30, 30, 50, 0.45);
-}
 .ct-nav[data-stuck="1"]::before { opacity: 1; }
+@media (max-width: 1023px) { .ct-nav::before { inset: 0 0 -30px; } }
 
 /* ═══ Big screens (wider than 1600px: Full HD, 2K, 4K, ultrawide) ═══
    The whole design grows with the screen from one number, the root text size: 16px up to 1600px wide, then 1% of the
