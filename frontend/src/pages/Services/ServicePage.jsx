@@ -3,13 +3,13 @@ import { useEffect, useRef, useState } from "react";
 import { phoneView } from "@/components/MobileEntry";
 import { PERF, PHONE_STILL } from "@/lib/perf";
 import { motion } from "motion/react";
-import { Check, Plus } from "lucide-react";
+import { ArrowUpRight, Check, Plus, Route, TrendingUp, Users } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import BlurReveal from "@/components/animations/BlurReveal";
-import { navigate } from "@/lib/router";
+import { navigate, setNavRect } from "@/lib/router";
+import { serviceThumb } from "@/pages/ServicesHub/servicesHubData";
 import SpaceBackdrop from "@/components/SpaceBackdrop/SpaceBackdrop";
 import useSiteTheme from "@/hooks/useSiteTheme";
-import { SERVICES_DATA } from "./servicesData";
 import { storyFor } from "./storyData";
 import RocketStory, { storyScreens } from "./story/RocketStory";
 import HeroImage from "./HeroImage";
@@ -17,18 +17,16 @@ import ToolBox from "./ToolBox";
 import Footer from "@/components/Footer/Footer";
 import { attachTextFade } from "@/hooks/useTextFade";
 
-/* The content of one service page (/service-web-development, /service-seo, /service-design, /service-branding, /service-marketing).
+/* The content of one category page (/service/seo) or one service page (/service/local-seo).
    It lives inside ServiceOverlay (the About-style expand animation).
    Page flow: hero → rocket story (story/RocketStory: the hero flies away, a rocket explains every
-   step in space) → what's included → tools box (ToolBox) → FAQ → CTA → footer.
+   step in space) → a category: its services / a service: approach, suitable for, benefit →
+   what's included → tools box (ToolBox) → FAQ → CTA → footer.
    Text fades in as it scrolls into view (the same fade as the home page).
    Everything here is about the SERVICE – no Projects data or components are used.
-   All text: servicesData.js · tool logos: toolLogos.js */
+   All text: content/<category>.js · tool logos: toolLogos.js */
 
 const EASE = [0.22, 1, 0.36, 1];
-
-// a service name inside a sentence: small letters, but SEO, OTT, UI/UX, WhatsApp and Q-Commerce stay as they are
-const inSentence = (name) => name.split(" ").map((w) => ((w.match(/[A-Z]/g) || []).length > 1 ? w : w.toLowerCase())).join(" ");
 
 const rise = (delay = 0) => ({
   // phones: no waiting for "in view" (that could leave the page blank) – shown at once
@@ -113,79 +111,72 @@ function Tick({ color }) {
   );
 }
 
-/* fallback for a service without a scroll story: the plain step list */
-function FlowList({ service, isDark }) {
-  return (
-    <section className="mt-20 sm:mt-28" aria-labelledby="flow-title">
-      <motion.p
-        {...rise()}
-        className={`text-[13px] uppercase tracking-[0.2em] ${
-          isDark ? "text-white/55" : "text-black/55"
-        }`}
-      >
-        How Clicktots works
-      </motion.p>
-      <motion.h2
-        {...rise(0.05)}
-        id="flow-title"
-        className={`mt-3 max-w-2xl text-2xl sm:text-3xl leading-snug ${
-          isDark ? "text-white" : "text-[#121110]"
-        }`}
-      >
-        Our {inSentence(service.name)} process, step by step
-      </motion.h2>
+const box = (isDark) =>
+  `rounded-3xl border p-6 sm:p-8 transition-colors duration-300 ${
+    isDark
+      ? "border-white/15 bg-[#0c1220]/78 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.85)]"
+      : "border-black/10 bg-white/75 shadow-[0_18px_48px_-28px_rgba(18,17,16,0.16)]"
+  }`;
 
-      <ol className="relative mt-10 m-0 p-0 list-none">
-        <span
-          aria-hidden="true"
-          className="absolute left-[19px] top-2 bottom-2 w-px"
-          style={{
-            background: `linear-gradient(${service.color}, ${
-              isDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.08)"
-            })`,
-          }}
-        />
-        {service.flow.map((step, i) => (
-          <motion.li
-            key={step.title}
-            {...rise(0.04)}
-            className="relative grid grid-cols-[40px_1fr] gap-5 pb-10 last:pb-0 sm:gap-8"
-          >
-            <span
-              className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-[13px] tabular-nums text-[#121110]"
-              style={{ background: service.color }}
-            >
-              {i + 1}
+/* a service: how we work, who it is for and what it brings */
+function HowWeWork({ service, isDark }) {
+  const cards = [
+    { title: "Our approach", text: service.approach, Icon: Route, wide: true },
+    { title: "Suitable for", text: service.suitable, Icon: Users },
+    { title: "Business benefit", text: service.benefit, Icon: TrendingUp },
+  ];
+  return (
+    <section className="relative z-10 grid gap-5 pt-4 sm:gap-8 sm:pt-8 md:grid-cols-2" data-text-fade="off" aria-label={`About ${service.name}`}>
+      {cards.map(({ title, text, Icon, wide }, i) => (
+        <motion.div key={title} {...rise(i * 0.06)} className={`${box(isDark)} ${wide ? "md:col-span-2" : ""}`}>
+          <h2 className={`ct-h3 flex items-center gap-3 ${isDark ? "text-white" : "text-[#121110]"}`}>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-[#121110]" style={{ background: service.color }}>
+              <Icon className="h-5 w-5" strokeWidth={2.2} />
             </span>
-            <div
-              className={`rounded-2xl border p-5 sm:p-6 transition-shadow ${
-                isDark
-                  ? "border-white/15 bg-[#0d1322]/80 shadow-[0_14px_36px_-18px_rgba(0,0,0,0.75)]"
-                  : "border-black/10 bg-white/85 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.2)]"
-              }`}
+            {title}
+          </h2>
+          <p className={`ct-p mt-4 max-w-4xl ${isDark ? "text-white/75" : "text-black/70"}`}>{text}</p>
+        </motion.div>
+      ))}
+    </section>
+  );
+}
+
+/* a category: its services, each with its picture */
+function ServiceCards({ service, isDark }) {
+  const open = (e, path) => {
+    e.preventDefault();
+    setNavRect(e.currentTarget);
+    navigate(path);
+  };
+  return (
+    <section className="relative z-10 pt-4 sm:pt-8" data-text-fade="off" aria-labelledby="cat-services">
+      <h2 id="cat-services" className={`ct-h2 ${isDark ? "text-white" : "text-[#121110]"}`}>
+        Services in {service.crumb}
+      </h2>
+      <ul className={`mt-6 grid list-none gap-4 p-0 sm:mt-8 sm:grid-cols-2 sm:gap-6 ${[4, 7, 8].includes(service.children.length) ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        {service.children.map((s, i) => (
+          <motion.li key={s.slug} {...rise((i % 3) * 0.05)}>
+            <a
+              href={s.path}
+              onClick={(e) => open(e, s.path)}
+              className={`group flex h-full flex-col overflow-hidden rounded-3xl border no-underline transition-[border-color,translate] duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                isDark ? "border-white/15 bg-[#0c1220]/85 text-white" : "border-black/10 bg-white/90 text-[#121110]"
+              } hover:border-[var(--c)]`}
+              style={{ "--c": service.color, outlineColor: service.color }}
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className={`ct-h3 ${isDark ? "text-white" : "text-[#121110]"}`}>
-                  {step.title}
-                </h3>
-                <span className={`text-[13px] tracking-wide ${isDark ? "text-white/50" : "text-black/45"}`}>
-                  {step.time}
+              <img src={serviceThumb(s.slug)} width="480" height="384" alt="" loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+              <span className="flex flex-1 flex-col gap-2 p-5">
+                <span className="flex items-start justify-between gap-3 text-[17px] font-semibold leading-snug">
+                  {s.name}
+                  <ArrowUpRight className="mt-0.5 h-5 w-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
-              </div>
-              <p className={`mt-3 text-sm leading-relaxed ${isDark ? "text-white/75" : "text-black/65"}`}>
-                {step.text}
-              </p>
-              <p className="mt-4 flex items-start gap-2.5 text-xs leading-relaxed">
-                <Tick color={service.color} />
-                <span>
-                  <span className={isDark ? "text-white/50" : "text-black/45"}>You get: </span>
-                  {step.gives}
-                </span>
-              </p>
-            </div>
+                <span className={`text-[14.5px] leading-relaxed ${isDark ? "text-white/70" : "text-black/65"}`}>{s.desc}</span>
+              </span>
+            </a>
           </motion.li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }
@@ -252,8 +243,8 @@ export default function ServicePage({ service, onClose, onNavigate }) {
   if (!service) return null;
   const isPhone = window.matchMedia("(max-width: 639px)").matches;
 
-  // the services listed at the bottom (and "Next") are the ones in this service's own folder
-  const list = service.siblings?.length ? service.siblings : SERVICES_DATA;
+  // the pages listed at the bottom (and "Next"): the services of the same category, or the other categories
+  const list = service.siblings;
   const idx = list.findIndex((s) => s.slug === service.slug);
   const next = list[(idx + 1) % list.length];
   const story = storyFor(service);
@@ -460,14 +451,14 @@ export default function ServicePage({ service, onClose, onNavigate }) {
         </div>
 
         <main className="ct-container relative z-10 pb-24 pt-12 sm:pt-16">
-          {!story && <FlowList service={service} isDark={isDark} />}
+          {service.isCategory ? <ServiceCards service={service} isDark={isDark} /> : <HowWeWork service={service} isDark={isDark} />}
 
           {/* ── what's included (left) + tools box (right) ── */}
           <section
-            className={`${story ? "pt-4 sm:pt-8 relative z-10" : "mt-20 sm:mt-28"} grid items-start gap-8 md:grid-cols-2 md:gap-10`}
+            className={`relative z-10 mt-8 grid items-start gap-8 md:gap-10 ${service.deliverables ? "md:grid-cols-2" : ""}`}
             data-text-fade="off"
           >
-            <motion.div
+            {service.deliverables && <motion.div
               {...fromSide(-1)}
               className={`rounded-3xl border p-6 sm:p-8 transition-colors duration-300 ${
                 isDark
@@ -495,7 +486,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                   </motion.li>
                 ))}
               </ul>
-            </motion.div>
+            </motion.div>}
 
             <motion.div
               {...fromSide(1)}
@@ -572,7 +563,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 isDark ? "text-white" : "text-[#121110]"
               }`}
             >
-              Ready to start your {inSentence(service.name)} project?
+              Ready to start with {service.isCategory ? service.crumb : service.name}?
             </h2>
             <div className="mt-7 flex flex-wrap gap-3">
               <LiquidDyeButton
@@ -583,7 +574,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 onClick={openExpertForm}
               />
               <LiquidDyeButton
-                label={`Next: ${next.name}`}
+                label={`Next: ${next.short || next.name}`}
                 size="md"
                 buttonHeight={44}
                 arrow="→"
@@ -591,7 +582,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
               />
             </div>
 
-            <nav aria-label={service.hubCategory ? `${service.hubCategory.name} services` : "All services"} className="mt-8 flex flex-wrap gap-2">
+            <nav aria-label={service.isCategory ? "All service categories" : `${service.hubCategory.name} services`} className="mt-8 flex flex-wrap gap-2">
               {list.map((s) => (
                 <button
                   key={s.slug}
@@ -606,7 +597,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                         : "border-black/20 text-black/75 hover:border-[#0a84ff] hover:text-[#0a84ff]"
                   }`}
                 >
-                  {s.name}
+                  {service.isCategory ? s.short : s.name}
                 </button>
               ))}
             </nav>

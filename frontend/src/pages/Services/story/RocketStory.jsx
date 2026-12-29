@@ -880,7 +880,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
               tabIndex={done ? 0 : -1}
             />
             <LiquidDyeButton
-              label="See what's included"
+              label={service.isCategory ? "See the services" : "See what's included"}
               size={compactBtns ? "sm" : "md"}
               buttonWidth={compactBtns ? 168 : 210}
               buttonHeight={compactBtns ? 38 : 44}

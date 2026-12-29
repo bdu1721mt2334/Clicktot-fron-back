@@ -68,36 +68,129 @@ if (!parsed.success) {
 export const env = parsed.data;
 export const isProd = env.NODE_ENV === 'production';
 
-// The 21 individual services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of them
-// are shown in the home page service orbit, chosen in the admin panel (Website page).
-export const SITE_SERVICES = {
-  'seo': 'Search Engine Optimization (SEO)',
-  'online-reputation-management': 'Online Reputation Management',
-  'performance-marketing': 'Performance Marketing',
-  'whatsapp-marketing': 'WhatsApp Marketing',
-  'email-marketing': 'Email Marketing',
-  'social-media-marketing': 'Social Media Marketing',
-  'content-marketing': 'Content Marketing',
-  'influencer-marketing': 'Influencer Marketing',
-  'ott-marketing': 'OTT Marketing',
-  'q-commerce-marketing': 'Q-Commerce Marketing',
-  'logo-design': 'Logo Design',
-  'graphic-design': 'Graphic Design',
-  'ui-ux-design': 'UI/UX Design',
-  'packaging-design': 'Packaging Design',
-  'business-card-design': 'Business Card Design',
-  'brochure-design': 'Brochure Design',
-  'corporate-identity-branding': 'Corporate Identity & Branding',
-  'website-development': 'Website Development',
-  'ecommerce-website-development': 'E-commerce Website Development',
-  'web-application-development': 'Web Application Development',
-  'app-development': 'App Development',
+// The 11 service categories and their 72 services (frontend: src/pages/ServicesHub/servicesHubData.js). Up to 10 of
+// them are shown in the home page service orbit, chosen in the admin panel (Website page).
+export const SITE_SERVICE_GROUPS = [
+  { id: 'seo', title: 'Search Engine Optimization (SEO)', services: {
+    'website-seo-audit': 'Website SEO Audit',
+    'on-page-seo': 'On-Page SEO',
+    'technical-seo': 'Technical SEO',
+    'local-seo': 'Local SEO',
+    'ecommerce-seo': 'E-commerce SEO',
+    'link-building': 'Link Building',
+  } },
+  { id: 'ai-search-visibility', title: 'Artificial Intelligence (AI) Search Visibility', services: {
+    'generative-engine-optimization': 'Generative Engine Optimization (GEO)',
+    'answer-engine-optimization': 'Answer Engine Optimization (AEO)',
+    'voice-search-optimization': 'Voice Search Optimization',
+    'ai-brand-visibility-report': 'AI Brand Visibility Report',
+  } },
+  { id: 'paid-advertising', title: 'Paid Advertising', services: {
+    'google-search-ads': 'Google Search Ads',
+    'facebook-instagram-ads': 'Facebook and Instagram Ads',
+    'linkedin-ads': 'LinkedIn Ads',
+    'youtube-ads': 'YouTube Ads',
+    'streaming-app-ads': 'Streaming App Ads',
+    'display-remarketing-ads': 'Display and Remarketing Ads',
+    'lead-generation': 'Lead Generation Campaigns',
+  } },
+  { id: 'social-media-content-marketing', title: 'Social Media & Content Marketing', services: {
+    'social-media-management': 'Social Media Management',
+    'reels-short-videos': 'Reels and Short Videos',
+    'website-blog-content-writing': 'Website and Blog Content Writing',
+    'tamil-regional-content': 'Tamil and Regional Language Content',
+    'influencer-celebrity-marketing': 'Influencer and Celebrity Marketing',
+    'email-marketing': 'Email Marketing',
+    'personal-branding': 'Personal Branding',
+  } },
+  { id: 'branding-creative-design', title: 'Branding & Creative Design', services: {
+    'brand-strategy': 'Brand Strategy',
+    'logo-brand-identity': 'Logo and Brand Identity',
+    'rebranding': 'Rebranding',
+    'creative-campaigns': 'Creative Campaigns',
+    'graphic-design': 'Graphic Design',
+    'video-production': 'Video Production',
+    'animation-motion-graphics': 'Animation and Motion Graphics',
+    'product-photography': 'Product Photography',
+  } },
+  { id: 'website-app-development', title: 'Website & App Development', services: {
+    'business-websites': 'Business Websites',
+    'ecommerce-websites': 'E-commerce Websites',
+    'landing-pages': 'Landing Pages',
+    'website-redesign': 'Website Redesign',
+    'ui-ux-design': 'UI/UX Design',
+    'mobile-apps': 'Mobile Apps',
+    'custom-web-applications': 'Custom Web Applications',
+    '3d-ar-vr-experiences': '3D, AR and VR Experiences',
+    'website-maintenance': 'Website Maintenance, Speed and Security',
+  } },
+  { id: 'ai-solutions-automation', title: 'AI Solutions & Automation', services: {
+    'ai-consulting': 'AI Consulting for Business',
+    'ai-chatbots': 'AI Chatbots',
+    'ai-calling-agents': 'AI Calling Agents',
+    'ai-agents': 'AI Agents',
+    'whatsapp-automation': 'WhatsApp Automation',
+    'marketing-automation': 'Marketing Automation',
+    'crm-setup': 'CRM Setup',
+    'business-tool-integration': 'Business Tool Integration',
+  } },
+  { id: 'predictive-proactive-growth', title: 'Predictive & Proactive Growth', services: {
+    'sales-lead-forecasting': 'Sales and Lead Forecasting',
+    'predictive-lead-scoring': 'Predictive Lead Scoring',
+    'customer-drop-off-prediction': 'Customer Drop-off Prediction',
+    'product-demand-prediction': 'Product Demand Prediction',
+    'campaign-monitoring': 'Proactive Campaign Monitoring',
+    'website-health-monitoring': 'Proactive Website Health Monitoring',
+  } },
+  { id: 'data-analytics-consulting', title: 'Data, Analytics & Consulting', services: {
+    'website-analytics-setup': 'Website Analytics Setup',
+    'live-business-dashboards': 'Live Business Dashboards',
+    'campaign-roi-reports': 'Campaign and ROI Reports',
+    'conversion-rate-optimization': 'Conversion Rate Optimization (CRO)',
+    'customer-insights': 'Customer Insights',
+    'market-competitor-research': 'Market and Competitor Research',
+    'growth-strategy-consulting': 'Growth Strategy and Consulting',
+  } },
+  { id: 'pr-reputation', title: 'Public Relations (PR) & Reputation', services: {
+    'online-pr-news-coverage': 'Online PR and News Coverage',
+    'online-reputation-management': 'Online Reputation Management (ORM)',
+    'social-listening': 'Social Listening',
+    'crisis-management': 'Crisis Management',
+    'event-promotion': 'Event Promotion',
+  } },
+  { id: 'ecommerce-marketplace-growth', title: 'E-commerce & Marketplace Growth', services: {
+    'amazon-flipkart-marketing': 'Amazon and Flipkart Marketing',
+    'product-listings-catalog': 'Product Listings and Catalog Management',
+    'social-selling': 'Social Selling',
+    'customer-retention-loyalty': 'Customer Retention and Loyalty',
+    'affiliate-marketing': 'Affiliate Marketing',
+  } },
+];
+export const SITE_SERVICES = Object.fromEntries(SITE_SERVICE_GROUPS.flatMap((g) => [[g.id, g.title], ...Object.entries(g.services)]));
+// names saved before 29 Dec 2026 → the service that replaced them
+export const OLD_SERVICE_SLUGS = {
+  'performance-marketing': 'paid-advertising',
+  'whatsapp-marketing': 'whatsapp-automation',
+  'social-media-marketing': 'social-media-management',
+  'content-marketing': 'website-blog-content-writing',
+  'influencer-marketing': 'influencer-celebrity-marketing',
+  'ott-marketing': 'streaming-app-ads',
+  'q-commerce-marketing': 'ecommerce-marketplace-growth',
+  'logo-design': 'logo-brand-identity',
+  'corporate-identity-branding': 'logo-brand-identity',
+  'business-card-design': 'graphic-design',
+  'brochure-design': 'graphic-design',
+  'packaging-design': 'graphic-design',
+  'website-development': 'business-websites',
+  'ecommerce-website-development': 'ecommerce-websites',
+  'web-application-development': 'custom-web-applications',
+  'app-development': 'mobile-apps',
 };
 export const HOME_SERVICES_MAX = 10;
 // shown until the admin saves a choice (the website has the same list)
 export const DEFAULT_HOME_SERVICES = [
-  'seo', 'performance-marketing', 'social-media-marketing', 'website-development', 'content-marketing',
-  'ecommerce-website-development', 'app-development', 'ui-ux-design', 'logo-design', 'whatsapp-marketing',
+  'seo', 'paid-advertising', 'social-media-management', 'business-websites', 'website-blog-content-writing',
+  'ecommerce-websites', 'mobile-apps', 'ui-ux-design', 'logo-brand-identity', 'whatsapp-automation',
 ];
 export const ROLES = ['super_admin', 'hr', 'sales'];
 export const ENQUIRY_STATUSES = ['new', 'contacted', 'qualified', 'won', 'lost', 'spam'];

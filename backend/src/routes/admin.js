@@ -4,7 +4,7 @@ import { z } from 'zod';
 import multer from 'multer';
 import { Enquiry, Application, AdminUser, EmailLog, AuditLog, SiteSettings, Job, JobImage } from '../models/index.js';
 import { JOB_THEMES, MAX_JOB_IMAGE, imageType, tidyJobImages } from '../services/jobs.js';
-import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, SITE_SERVICES, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
+import { ENQUIRY_STATUSES, APPLICATION_STATUSES, ROLES, SITE_SERVICES, SITE_SERVICE_GROUPS, OLD_SERVICE_SLUGS, HOME_SERVICES_MAX, DEFAULT_HOME_SERVICES } from '../config/env.js';
 import { firebaseAuth } from '../config/firebase.js';
 import { requireAuth, requirePerm, requireRole, can } from '../middleware/auth.js';
 import { idParam, text } from '../middleware/validate.js';
@@ -260,11 +260,15 @@ const sa = requireRole('super_admin');
 
 // ---- Website controls: which services (max 10) the home page orbit shows (Super Admin only) ----
 const catalog = () => ({
-  services: Object.entries(SITE_SERVICES).map(([id, title]) => ({ id, title })),
+  // each category, then its own services
+  services: SITE_SERVICE_GROUPS.flatMap((g) => [
+    { id: g.id, title: `${g.title} (category page)`, group: g.title },
+    ...Object.entries(g.services).map(([id, title]) => ({ id, title, group: g.title })),
+  ]),
   maxHomeServices: HOME_SERVICES_MAX,
 });
-// a list saved earlier may still name a service that was removed from the website since
-const liveServices = (s) => (s?.homeServices || []).filter((id) => SITE_SERVICES[id]);
+// a list saved earlier may still use an old service name: show the service that replaced it
+const liveServices = (s) => [...new Set((s?.homeServices || []).map((id) => (SITE_SERVICES[id] ? id : OLD_SERVICE_SLUGS[id])))].filter((id) => SITE_SERVICES[id]);
 const settingsOut = (s) => ({
   homeServices: liveServices(s).length ? liveServices(s) : DEFAULT_HOME_SERVICES,
   updatedAt: s?.updatedAt, updatedBy: s?.updatedBy,

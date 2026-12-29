@@ -11,10 +11,9 @@ import { startScroll, scrollToTarget, jumpTo } from "@/lib/scroll";
 import PageLoading from "@/components/PageLoading/PageLoading";
 import { budgetPhone, whenHeroQuiet } from "@/lib/heroIdle";
 import { PHONE_STILL } from "@/lib/perf";
-import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
+import { usePathname, useLocation, getQuery, navigate } from "@/lib/router";
 import { SHOW_CASE_STUDY } from "@/lib/siteFlags";
-import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
-import { findHubCategory } from "@/pages/ServicesHub/servicesHubData";
+import { resolveServiceUrl, servicePathFor } from "@/pages/Services/serviceRoutes";
 import { scrollPageToTop } from "@/lib/pageScroll";
 
 const REST_H_KEY = "ct-home-rest-h";
@@ -229,7 +228,6 @@ function HomePage() {
   const showRest = restReady && (homeSide || restShown.current);
   if (showRest) restShown.current = true;
   useLocation(); // re-render on ?query changes too (/service?category=…)
-  const hubCatState = useNavState("hubCat"); // the open folder kept in history state (the URL stays /service)
   const svcUrl = resolveServiceUrl(pathname);
   const service = svcUrl?.kind === "service" ? svcUrl.service : null;
   // old / alias service URLs (/services, /services/<x>, /service-seo, /SEO, /Marketing …) → the new address
@@ -245,32 +243,29 @@ function HomePage() {
   const hubRoute = svcUrl?.kind === "hub";
   const clientsOpen = route?.id === "clients";
   const contactOpen = route?.id === "contact";
-  // which folder is open: it is in the path now (/service/marketing); older ?category= links are redirected
-  const hubCat = hubRoute ? svcUrl.category || hubCatState || null : null;
+  // older ?category= links: the category has its own page now
   const legacyCat = hubRoute ? getQuery("category") : null;
   useEffect(() => {
-    if (legacyCat) navigate(findHubCategory(legacyCat)?.path || "/service", { replace: true });
+    if (legacyCat) navigate(servicePathFor(legacyCat), { replace: true });
   }, [legacyCat]);
 
   // A service opened from the services page opens ON TOP of it: the services page stays open underneath,
-  // so closing the service (Esc / back) lands on the same open folder.
+  // so closing the service (Esc / back) lands on the same place there.
   const hubKeep = useRef(false);
   const hubWasOpen = useRef(false);
-  const lastHubCat = useRef(null);
-  if (hubRoute) lastHubCat.current = hubCat;
   if (service && hubWasOpen.current) hubKeep.current = true;
-  // a service page closing back onto its (still open) services folder shrinks away instead of waiting
+  // a service page closing back onto the (still open) services page shrinks away instead of waiting
   const serviceBackToHub = !service && hubKeep.current;
   if (!service) hubKeep.current = false;
   const hubOpen = hubRoute || (!!service && hubKeep.current);
   hubWasOpen.current = hubOpen;
 
   const closeOverlay = useCallback(() => navigate("/"), []);
-  // closing a service opened from a folder goes back to that same folder
-  // (when the folder is the entry right below, step back to it so history does not grow a loop)
+  // closing a service opened from the services page goes back there
+  // (when that page is the entry right below, step back to it so history does not grow a loop)
   const closeService = useCallback(() => {
     if (hubKeep.current && window.history.state?.ctFromHub) window.history.back();
-    else if (hubKeep.current) navigate(findHubCategory(lastHubCat.current)?.path || "/service");
+    else if (hubKeep.current) navigate("/service");
     else navigate("/");
   }, []);
   const serviceMounted = useEverOpen(!!service);
@@ -364,7 +359,7 @@ function HomePage() {
     else if (!route && !svcUrl && !/^\/(about)?$/i.test(pathname)) navigate("/", { replace: true });
   }, [route, svcUrl, pathname]);
 
-  // sibling / next service: replaces the entry, keeping its "opened from the folder" mark
+  // sibling / next service: replaces the entry, keeping its "opened from the services page" mark
   const openService = useCallback(
     (path) => navigate(path, { replace: true, state: window.history.state?.ctFromHub ? { ctFromHub: true } : null }),
     []
@@ -423,7 +418,7 @@ function HomePage() {
       setRestReady(true);
       navigate("/about", { shutter: true }); // from the navbar: the page pops out of the clicked tab
     } else if (id === "services") {
-      // "Services" (navbar, footer, breadcrumbs) opens the services page with all three folders
+      // "Services" (navbar, footer, breadcrumbs) opens the services page with all categories
       navigate("/service", { shutter: true });
     } else if (ROUTE_BY_ID[id]) navigate(`/${ROUTE_BY_ID[id].base}`, { shutter: true });
   }, []);
@@ -506,7 +501,6 @@ function HomePage() {
         <Suspense fallback={<PageLoading />}>
           <ServicesHubOverlay
             open={hubOpen}
-            slug={hubRoute ? hubCat : lastHubCat.current}
             covered={!!service}
             onClose={closeOverlay}
           />

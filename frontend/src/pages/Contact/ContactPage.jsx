@@ -4,7 +4,7 @@ import { notifyPromise } from "@/lib/notify";
 import { MobileWords } from "@/components/MobileEntry";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { CONTACT } from "@/components/Footer/Footer";
-import { NAV_SERVICE_GROUPS } from "@/pages/ServicesHub/servicesHubData";
+import { HUB_CATEGORIES } from "@/pages/ServicesHub/servicesHubData";
 import { sendLead } from "@/lib/sendLead";
 import { warmTurnstile } from "@/lib/turnstile";
 import "./contact.css";
@@ -141,7 +141,7 @@ export default function ContactPage() {
             Destination
             <select name="service" defaultValue="" data-lenis-prevent>
               <option value="">Not sure yet</option>
-              {NAV_SERVICE_GROUPS.map((g) => (
+              {HUB_CATEGORIES.map((g) => (
                 <optgroup key={g.slug} label={g.name}>
                   {g.services.map((s) => <option key={s.name}>{s.name}</option>)}
                 </optgroup>

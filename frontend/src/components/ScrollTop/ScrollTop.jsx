@@ -12,9 +12,9 @@ const SHOW_AFTER = 0.02; // progress (0–1) after which the button appears
 
 const isHome = () => (window.location.pathname.replace(/\/+$/, "") || "/") === "/";
 
-// an individual service page (/service/<folder>/<service>). The folder page can stay open underneath it, and its
+// a category or service page (/service/<slug>). The services page can stay open underneath it, and its
 // sideways strip must not keep driving the button while the service page is the one being scrolled.
-const onServicePage = () => /^\/service\/[^/]+\/[^/]+/i.test(window.location.pathname);
+const onServicePage = () => /^\/service\/[^/]+/i.test(window.location.pathname);
 
 export default function ScrollTop() {
   const pathname = usePathname();

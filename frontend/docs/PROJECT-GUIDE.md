@@ -19,8 +19,8 @@ npm run build:astronaut  # only after replacing scripts/assets/astronaut.fbx
 | 01 | Hero: lunar Earthrise, "Growth starts with an Intelligent Click" | `src/pages/Earthrise/Earthrise.jsx` | `hero` object at the top of the file |
 | 02 | About: robotic hand, "Human × AI", caption, "Inside our AI engine" | `src/pages/About/AboutReveal.jsx` | `CAPTION_WORDS`, `ABOUT_CTA` (top of file) |
 | **Act II** · The AI growth engine | | | |
-| 05 | Services: 360° ring with light sweep → "The autonomous growth stack" sentence | `src/components/RingGallery/RingGallery.jsx` | Ring cards: `src/pages/Services/servicesData.js` → `SERVICE_CARDS`. Header text: `src/components/RingGallery/orbit/Orbit.jsx` → `HEADER`. Sentence: `SENTENCE` in `RingGallery.jsx` |
-| 05b | Service inner pages (open from the ring) | `src/pages/Services/ServiceOverlay.jsx` | `src/pages/Services/servicesData.js` → `SERVICES` |
+| 05 | Services: 360° ring with light sweep → "The autonomous growth stack" sentence | `src/components/RingGallery/RingGallery.jsx` | Ring cards: chosen in the admin panel (Website page); default list in `src/lib/siteSettings.js` |
+| 05b | Service inner pages (open from the ring) | `src/pages/Services/ServiceOverlay.jsx` | `src/pages/Services/content/<category>.js` |
 | 05c | Service-page rocket story (launch → staging → Moon → hatch opens → astronaut). Moon "air" (horizon glow, drifting dust, floating motes, touchdown dust billow): `story/moonAtmosphere.js` | `src/pages/Services/story/RocketStory.jsx` (timing) + `scene3d.js` (3D) | Shuttle look: `story/shuttleModel.js`. Astronaut: `public/models/astronaut-v2.glb` (built by `npm run build:astronaut`) |
 | 06 | Clients: "Brands connected to our growth network" | `src/components/ClientShowcase/ClientShowcase.jsx` | `CLIENTS` + caption in the same file |
 | **Act III** · Human impact & scale | | | |
@@ -63,7 +63,7 @@ src/
   App.jsx                 page composition + section order (acts marked)
   pages/                  one folder per page-level section
     Branches/             BranchesMap.jsx (motion) + branchesData.js (content)
-    Services/             servicesData.js (all service content) + inner pages
+    Services/             content/ (all service text) + inner pages
     …
   components/             reusable sections and UI
     RingGallery/          Services ring
@@ -163,3 +163,15 @@ Hero photo: `public/case-study/hero-office.webp`. Grid pictures are Unsplash URL
 All buttons share one style: flat brand blue `#0074FF` (the exact blue of "Click" in the logo, `--ct-blue-btn` in
 `index.css`), white bold label, 8px corners, no liquid glass. The rule lives at the end of `src/theme.css`
 ("ONE BUTTON STYLE"); add a new button class to that list, or just use `ct-btn ct-btn-primary`.
+
+## Services (29 Dec 2026): 11 categories, 72 services
+
+| What to change | File |
+|---|---|
+| Category and service names, short text, pictures | `src/pages/ServicesHub/servicesHubData.js` |
+| Long text, 5 phases, FAQ and tools of a category and its services | `src/pages/Services/content/<category>.js` |
+| The /service page (5 cards → loop of 11 → one section per category) | `src/pages/ServicesHub/ServicesShowcase.jsx` |
+| Pictures | `public/services/categories` (cards), `art` and `pages` (top of a page), `steps` (phases), `thumbs` (small, 480 × 384) |
+
+- Every category and service has its own page: `/service/<slug>`. Old addresses are listed in `OLD_SERVICE_SLUGS` and open the new page.
+- A new service must be added in `servicesHubData.js`, in its category's content file, and in `backend/src/config/env.js` (`SITE_SERVICE_GROUPS`, used by the admin panel).

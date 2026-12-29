@@ -1,6 +1,6 @@
 // Purpose: /service – the services page (ServicesShowcase): headline + "Take free audit" / "Explore" on the left with the
-//   five service cards stacked on the right; scrolling flies the cards down into a 3 + 2 grid, and below that each
-//   category has its own row listing its individual services. Below it: the "talk to us" banner.
+//   five category cards stacked on the right; scrolling flies them into a turning loop of all 11 categories, and
+//   below that each category has its own row with its individual services. Below it: the "talk to us" banner.
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import useSiteTheme from "@/hooks/useSiteTheme";
 import ServicesShowcase from "./ServicesShowcase";
@@ -8,14 +8,13 @@ import "./servicesHub.css";
 
 const talk = () => window.dispatchEvent(new Event("clicktots:talk"));
 
-export default function ServicesHub({ category = null }) {
+export default function ServicesHub() {
   const [theme] = useSiteTheme();
   const isLight = theme === "light";
 
   return (
     <div className="sh-page hs-page" data-site-theme={isLight ? "light" : "dark"}>
-      {/* a shared /service/<category> link lands on that category's stage */}
-      <ServicesShowcase category={category} />
+      <ServicesShowcase />
 
       {/* ── Bottom CTA Banner ── */}
       <section className="sh-cta-banner" aria-label="Start a project">

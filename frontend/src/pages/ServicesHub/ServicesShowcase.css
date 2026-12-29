@@ -10,7 +10,7 @@
 .ss-scope {
   --ss-bg: #0d1118;
   --ss-ink: #eef4f6;
-  --ss-mute: rgba(238, 244, 246, 0.52);
+  --ss-mute: rgba(238, 244, 246, 0.68);
   --ss-line: rgba(238, 244, 246, 0.14);
   --ss-hover: rgba(238, 244, 246, 0.06);
   --ss-frame: #1b222d;
@@ -28,7 +28,7 @@
 html[data-site-theme="light"] .ss-scope {
   --ss-bg: #e9e6df;
   --ss-ink: #121110;
-  --ss-mute: rgba(18, 17, 16, 0.5);
+  --ss-mute: rgba(18, 17, 16, 0.64);
   --ss-line: rgba(18, 17, 16, 0.14);
   --ss-hover: rgba(18, 17, 16, 0.05);
   --ss-frame: #f7f5f0;
@@ -84,24 +84,6 @@ html[data-site-theme="light"] .ss-scope {
   }
 }
 
-.ss-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 clamp(14px, 2.2vh, 22px);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ss-mute);
-}
-.ss-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #007aff;
-}
 .ss-h2,
 .ss-h2b,
 .ss-h3 {
@@ -130,9 +112,6 @@ html[data-site-theme="light"] .ss-scope {
 }
 .ss-hero .ss-lede + .ss-ctas {
   margin-top: clamp(22px, 4vh, 40px);
-}
-.ss-hero .shc-pill {
-  margin-bottom: clamp(14px, 2.4vh, 22px);
 }
 .ss-hero .shc-trust {
   margin-top: clamp(18px, 3vh, 30px);
@@ -178,49 +157,11 @@ html[data-site-theme="light"] .ss-scope {
   line-height: 1.08;
 }
 
-.ss-grid {
-  position: relative;
-  z-index: 1;
+/* where the loop of 11 cards turns (its height is set by the script) */
+.ss-loop {
   width: 100%;
-  /* all 5 cards on one line, so the whole set fits on one screen (13"–16" laptops and up).
-     The width cap also keeps a card's height (5:4) inside short laptop viewports. */
-  max-width: min(var(--ct-max), 100%, calc((100vh - 300px) * 4 + 120px));
-  margin: 0 auto;
-  padding: 0 clamp(0px, 1vw, 12px);
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  column-gap: clamp(14px, 1.6vw, 26px);
-  row-gap: clamp(24px, 3.4vw, 48px);
+  height: 420px;
 }
-.ss-slot-wrap {
-  grid-column: auto;
-  min-width: 0;
-}
-/* the slot a flying card lands in – bigger than the hero's cards */
-.ss-slot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-}
-.ss-note {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 18px;
-  padding: 0 6px;
-  transition: none;
-}
-.ss-note b {
-  font-size: clamp(15px, 1.25vw, 19px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--ss-ink);
-}
-.ss-note small {
-  font-size: 13px;
-  color: var(--ss-mute);
-}
-
 /* the flying layer: covers the whole section, never blocks the page itself */
 .ss-fly {
   position: absolute;
@@ -241,10 +182,7 @@ html[data-site-theme="light"] .ss-scope {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* the intro reuses the page's own pill / buttons / trusted-by row */
-.ss-hero .shc-pill {
-  margin-bottom: clamp(14px, 2.4vh, 22px);
-}
+/* the intro reuses the page's own buttons / trusted-by row */
 .ss-hero .ss-ctas {
   gap: 14px;
 }
@@ -264,11 +202,11 @@ html[data-site-theme="light"] .ss-scope {
 .ss-svc {
   position: relative;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  padding: clamp(12px, 1.6vh, 16px) 12px clamp(12px, 1.6vh, 16px) 16px;
-  border-radius: 14px;
+  gap: 16px;
+  padding: clamp(12px, 1.6vh, 16px) 12px clamp(12px, 1.6vh, 16px) 20px;
+  border-radius: 16px;
   border: 1px solid var(--ss-line);
   background: var(--ss-hover);
   color: inherit;
@@ -280,14 +218,6 @@ html[data-site-theme="light"] .ss-scope {
     border-color 0.25s,
     transform 0.35s var(--ss-ease),
     box-shadow 0.35s var(--ss-ease);
-}
-.ss-svc-n {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--ss-mute);
-  font-variant-numeric: tabular-nums;
-  transition: color 0.25s;
 }
 .ss-svc-txt {
   display: flex;
@@ -350,10 +280,6 @@ html[data-site-theme="light"] .ss-scope {
   background: color-mix(in srgb, var(--ss-accent) 10%, transparent);
   transform: translateY(-2px);
   box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ss-accent) 70%, transparent);
-}
-.ss-svc:hover .ss-svc-n,
-.ss-svc:focus-visible .ss-svc-n {
-  color: var(--ss-accent);
 }
 .ss-svc:hover .ss-svc-cta,
 .ss-svc:focus-visible .ss-svc-cta {
@@ -436,16 +362,6 @@ html[data-site-theme="light"] .ss-scope {
   opacity: var(--dim, 0);
   pointer-events: none;
 }
-.ss-no {
-  position: absolute;
-  top: 20px;
-  right: 22px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #fff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
-}
 .ss-pill {
   position: absolute;
   left: 20px;
@@ -480,7 +396,7 @@ html[data-site-theme="light"] .ss-scope {
   position: relative;
   z-index: 2;
   width: 100%;
-  max-width: 1080px;
+  max-width: 1200px;
   margin: clamp(64px, 10vh, 120px) auto 0;
   padding: 0 clamp(0px, 1vw, 12px);
 }
@@ -527,10 +443,6 @@ html[data-site-theme="light"] .ss-scope {
   object-fit: cover;
   border-radius: 24px;
   user-select: none;
-}
-.ss-row-frame .ss-no {
-  top: 26px;
-  right: 28px;
 }
 .ss-row-frame .ss-pill {
   left: 26px;
@@ -582,17 +494,6 @@ html[data-site-theme="light"] .ss-scope {
   .ss-hero .shc-trust {
     display: none;
   }
-  /* 2 per row, the last one centred */
-  .ss-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .ss-slot-wrap,
-  .ss-slot-wrap:nth-child(4) {
-    grid-column: span 2;
-  }
-  .ss-slot-wrap:nth-child(5) {
-    grid-column: 2 / span 2;
-  }
   .ss-row,
   .ss-row.is-flip {
     grid-template-columns: minmax(0, 1fr);
@@ -611,26 +512,10 @@ html[data-site-theme="light"] .ss-scope {
     padding: 7px 13px 7px 11px;
     font-size: 12.5px;
   }
-  .ss-no {
-    top: 14px;
-    right: 16px;
-  }
   .ss-svc-txt small {
     display: block;
   }
 }
-@media (max-width: 560px) {
-  .ss-grid {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 420px;
-  }
-  .ss-slot-wrap,
-  .ss-slot-wrap:nth-child(4),
-  .ss-slot-wrap:nth-child(5) {
-    grid-column: 1;
-  }
-}
-
 /* ───────────── reduced motion: a plain grid of links, no flying ───────────── */
 .ss-static {
   padding-bottom: 20px;
@@ -650,16 +535,6 @@ html[data-site-theme="light"] .ss-scope {
   transform: none;
   transition: none;
 }
-.ss-static-card {
-  position: relative;
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-.ss-static .ss-note {
-  opacity: 1 !important;
-}
-
 /* animated page: the row's picture is the grid card, which flies in – the frame here is only its landing spot */
 .ss-live .ss-row-frame {
   visibility: hidden;
@@ -669,37 +544,6 @@ html[data-site-theme="light"] .ss-scope {
   transform: none !important;
   transition: none !important;
 }
-/* the faint ghost a card leaves in the grid once it has flown down to its row */
-.ss-slot {
-  box-sizing: border-box;
-  position: relative;
-  border-radius: 28px;
-  overflow: hidden;
-  opacity: var(--gone, 0);
-  border: 2px dashed var(--ss-line);
-  background: var(--ss-hover);
-  transition: opacity 0.45s ease;
-  cursor: pointer;
-}
-.ss-slot img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.16;
-  filter: grayscale(1);
-}
-.ss-ghost-no {
-  position: absolute;
-  top: 20px;
-  right: 22px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--ss-mute);
-}
-
 /* service rows: a near-solid, blurred backing so the page's background lines never run through the text */
 .ss-scope {
   --ss-row-bg: rgba(13, 18, 27, 0.86);
@@ -744,26 +588,18 @@ html[data-site-theme="light"] .ss-scope {
 .ss-live .ss-row-frame img {
   border-radius: 0;
 }
-.ss-live .ss-row-frame .ss-no {
-  top: 20px;
-  right: 22px;
-}
 .ss-live .ss-row-frame .ss-pill {
   left: 20px;
   bottom: 20px;
 }
 @media (max-width: 900px) {
-  .ss-live .ss-row-frame .ss-no {
-    top: 14px;
-    right: 16px;
-  }
   .ss-live .ss-row-frame .ss-pill {
     left: 14px;
     bottom: 14px;
   }
 }
 
-/* ───────────── phones: no grid, the category rows start right under the card stack ───────────── */
+/* ───────────── phones ───────────── */
 .ss-phone .ss-rows {
   margin-top: 0;
 }
@@ -780,9 +616,6 @@ html[data-site-theme="light"] .ss-scope {
   padding: 18px 0;
   border-top: 0;
 }
-.ss-phone .ss-eyebrow {
-  margin-bottom: 10px;
-}
 /* the individual services arrive one by one after their picture and heading */
 .ss-phone:not(.ss-static) .ss-list li {
   opacity: 0;
@@ -798,3 +631,90 @@ html[data-site-theme="light"] .ss-scope {
 .ss-phone .ss-list li:nth-child(3) { transition-delay: 0.45s; }
 .ss-phone .ss-list li:nth-child(4) { transition-delay: 0.55s; }
 .ss-phone .ss-list li:nth-child(n + 5) { transition-delay: 0.65s; }
+
+.ss-row-frame {
+  color: inherit;
+  text-decoration: none;
+}
+.ss-row-frame:focus-visible,
+.ss-more:focus-visible,
+.ss-swipe-card:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 3px;
+}
+/* the category's one-line promise, under its name */
+.ss-headline {
+  margin: 14px 0 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--ss-ink);
+}
+.ss-headline + .ss-lede {
+  margin-top: 10px;
+}
+.ss-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 4px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ss-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ss-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.ss-more svg {
+  transition: transform 0.3s var(--ss-ease);
+}
+.ss-more:hover svg {
+  transform: translate(3px, -3px);
+}
+
+/* phones / reduced motion: the 11 cards in a row to swipe */
+.ss-swipe {
+  display: flex;
+  gap: 14px;
+  margin-inline: calc(-1 * var(--sh-padx));
+  padding: 4px var(--sh-padx) 26px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--sh-padx);
+  scrollbar-width: none;
+}
+.ss-swipe::-webkit-scrollbar {
+  display: none;
+}
+.ss-swipe-card {
+  flex: 0 0 min(64%, 270px);
+  aspect-ratio: 4 / 5;
+  scroll-snap-align: start;
+  color: inherit;
+  text-decoration: none;
+}
+.ss-swipe .ss-frame {
+  box-shadow: none;
+}
+.ss-static .ss-row-frame {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.ss-static .ss-row-frame img {
+  border-radius: 0;
+}
+.ss-static .ss-explore-head {
+  padding: 26px 0 22px;
+  gap: 14px;
+}
+.ss-phone .ss-row-frame {
+  width: 100%;
+}
+.ss-phone .ss-svc {
+  gap: 12px;
+  padding-left: 16px;
+}

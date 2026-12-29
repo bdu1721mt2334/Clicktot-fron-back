@@ -62,3 +62,18 @@ export const CLIENTS = [
 export const clientLogo = (client, dark = false) => `/clients/page/${client.slug}${dark && client.dark ? "-dark" : ""}.webp`;
 /** The logo for the black ball: plain white, or the badge in its own colours. */
 export const clientMark = (client) => `/clients/page/${client.slug}${client.keep ? "" : "-mark"}.webp`;
+
+/** <img onError={retryLogo}>: a logo whose download failed (weak network, site just updated) is asked for again,
+ *  up to 4 times, instead of leaving an empty box until the visitor refreshes the page. */
+export function retryLogo(e) {
+  const img = e.currentTarget;
+  const src = (img.getAttribute("src") || "").split("?")[0];
+  const [last, count] = (img.dataset.retry || "").split("|");
+  const n = last === src ? Number(count) + 1 : 1;
+  if (!src || n > 4) return;
+  img.dataset.retry = `${src}|${n}`;
+  setTimeout(() => {
+    // (day / night may have changed the picture in the meantime)
+    if (img.isConnected && (img.getAttribute("src") || "").split("?")[0] === src) img.src = `${src}?r=${n}`;
+  }, 700 * n);
+}

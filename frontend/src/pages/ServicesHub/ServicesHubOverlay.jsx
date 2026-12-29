@@ -1,9 +1,7 @@
-// Purpose: The /service overlay – /service shows the three folders, /service/<folder> (e.g. /service/marketing) opens one.
-//   Opens and closes with the same shutter bars as Blog / Career / Case Study. Inside: ServicesHub.
-//   Back / forward restore the open folder; a shared /service/marketing link opens straight into it.
-//   When a service card is clicked the service page opens ON TOP of this one (`covered`), so going back
-//   from the service page lands on the same open folder.
-import { useCallback, useRef } from "react";
+// Purpose: The /service overlay: the services page with all 11 categories (ServicesHub). Opens and closes like Blog /
+//   Career. A category's or a service's own page opens ON TOP of this one (`covered`), so closing it lands back here
+//   at the same place.
+import { useRef } from "react";
 import { createPortal } from "react-dom";
 import PageReveal from "@/components/PageReveal/PageReveal";
 import { Z_BASE, Z_OPENING, Z_LEAVING } from "@/lib/pageReveal";
@@ -15,51 +13,23 @@ import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME } from "@/components/PageCrumbs/PageCrumbs";
 import useSiteTheme from "@/hooks/useSiteTheme";
 import ServicesHub from "./ServicesHub";
-import { findHubCategory } from "./servicesHubData";
 
 const BAR_COUNT = 5;
 
-function HubContent({ category, covered, onClose, closeCategory }) {
+function HubContent({ onClose }) {
   const scrollRef = useRef(null);
   const contentRef = useRef(null);
-  const active = useRef(true);
   const [theme] = useSiteTheme();
   const isDark = theme === "dark";
-
   useOverlayScroll(scrollRef, contentRef);
-
-  // the hero's frame loop rests while a folder is open or a service page covers this one
-  active.current = !covered && !category;
-
-
-
-  // opening a folder does not change the URL (/service): the folder is kept in this history entry's state,
-  // so the browser's back button closes it again and closing a service opened from it returns here
-  const openCategory = useCallback(
-    (cat) => {
-      // the history entry itself remembers it was opened from the folders page (not a ref that can go stale)
-      navigate(cat.path, { state: { ctFolderFromHub: true } }); // /service/marketing
-    },
-    []
-  );
 
   return (
     <div className={`absolute inset-0 transition-colors duration-300 ${isDark ? "text-white" : "text-[#121110]"}`}>
       <PageBackground theme={theme} scrollRef={scrollRef} />
       <div ref={scrollRef} data-entry-page="service" data-lenis-prevent className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain">
-        {/* inside an open folder the page has been scrolled down to the folders, so the path is pinned under
-            the navbar there (Home / Services / Digital Marketing); on the folders page it scrolls with the page */}
-        <PageCrumbs
-          pinned={false}
-          items={[HOME, { label: "Services" }]}
-        />
+        <PageCrumbs items={[HOME, { label: "Services" }]} />
         <div ref={contentRef}>
-          <ServicesHub
-            scrollRef={scrollRef}
-            category={category}
-            onOpenCategory={openCategory}
-            active={active}
-          />
+          <ServicesHub />
           <Footer standalone onHome={onClose} onNavigate={(path) => navigate(path)} />
         </div>
       </div>
@@ -67,25 +37,11 @@ function HubContent({ category, covered, onClose, closeCategory }) {
   );
 }
 
-export default function ServicesHubOverlay({ open, slug, covered = false, onClose }) {
-  const category = findHubCategory(slug);
+export default function ServicesHubOverlay({ open, covered = false, onClose }) {
   const coveredRef = useRef(covered);
   coveredRef.current = covered;
-  const catRef = useRef(category);
-  catRef.current = category;
-
-  // Only step back in history when THIS entry was opened from the folders page, so the previous entry is
-  // really /service. Reached any other way (breadcrumb from a service page, shared link) it goes forward to
-  // /service – before, a stale flag made history.back() land on the service page we had just left.
-  const closeCategory = useCallback(() => {
-    if (window.history.state?.ctFolderFromHub) window.history.back();
-    else navigate("/service", { state: { hubCat: null } });
-  }, []);
-
   const { contentOn, mounted, stage, handleBarDone } = useShutterStage(open, BAR_COUNT, () => {
-    if (coveredRef.current) return; // Esc belongs to the service page on top
-    if (catRef.current) closeCategory();
-    else onClose();
+    if (!coveredRef.current) onClose(); // (covered: Esc belongs to the service page on top)
   });
 
   if (typeof document === "undefined" || !mounted) return null;
@@ -103,12 +59,7 @@ export default function ServicesHubOverlay({ open, slug, covered = false, onClos
       <PageReveal stage={stage} onDone={handleBarDone}>
         {contentOn && (
           <div className="absolute inset-0" style={{ pointerEvents: covered ? "none" : "auto" }}>
-            <HubContent
-              category={category}
-              covered={covered}
-              onClose={onClose}
-              closeCategory={closeCategory}
-            />
+            <HubContent onClose={onClose} />
           </div>
         )}
       </PageReveal>

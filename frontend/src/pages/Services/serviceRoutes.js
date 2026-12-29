@@ -1,100 +1,78 @@
 // Purpose: Service URLs in one place.
-//   /service                         → the services page (three folders)
-//   /service/<folder>                → the services page with that folder open (e.g. /service/marketing)
-//   /service/<folder>/<service>      → one service's own page (e.g. /service/marketing/seo) (all share the same detail component)
-//   Old addresses (/services, /services/<x>, /service-seo, /SEO, /Marketing …) are mapped here so App can
-//   redirect them to the new ones with history.replaceState – shared links and search results keep working.
-import { SERVICES_DATA } from "./servicesData";
-import { HUB_CATEGORIES, findHubService, findHubCategory } from "@/pages/ServicesHub/servicesHubData";
+//   /service           → the services page (all 11 categories)
+//   /service/<slug>    → the page of one category (/service/seo) or of one service (/service/local-seo)
+//   Old addresses (/services, /services/<x>, /service/marketing/seo, /service/logo-design, /SEO …) are mapped here so
+//   App can redirect them to the new ones with history.replaceState – shared links and search results keep working.
+import { HUB_CATEGORIES, findHubPage, findHubService, findHubCategory } from "@/pages/ServicesHub/servicesHubData";
 
 const clean = (p) => (String(p || "").split("?")[0].replace(/\/+$/, "") || "/").toLowerCase();
-const pad2 = (n) => String(n);
 
-// the old five service pages → the individual service that now stands for each of them
-const LEGACY_PAGE_TO_SERVICE = {
-  webdevelopment: "website-development",
-  seo: "seo",
-  design: "ui-ux-design",
-  branding: "corporate-identity-branding",
-  marketing: "performance-marketing",
+// the very old addresses without /service/
+const OLD_PATHS = {
+  "/service-web-development": "website-app-development",
+  "/webdevelopment": "website-app-development",
+  "/web-development": "website-app-development",
+  "/websites": "website-app-development",
+  "/service-seo": "seo",
+  "/seo": "seo",
+  "/seo-services": "seo",
+  "/service-design": "ui-ux-design",
+  "/design": "ui-ux-design",
+  "/webdesign": "ui-ux-design",
+  "/web-design": "ui-ux-design",
+  "/service-branding": "branding-creative-design",
+  "/branding": "branding-creative-design",
+  "/brand": "branding-creative-design",
+  "/service-marketing": "paid-advertising",
+  "/marketing": "paid-advertising",
+  "/digital-marketing": "social-media-content-marketing",
 };
-// short names people may type or that older links used
-const SERVICE_ALIASES = { "google-ads": "performance-marketing", ppc: "performance-marketing", ecommerce: "ecommerce-website-development", ott: "ott-marketing", "q-commerce": "q-commerce-marketing", "quick-commerce-marketing": "q-commerce-marketing" };
 
 const cache = new Map();
-/** The page data for one individual service: its own name / description / picture / URL, with the full page
- *  content (story, FAQ, tools, colour) borrowed from the existing service page it belongs to. */
-export function serviceDetail(hubService) {
-  if (!hubService) return null;
-  if (cache.has(hubService.slug)) return cache.get(hubService.slug);
-  const base = SERVICES_DATA.find((b) => b.slug === hubService.page) || SERVICES_DATA[0];
-  const cat = HUB_CATEGORIES.find((c) => c.slug === hubService.category);
-  const i = cat ? cat.services.findIndex((s) => s.slug === hubService.slug) : 0;
+/** The page data of a category or a service. Its text (content/<category>.js) is added by the service page itself
+ *  (serviceOwn.js), so that text stays out of the code every visitor downloads first. */
+export function serviceDetail(page) {
+  if (!page) return null;
+  if (cache.has(page.slug)) return cache.get(page.slug);
+  const own = findHubCategory(page.slug); // the page of a category itself
+  const cat = own || findHubCategory(page.category);
   const detail = {
-    ...base,
-    slug: hubService.slug, // unique per service (keys, ids, scroll reset)
-    contentSlug: base.slug, // the story / content set it uses
-    name: hubService.name,
-    crumb: hubService.crumb || hubService.name,
-    tagline: hubService.desc,
-    image: hubService.image,
-    focus: hubService.focus,
-    path: hubService.path,
-    n: pad2(i + 1),
-    hubCategory: cat ? { slug: cat.slug, name: cat.name, path: cat.path, color: cat.color } : null,
-    siblings: cat ? cat.services : [],
+    slug: page.slug,
+    name: page.name,
+    sub: page.sub,
+    crumb: own ? own.short : page.name,
+    image: page.image,
+    color: cat.color,
+    path: page.path,
+    isCategory: !!own,
+    children: own ? own.services : [], // the services listed on a category page
+    hubCategory: { slug: cat.slug, name: cat.name, short: cat.short, path: cat.path },
+    siblings: own ? HUB_CATEGORIES : cat.services,
   };
-  // its own text (serviceContent.js) is added by the service page itself (serviceOwn.js), so that text
-  // stays out of the code every visitor downloads first
-  cache.set(hubService.slug, detail);
+  cache.set(page.slug, detail);
   return detail;
 }
 
 /**
  * What lives at this URL:
- *   { kind: "service", service }            – an individual service page
- *   { kind: "hub" }                          – the services page
- *   { kind: "redirect", to }                 – an old / alias URL; replace it with `to`
- *   null                                     – not a service URL
+ *   { kind: "service", service }   – a category's or a service's own page
+ *   { kind: "hub" }                – the services page
+ *   { kind: "redirect", to }       – an old / alias URL; replace it with `to`
+ *   null                           – not a service URL
  */
 export function resolveServiceUrl(pathname) {
   const p = clean(pathname);
-
-  if (p === "/service") return { kind: "hub", category: null };
-  // /service/<folder>/<service> – legacy two-segment URL; redirect to /service/<service>
-  let m = p.match(/^\/service\/([^/]+)\/([^/]+)$/);
-  if (m) {
-    const svc = findHubService(m[2]);
-    if (svc) return { kind: "redirect", to: svc.path };
-    const cat = findHubCategory(m[1]);
-    return { kind: "redirect", to: cat ? cat.path : "/service" };
-  }
-  // /service/<x> – an individual service (/service/graphic-design), an alias, or a discipline
-  m = p.match(/^\/service\/([^/]+)$/);
-  if (m) {
-    const svc = findHubService(m[1]);
-    if (svc) return { kind: "service", service: serviceDetail(svc) };
-    if (SERVICE_ALIASES[m[1]]) return { kind: "redirect", to: servicePathFor(SERVICE_ALIASES[m[1]]) };
-    const cat = findHubCategory(m[1]);
-    if (cat) return m[1] === cat.urlSlug ? { kind: "hub", category: cat.slug } : { kind: "redirect", to: cat.path };
-    return { kind: "redirect", to: "/service" };
-  }
-
-  // ── old addresses ──
+  if (p === "/service") return { kind: "hub" };
   if (p === "/services") return { kind: "redirect", to: "/service" };
-  m = p.match(/^\/services\/([^/]+)$/);
+  const m = p.match(/^\/services?\/([^/]+)(?:\/([^/]+))?$/);
   if (m) {
-    const legacyCat = m[1] === "development" ? "web-development" : m[1];
-    const legacyHub = findHubCategory(legacyCat);
-    if (legacyHub) return { kind: "redirect", to: legacyHub.path };
-    const legacySvc = findHubService(m[1]);
-    if (legacySvc) return { kind: "redirect", to: legacySvc.path };
+    const exact = !m[2] && p.startsWith("/service/") ? findHubPage(m[1]) : null;
+    if (exact) return { kind: "service", service: serviceDetail(exact) };
+    return { kind: "redirect", to: servicePathFor(m[2] || m[1]) };
   }
-  if (p === "/digital-marketing") return { kind: "redirect", to: findHubCategory("digital-marketing").path };
-  const old = SERVICES_DATA.find((s) => clean(s.path) === p || s.aliases.some((a) => clean(a) === p));
-  if (old) return { kind: "redirect", to: servicePathFor(LEGACY_PAGE_TO_SERVICE[old.slug]) };
+  if (OLD_PATHS[p]) return { kind: "redirect", to: servicePathFor(OLD_PATHS[p]) };
   return null;
 }
 
-/** The individual service a home-page ring card opens (each card names its service slug). */
+/** The address of a category or service (also for an old name). */
 export const servicePathFor = (slug) => findHubService(slug)?.path || "/service";

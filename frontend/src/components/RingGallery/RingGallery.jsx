@@ -5,7 +5,6 @@ import { createPortal } from "react-dom";
 import { onFrame, scrollRect, wakeLoop, keepLoopAlive } from "@/lib/scroll";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate } from "@/lib/router";
-import { serviceByCategory, CATEGORY_SERVICE } from "@/pages/Services/servicesData";
 import { servicePathFor } from "@/pages/Services/serviceRoutes";
 import { useSiteSettings, DEFAULT_HOME_SERVICES } from "@/lib/siteSettings";
 import { findHubService } from "@/pages/ServicesHub/servicesHubData";
@@ -45,20 +44,21 @@ const TEXT_BG = "#E9E6DF";
 const TEXT_INK = "#121110";
 
 const SERVICES = {
-  Websites: { color: "#E5A93C", n: "1" },
-  SEO: { color: "#2DD4BF", n: "2" },
-  Design: { color: "#60A5FA", n: "3" },
-  Branding: { color: "#E08263", n: "4" },
-  Marketing: { color: "#FB923C", n: "5" },
+  // page = the category / service its word in the sentence opens
+  Websites: { name: "Web Development", color: "#E5A93C", page: "website-app-development" },
+  SEO: { name: "SEO", color: "#2DD4BF", page: "seo" },
+  Design: { name: "Design", color: "#60A5FA", page: "graphic-design" },
+  Branding: { name: "Branding", color: "#E08263", page: "branding-creative-design" },
+  Marketing: { name: "Digital Marketing", color: "#FB923C", page: "paid-advertising" },
 };
 
 // which word of the sentence each service belongs to (hub category → ring category)
 const RING_CATEGORY = {
-  "predictive-seo-aeo": () => "SEO",
-  "predictive-ppc": () => "Marketing",
-  "content-engine": () => "Marketing",
-  "ai-websites": () => "Websites",
-  "brand-systems": (slug) => (slug === "ui-ux-design" || slug === "graphic-design" ? "Design" : "Branding"),
+  seo: () => "SEO",
+  "ai-search-visibility": () => "SEO",
+  "website-app-development": (slug) => (slug === "ui-ux-design" ? "Design" : "Websites"),
+  "ai-solutions-automation": () => "Websites",
+  "branding-creative-design": (slug) => (/brand/.test(slug) ? "Branding" : "Design"),
 };
 
 const EYEBROW = "The autonomous growth stack";
@@ -93,8 +93,8 @@ export default function RingGallery({ overlapTop = true }) {
     () =>
       Array.from({ length: COUNT }, (_, i) => {
         const s = SHOWN[i % SHOWN.length];
-        const cat = RING_CATEGORY[s.category] ? RING_CATEGORY[s.category](s.slug) : "Marketing";
-        const page = serviceByCategory(cat);
+        const cat = RING_CATEGORY[s.category || s.slug]?.(s.slug) || "Marketing";
+        const page = SERVICES[cat];
         return {
           title: page.name, // the group it belongs to
           n: i + 1,
@@ -131,8 +131,8 @@ export default function RingGallery({ overlapTop = true }) {
   const PREVIEWS = useMemo(() => {
     const out = {};
     for (const cat of Object.keys(SERVICES)) {
-      const svc = findHubService(CATEGORY_SERVICE[cat]);
-      out[cat] = { image: svc.image, name: svc.name, color: SERVICES[cat].color, text: svc.desc };
+      const svc = findHubService(SERVICES[cat].page);
+      out[cat] = { image: svc.image, name: svc.name, color: SERVICES[cat].color, text: svc.desc || svc.headline };
     }
     return out;
   }, []);
@@ -769,11 +769,11 @@ export default function RingGallery({ overlapTop = true }) {
                 );
               }
               const svc = SERVICES[w.cat];
-              const page = serviceByCategory(w.cat);
+              const page = SERVICES[w.cat];
               return (
                 <span key={i}>
                   <a
-                    href={servicePathFor(CATEGORY_SERVICE[w.cat])}
+                    href={servicePathFor(SERVICES[w.cat].page)}
                     className={`rg-choice${active === w.cat ? " rg-active" : ""}`}
                     style={{ "--world": svc.color, "--on": "#0A0E11" }}
                     onMouseEnter={CAN_HOVER ? () => setFocus(w.cat) : undefined}
@@ -787,7 +787,7 @@ export default function RingGallery({ overlapTop = true }) {
                       const pvw = PREVIEWS[w.cat];
                       setFocus(null);
                       if (page)
-                        navigate(servicePathFor(CATEGORY_SERVICE[w.cat]), {
+                        navigate(servicePathFor(SERVICES[w.cat].page), {
                           rect: ev.currentTarget.getBoundingClientRect(),
                           image: pvw ? pvw.image : null,
                           imageRect: mr && mr.width > 0 ? mr : null,

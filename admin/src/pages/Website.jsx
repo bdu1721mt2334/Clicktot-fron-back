@@ -7,6 +7,10 @@ import { Btn, ErrorNote, Spinner, fmt } from '../components/ui.jsx';
 // Choose which services (up to `max`) appear in the home page service orbit.
 function Pick({ items, chosen, setChosen, max }) {
   const full = chosen.length >= max;
+  const [find, setFind] = useState('');
+  const q = find.trim().toLowerCase();
+  const shown = items.filter((it) => !q || `${it.title} ${it.group}`.toLowerCase().includes(q));
+  const groups = [...new Set(shown.map((it) => it.group || ''))];
   const toggle = (id) => setChosen(chosen.includes(id) ? chosen.filter((x) => x !== id) : full ? chosen : [...chosen, id]);
   return (
     <section className="card space-y-4">
@@ -16,10 +20,15 @@ function Pick({ items, chosen, setChosen, max }) {
       </div>
       <p className="text-[15px] text-mute">Pick up to {max} of your services for the home page service orbit (The Autonomous Growth Stack). Each card opens that service's page. They show in the order you tick them.</p>
       <div className="flex flex-wrap gap-2">
+        <input type="search" className="input max-w-sm" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a service" aria-label="Find a service" />
         <button type="button" className="btn-ghost" disabled={!chosen.length} onClick={() => setChosen(chosen.slice(0, 1))}>Clear (keep first)</button>
       </div>
+      {!shown.length && <p className="text-[15px] text-mute">No service with that name.</p>}
+      {groups.map((g) => (
+      <div key={g} className="space-y-2">
+      {g && <h3 className="pt-2 text-[15px] font-semibold">{g}</h3>}
       <ul className="grid gap-2 sm:grid-cols-2">
-        {items.map((it) => {
+        {shown.filter((it) => (it.group || '') === g).map((it) => {
           const pos = chosen.indexOf(it.id);
           const on = pos >= 0;
           const locked = (!on && full) || (on && chosen.length === 1);
@@ -34,6 +43,8 @@ function Pick({ items, chosen, setChosen, max }) {
           );
         })}
       </ul>
+      </div>
+      ))}
       {full && <p className="text-sm text-mute">That's {max}: untick one to choose another.</p>}
     </section>
   );

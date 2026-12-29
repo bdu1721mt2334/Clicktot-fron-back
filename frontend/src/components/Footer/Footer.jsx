@@ -4,7 +4,7 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { FaFacebook, FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from "react-icons/fa6";
 import { onFrame, scrollRect } from "@/lib/scroll";
 import { navigate, setNavRect } from "@/lib/router";
-import { HUB_SERVICES } from "@/pages/ServicesHub/servicesHubData";
+import { HUB_CATEGORIES } from "@/pages/ServicesHub/servicesHubData";
 import { useNear } from "@/hooks/useNear";
 import "./Footer.css";
 
@@ -73,7 +73,7 @@ export const CONTACT = {
   ],
 };
 
-const PER_COL = Math.ceil(HUB_SERVICES.length / 3);
+const PER_COL = Math.ceil(HUB_CATEGORIES.length / 3);
 
 // drifting lime sparks (fixed values: no randomness, so it renders the same every time)
 const SPARKS = Array.from({ length: 24 }, (_, i) => ({
@@ -324,12 +324,12 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
 
           </div>
 
-          {/* Services in three equal columns */}
+          {/* the service categories in three equal columns */}
           {[0, 1, 2].map((col) => (
             <nav key={col} className={`ft-col ft-services${col ? " ft-services-2" : ""}${col === 2 ? " ft-services-3" : ""}`} aria-label={col ? "More services" : "Services"}>
               {col ? <h4 className="ft-svc-spacer" aria-hidden="true">&nbsp;</h4> : <h4>Services</h4>}
               <ul>
-                {HUB_SERVICES.slice(col * PER_COL, (col + 1) * PER_COL).map((s) => (
+                {HUB_CATEGORIES.slice(col * PER_COL, (col + 1) * PER_COL).map((s) => (
                   <li key={s.slug}>
                     <a
                       href={s.path}

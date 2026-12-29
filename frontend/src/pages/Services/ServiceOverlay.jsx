@@ -1,11 +1,11 @@
 import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Implement the ServiceOverlay pages module, keeping this responsibility separate for maintainability.
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { use, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import { setScrollLocked } from "@/lib/scroll";
-import { withOwnContent } from "./serviceOwn";
+import { hasText, loadText, withOwnContent } from "./serviceOwn";
 import PageCrumbs, { HOME } from "@/components/PageCrumbs/PageCrumbs";
 import { getOrigin, getNavIntent, navigate } from "@/lib/router";
 import { useOverlayScroll } from "@/hooks/useOverlayScroll";
@@ -37,8 +37,23 @@ function insetFromRect(r) {
 }
 
 export default function ServiceOverlay({ service: rawService, onClose, onNavigate, backToHub = false }) {
-  // the service's own text (headline, phases…) is added here, so it downloads with this page only
-  const service = withOwnContent(rawService);
+  // the text of a category (headline, phases…) downloads when one of its pages opens. From one service page to
+  // another, the page on screen stays until the next one's text is here.
+  const [, textReady] = useState(0);
+  const onScreen = useRef(null);
+  let service = null;
+  if (rawService && hasText(rawService)) service = withOwnContent(rawService);
+  else if (rawService && onScreen.current) service = onScreen.current;
+  else if (rawService) use(loadText(rawService)); // first page: App shows its loading screen meanwhile
+  onScreen.current = service;
+  useEffect(() => {
+    if (!rawService || hasText(rawService)) return undefined;
+    let on = true;
+    loadText(rawService).then(() => on && textReady((n) => n + 1), () => {});
+    return () => {
+      on = false;
+    };
+  }, [rawService]);
   const open = !!service;
   const [settled, setSettled] = useState(false);
   const scrollRef = useRef(null);
@@ -144,9 +159,14 @@ export default function ServiceOverlay({ service: rawService, onClose, onNavigat
   const grow = !PHONE_STILL && !!rect && !fromNav;
 
   const toServices = { label: "Services", onClick: () => navigate("/service") };
-  // a service with its own headline shows a short path (Home / Services): its name is on the picture
-  // every service page: Home / Services / <service name> (the last one is this page)
-  const crumbs = [HOME, toServices, { label: current?.crumb || current?.name || "" }];
+  // Home / Services / <category> / <service> (the last one is this page)
+  const cat = current && !current.isCategory ? current.hubCategory : null;
+  const crumbs = [
+    HOME,
+    toServices,
+    ...(cat ? [{ label: cat.short, onClick: () => navigate(cat.path) }] : []),
+    { label: current?.crumb || current?.name || "" },
+  ];
 
   return (
     <>

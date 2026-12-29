@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1];
 export const SIDE_NAV_ITEMS = [
   { id: "home", label: "Home", hint: "Back to launch" },
   { id: "about", label: "About", hint: "Inside our AI engine" },
-  { id: "services", label: "Services", hint: "5 mission paths", hasSub: true },
+  { id: "services", label: "Services", hint: "11 categories, 72 services", hasSub: true },
   { id: "clients", label: "Clients", hint: "Brands that trust us" },
   ...(SHOW_CASE_STUDY ? [{ id: "casestudy", label: "Case Study", hint: "Results, in detail" }] : []), // hidden for now (lib/siteFlags.js)
   { id: "blogs", label: "Blogs", hint: "Insights and ideas" },
@@ -114,7 +114,7 @@ export function SideNav({
 
   if (typeof document === "undefined") return null;
 
-  const title = level === "services" ? "Services" : activeCat?.name || "Services";
+  const title = level === "services" ? "Services" : activeCat?.short || "Services";
 
   // A closing backdrop must not receive the first swipe on the new page.
   if (PHONE_STILL && !open) return null;
@@ -285,7 +285,7 @@ export function SideNav({
                         <button
                           type="button"
                           data-warm="hub" className="sn-link sn-link--all"
-                          onClick={(e) => onOpenPath?.("/service", e.currentTarget, { state: { hubCat: "all" } })}
+                          onClick={(e) => onOpenPath?.("/service", e.currentTarget)}
                         >
                           <span className="sn-label">
                             <span className="sn-label-main">View all services</span>
@@ -318,7 +318,7 @@ export function SideNav({
                           >
                             <span className="sn-label">
                               <span className="sn-label-main">{svc.name}</span>
-                              {svc.desc && <span className="sn-label-hint">{svc.desc}</span>}
+                              {svc.sub && <span className="sn-label-hint">{svc.sub}</span>}
                             </span>
                             <span className="sn-arrow" aria-hidden="true">
                               <ArrowUpRight size={18} />
@@ -329,11 +329,11 @@ export function SideNav({
                       <motion.li custom={activeCat.services.length - 2} variants={rowVariants} initial="hidden" animate="show">
                         <button
                           type="button"
-                          data-warm="hub" className="sn-link sn-link--all"
-                          onClick={(e) => onOpenPath?.("/service", e.currentTarget, { state: { hubCat: activeCat.slug } })}
+                          data-warm="service" className="sn-link sn-link--all"
+                          onClick={(e) => onOpenPath?.(activeCat.path, e.currentTarget)}
                         >
                           <span className="sn-label">
-                            <span className="sn-label-main">Explore all {activeCat.name}</span>
+                            <span className="sn-label-main">About {activeCat.short}</span>
                           </span>
                           <span className="sn-arrow" aria-hidden="true">
                             <ArrowUpRight size={18} />

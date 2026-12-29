@@ -6,7 +6,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { getOrigin, getOriginImage } from "@/lib/router";
-import { SERVICE_CARDS } from "./servicesData";
 import "./heroImage.css";
 import ShuttleIcon from "./story/ShuttleIcon";
 
@@ -40,8 +39,7 @@ export default function HeroImage({ service }) {
 
   // decided once, when the page opens: the clicked picture (if any) or the service's own picture
   const [origin] = useState(() => getOriginImage());
-  const fallback = SERVICE_CARDS.find((c) => c.category === service.category);
-  const src = origin?.src || service.image || fallback?.image;
+  const src = origin?.src || service.image;
   // which part of the picture stays in view when the frame crops it (`focus` in servicesHubData.js)
   const position = service.focus || "50% 50%";
   const [mobile] = useState(phoneView);
@@ -160,7 +158,7 @@ export default function HeroImage({ service }) {
           animate={landed ? { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE, delay: flying ? 0.05 : 1.1 } } : {}}
           className="hi-tag"
         >
-          <span>{service.name}</span>
+          <span>{service.crumb}</span>
         </motion.div>
 
         <motion.div

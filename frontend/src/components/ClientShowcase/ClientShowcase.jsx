@@ -4,7 +4,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { onFrame, scrollRect } from "@/lib/scroll";
 import { Pointer } from "lucide-react";
 import { uiScale } from "@/lib/uiScale";
-import { CLIENTS, clientLogo, clientMark } from "@/lib/clients";
+import { CLIENTS, clientLogo, clientMark, retryLogo } from "@/lib/clients";
 import ClientBackground from "./ClientBackground";
 import "./ClientShowcase.css";
 
@@ -459,8 +459,8 @@ export default function ClientShowcase() {
             >
               <div className="cs-face">
                 <span className="cs-logo-box">
-                  <img className="cs-logo cs-logo-white" src={clientMark(c)} alt="" draggable={false} loading="lazy" decoding="async" />
-                  <img className="cs-logo cs-logo-color" src={clientLogo(c)} alt="" draggable={false} loading="lazy" decoding="async" />
+                  <img className="cs-logo cs-logo-white" src={clientMark(c)} onError={retryLogo} alt="" draggable={false} loading="lazy" decoding="async" />
+                  <img className="cs-logo cs-logo-color" src={clientLogo(c)} onError={retryLogo} alt="" draggable={false} loading="lazy" decoding="async" />
                 </span>
                 <span className="cs-light" />
               </div>

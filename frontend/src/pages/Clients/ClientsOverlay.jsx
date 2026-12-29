@@ -12,7 +12,7 @@ import PageBackground from "@/components/PageBackground/PageBackground";
 import PageCrumbs, { HOME, CRUMB, goTab } from "@/components/PageCrumbs/PageCrumbs";
 import Footer from "@/components/Footer/Footer";
 import { navigate, setNavRect } from "@/lib/router";
-import { CLIENTS, clientLogo } from "@/lib/clients";
+import { CLIENTS, clientLogo, retryLogo } from "@/lib/clients";
 import "./clients.css";
 
 const TOUCH = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
@@ -51,11 +51,11 @@ function ClientCard({ client, dark, on, onOpen, onClose }) {
         }}
         onBlur={onClose}
       >
-        <span className="cl-logo"><img src={src} width={client.w} height={client.h} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+        <span className="cl-logo"><img src={src} onError={retryLogo} width={client.w} height={client.h} alt="" loading="lazy" decoding="async" draggable={false} /></span>
         <span className="cl-info">
           <span className="cl-name">{client.name}</span>
           <span className="cl-text">{client.text}</span>
-          <span className="cl-mini"><img src={src} width={client.w} height={client.h} alt="" loading="lazy" decoding="async" draggable={false} /></span>
+          <span className="cl-mini"><img src={src} onError={retryLogo} width={client.w} height={client.h} alt="" loading="lazy" decoding="async" draggable={false} /></span>
         </span>
       </button>
     </li>

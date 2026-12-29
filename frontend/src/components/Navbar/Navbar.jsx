@@ -11,7 +11,7 @@ import { warmTurnstile } from "@/lib/turnstile";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButtonLazy";
 import { OrbitalButton } from "@/components/OrbitalButton/OrbitalButton";
 import { SideNav } from "@/components/SideNav/SideNav";
-import { NAV_SERVICE_GROUPS as HUB_CATEGORIES } from "@/pages/ServicesHub/servicesHubData";
+import { HUB_CATEGORIES } from "@/pages/ServicesHub/servicesHubData";
 import {
   PhoneCall,
   CheckCircle2,
