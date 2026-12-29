@@ -12,6 +12,7 @@ import PageLoading from "@/components/PageLoading/PageLoading";
 import { budgetPhone, whenHeroQuiet } from "@/lib/heroIdle";
 import { PHONE_STILL } from "@/lib/perf";
 import { usePathname, useLocation, useNavState, getQuery, navigate } from "@/lib/router";
+import { SHOW_CASE_STUDY } from "@/lib/siteFlags";
 import { resolveServiceUrl } from "@/pages/Services/serviceRoutes";
 import { findHubCategory } from "@/pages/ServicesHub/servicesHubData";
 import { scrollPageToTop } from "@/lib/pageScroll";
@@ -44,7 +45,8 @@ const ContactOverlay = lazy(loaders.contact);
 const ROUTES = [
   { id: "blogs", base: "blog", re: /^\/blog(?:\/([^/]+))?$/i, title: "Blog" },
   { id: "career", base: "career", re: /^\/career(?:\/([^/]+))?$/i, title: "Careers" },
-  { id: "casestudy", base: "case-study", re: /^\/case-study(?:\/([^/]+))?$/i, title: "Case Study" },
+  // hidden for now (lib/siteFlags.js): without this line /case-study opens the home page
+  ...(SHOW_CASE_STUDY ? [{ id: "casestudy", base: "case-study", re: /^\/case-study(?:\/([^/]+))?$/i, title: "Case Study" }] : []),
   { id: "clients", base: "clients", re: /^\/clients$/i, title: "Our Clients" },
   { id: "contact", base: "contact", re: /^\/contact$/i, title: "Contact" }
 ];
@@ -309,7 +311,7 @@ function HomePage() {
       EVENTS.forEach((e) => window.removeEventListener(e, onFirst));
       const order = [
         loaders.blog,
-        loaders.case,
+        ...(SHOW_CASE_STUDY ? [loaders.case] : []),
         loaders.career,
         loaders.contact,
         loadHomeRest, // the home sections (About lives there)

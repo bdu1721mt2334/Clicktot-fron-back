@@ -130,7 +130,9 @@ Service pages still use the `journal` and `orbit` SpaceBackdrop variants. Colour
 
 ## Case Study page (/case-study, /case-study/<slug>)
 
-Opened from the "Case Study" navbar tab. Files in `src/pages/CaseStudy/`:
+**Hidden for now** (29 Dec 2026): set `SHOW_CASE_STUDY` to `true` in `src/lib/siteFlags.js` to show it again.
+
+Opened from the "Case Study" menu item. Files in `src/pages/CaseStudy/`:
 
 | File | What it does |
 |---|---|

@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Moon, Sun, X } from "lucide-react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButtonLazy";
+import { SHOW_CASE_STUDY } from "@/lib/siteFlags";
 import "./SideNav.css";
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -16,7 +17,7 @@ export const SIDE_NAV_ITEMS = [
   { id: "about", label: "About", hint: "Inside our AI engine" },
   { id: "services", label: "Services", hint: "5 mission paths", hasSub: true },
   { id: "clients", label: "Clients", hint: "Brands that trust us" },
-  { id: "casestudy", label: "Case Study", hint: "Results, in detail" },
+  ...(SHOW_CASE_STUDY ? [{ id: "casestudy", label: "Case Study", hint: "Results, in detail" }] : []), // hidden for now (lib/siteFlags.js)
   { id: "blogs", label: "Blogs", hint: "Insights and ideas" },
   { id: "career", label: "Career", hint: "Join the crew" },
   { id: "contact", label: "Contact", hint: "Open a launch window" }
