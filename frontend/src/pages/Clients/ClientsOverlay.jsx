@@ -17,6 +17,9 @@ import "./clients.css";
 
 const TOUCH = typeof window !== "undefined" && window.matchMedia("(hover: none)").matches;
 
+// the last box ("Your brand here") fills what is left of its row
+const lastSpan = (columns) => columns - (CLIENTS.length % columns);
+
 function ClientCard({ client, dark, on, onOpen, onClose }) {
   const ref = useRef(null);
   const touch = useRef(false);
@@ -90,7 +93,7 @@ function ClientsContent({ onClose }) {
               From food and fashion to education, travel and healthcare, these are the brands that trust Clicktots with their digital presence.
             </p>
             <p className="cl-hint">{TOUCH ? "Tap" : "Hover over"} a logo to see the company and what they do.</p>
-            <ul className="cl-grid">
+            <ul className="cl-grid" style={{ "--end5": lastSpan(5), "--end4": lastSpan(4), "--end2": lastSpan(2) }}>
               {CLIENTS.map((c) => (
                 <ClientCard
                   key={c.slug}

@@ -20,7 +20,7 @@
 .cl-page .cl-lead { margin-top: 14px; max-width: 62ch; opacity: 0.8; }
 .cl-page .cl-hint { margin-top: 8px; font-size: 0.95rem; opacity: 0.68; }
 
-.cl-grid { list-style: none; margin: clamp(26px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); }
+.cl-grid { list-style: none; margin: clamp(26px, 3.4vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.7vw, 24px); }
 .cl-card, .cl-cta { position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 18px; background: var(--box); color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cl-card { display: block; padding: 0; border: 0; overflow: hidden; box-shadow: 0 18px 36px -24px rgba(10, 14, 30, 0.6); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
 .cl-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--box-line); pointer-events: none; }
@@ -42,25 +42,32 @@
 .cl-mini { position: absolute; top: clamp(10px, 1vw, 16px); right: clamp(10px, 1vw, 16px); display: grid; place-items: center; height: clamp(34px, 3.1vw, 46px); padding: 5px 9px; border-radius: 10px; background: var(--chip); }
 .cl-mini img { display: block; width: auto; height: auto; max-width: clamp(64px, 6.4vw, 96px); max-height: clamp(24px, 2.4vw, 36px); }
 
-.cl-last { grid-column: span 2; }
+.cl-last { grid-column: span var(--end5); }
 .cl-cta { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; height: 100%; min-height: 150px; aspect-ratio: auto; padding: clamp(14px, 1.6vw, 24px); border: 1.5px dashed var(--box-dash); transition: border-color 0.25s; }
 .cl-cta .cl-text { color: var(--box-mut); }
 .cl-cta:hover { border-color: #4aa3ff; }
 
-@media (max-width: 1320px) { .cl-card { aspect-ratio: 6 / 5; } }
+@media (min-width: 1600px) { .cl-card { aspect-ratio: 10 / 9; } } /* 5 in a row: room for the name, two or three lines and the small logo */
+@media (max-width: 1599px) {
+  .cl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cl-last { grid-column: span var(--end4); }
+}
+@media (max-width: 1440px) { .cl-card { aspect-ratio: 10 / 7.4; } }
+@media (max-width: 1320px) { .cl-card { aspect-ratio: 1 / 0.94; } }
 @media (max-width: 1000px) {
   .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-last { grid-column: span var(--end2); }
   .cl-card { aspect-ratio: 3 / 2; }
 }
 @media (max-width: 560px) {
   .cl-page { padding-top: 112px; padding-bottom: 48px; }
-  .cl-card { aspect-ratio: 1 / 1.24; border-radius: 16px; }
+  .cl-card { aspect-ratio: 1 / 1.38; border-radius: 16px; }
   .cl-cta { min-height: 120px; border-radius: 16px; }
   .cl-logo img { max-width: min(80%, 74% * var(--k)); max-height: calc(54% * var(--k)); }
   .cl-info, .cl-cta { padding: 14px 13px; }
   .cl-name { font-size: 1.08rem; overflow-wrap: anywhere; }
   .cl-text { font-size: 0.875rem; }
 }
-@media (max-width: 360px) { .cl-card { aspect-ratio: 1 / 1.62; } }
-@media (max-width: 340px) { .cl-card { aspect-ratio: 1 / 1.9; } }
+@media (max-width: 360px) { .cl-card { aspect-ratio: 1 / 1.64; } }
+@media (max-width: 340px) { .cl-card { aspect-ratio: 1 / 2; } }
 @media (prefers-reduced-motion: reduce) { .cl-page * { transition-duration: 0.01ms !important; transition-delay: 0s !important; } }
