@@ -1,7 +1,9 @@
+import { uiScale } from "@/lib/uiScale";
 import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The About page – wave-cut hero, four animated stat cards, "What we do", a pinned "How we work" stage
 // (wave rail + animated scene per step), then Awards & Milestones and the footer.
-// The animated background and smooth scrolling come from AboutClicktots (same background as Projects / Blogs / Career).
+// The animated background and smooth scrolling come from AboutClicktots (same background as Clients / Blogs / Career).
+import { CLIENTS, clientLogo } from "@/lib/clients";
 import { useEffect, useRef } from "react";
 import { useInView } from "motion/react";
 import { BadgeCheck, CalendarDays, FolderKanban, Users } from "lucide-react";
@@ -24,24 +26,19 @@ const CALM = PERF.coarse || (typeof window !== "undefined" && window.matchMedia(
 /* ───────────────────────── data ───────────────────────── */
 const HEADLINE = ["Creativity", "starts", "with", "a", "click."];
 
-// real client logos already in /public/clients
-const CLIENT_LOGOS = [
-  { name: "Climate Changers", src: "/clients/climate.webp" },
-  { name: "Shaya", src: "/clients/shaya.webp" },
-  { name: "Icon Gift Box", src: "/clients/icongift.webp" },
-  { name: "KingMakers IAS Academy", src: "/clients/kingmakers.webp" },
-  { name: "Mani Mathew", src: "/clients/manimathew.webp" },
-  { name: "SSI TMT Bars", src: "/clients/ssi.png" },
-  { name: "Anil Foods", src: "/clients/anil.webp" },
-];
+// real client logos (the same list as the Clients page)
+const CLIENT_LOGOS = ["climate", "shaya", "pioneer", "kingmakers", "mani-mathew", "ssi", "anil"].map((slug) => {
+  const c = CLIENTS.find((x) => x.slug === slug);
+  return { name: c.name, src: clientLogo(c) };
+});
 
-// real project images already in /public/projects
-const PROJECT_THUMBS = [
-  { name: "Monolith Gallery", src: "/projects/project_monolith_gallery_1794545105987.webp" },
-  { name: "Vespera Fragrance", src: "/projects/project_vespera_fragrance_1794545104538.webp" },
-  { name: "Kinetix Acoustic", src: "/projects/project_kinetix_acoustic_1794545105815.webp" },
-  { name: "Meridian Editorial", src: "/projects/project_meridian_editorial_1794545107577.webp" },
-  { name: "Solstice Lighting", src: "/projects/project_solstice_lighting_1794545104567.webp" },
+// one picture per kind of work we deliver
+const WORK_THUMBS = [
+  { name: "SEO", src: "/services/categories/seo-aeo.webp" },
+  { name: "Predictive PPC", src: "/services/categories/predictive-ppc.webp" },
+  { name: "Content", src: "/services/categories/content-engine.webp" },
+  { name: "Branding", src: "/services/categories/brand-systems.webp" },
+  { name: "Websites", src: "/services/categories/ai-websites.webp" },
 ];
 
 const PILLARS = [
@@ -264,7 +261,8 @@ function Hero() {
       hs.w = w;
       hs.h = h;
       const narrow = w < 860;
-      const fs = w < 520 ? 17 : w < 1000 ? 21 : 26;
+      const u = uiScale(); // big screens
+      const fs = w < 520 ? 17 : w < 1000 ? 21 : 26 * u;
       hs.fs = fs;
       svg.setAttribute("width", w);
       svg.setAttribute("height", h);
@@ -273,13 +271,13 @@ function Hero() {
       svg.style.height = `${h}px`;
       svg.querySelectorAll(".abx-wv-t").forEach((t) => { t.style.fontSize = `${fs}px`; });
 
-      const waveHeight = w < 520 ? 70 : w < 1000 ? 100 : 140;
+      const waveHeight = w < 520 ? 70 : w < 1000 ? 100 : 140 * u;
       const cy = h - 14 - (w < 520 ? 4 : 10); // sits close to the bottom edge so there is no big empty strip under the wave
       const wv = buildWave(w, cy, waveHeight, WAVE.waveFrequency);
       wavePathRef.current.setAttribute("d", wv.d);
       waveLineRef.current.setAttribute("d", wv.d);
       // the photo and the thin line are lifted clear of the text (extra room for the steep parts of the wave)
-      const lift = CALM ? 0 : fs * 1.12 + 12 + waveHeight * 0.08; // no words on phones: the photo reaches the curve
+      const lift = CALM ? 0 : fs * 1.12 + 12 * u + waveHeight * 0.08; // no words on phones: the photo reaches the curve
       waveLineRef.current.setAttribute("transform", `translate(0,${-lift})`);
       clipWaveRef.current.setAttribute("d", `${wv.d} L ${wv.xEnd},-4000 L ${wv.xStart},-4000 Z`);
       clipWaveRef.current.setAttribute("transform", `translate(0,${-lift})`);
@@ -478,7 +476,7 @@ function Stats() {
             )}
           </Stat>
 
-          {/* 2 · blur-to-sharp count + our project images fan out one by one */}
+          {/* 2 · blur-to-sharp count + pictures of our work fan out one by one */}
           <Stat cls="abx-s2" delay={0.08}>
             {(on) => (
               <>
@@ -486,7 +484,7 @@ function Stats() {
                 <div className="abx-lbl"><span className="abx-lbl-ico"><FolderKanban size={16} strokeWidth={1.9} aria-hidden="true" /></span>Projects delivered</div>
                 <div className="abx-viz">
                   <div className="abx-fan">
-                    {PROJECT_THUMBS.map((p, i) => (
+                    {WORK_THUMBS.map((p, i) => (
                       <span key={p.name} className="abx-pj" style={{ "--i": i }} title={p.name}>
                         <img src={p.src} alt={p.name} loading="lazy" decoding="async" draggable={false} />
                       </span>
@@ -606,7 +604,8 @@ function HowWeWork({ scrollRef }) {
     const scs = [...scene.querySelectorAll(".abx-sc")];
     const cps = [...sec.querySelectorAll(".abx-copy")];
 
-    const RH = 96;
+    let RH = 96;
+    let u = 1; // big screens
     let RW = 0;
     let pts = [];
     let nodeX = [];
@@ -643,9 +642,11 @@ function HowWeWork({ scrollRef }) {
     function buildRail() {
       RW = rail.clientWidth;
       if (!RW) return;
-      const padL = 36;
-      const span = RW - 72;
-      const f = (x) => RH / 2 - 8 + Math.sin(((x - padL) / span) * Math.PI * 2 * 2) * 15;
+      u = uiScale();
+      RH = 96 * u;
+      const padL = 36 * u;
+      const span = RW - 72 * u;
+      const f = (x) => RH / 2 - 8 * u + Math.sin(((x - padL) / span) * Math.PI * 2 * 2) * 15 * u;
       pts = [];
       for (let x = padL; x <= padL + span; x += 3) pts.push([x, f(x)]);
       const d = "M" + pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" L");
@@ -653,8 +654,8 @@ function HowWeWork({ scrollRef }) {
       rail.innerHTML = `<svg viewBox="0 0 ${RW} ${RH}" width="${RW}" height="${RH}" aria-hidden="true">
         <defs><clipPath id="abx-rc"><rect id="abx-rcr" x="0" y="-20" width="0" height="${RH + 40}"/></clipPath></defs>
         <path class="abx-trk" d="${d}"/><path class="abx-fill" clip-path="url(#abx-rc)" d="${d}"/>
-        ${nodeX.map((x, i) => `<g class="abx-node" data-i="${i}" tabindex="0" role="button" aria-label="Go to step ${i + 1}: ${STEPS[i].t}"><circle r="22" cx="${x}" cy="${f(x)}" fill="transparent"/><circle class="abx-o" r="7" cx="${x}" cy="${f(x)}"/><text x="${x}" y="${RH - 4}">${STEPS[i].t}</text></g>`).join("")}
-        <g class="abx-orb"><circle class="abx-halo" r="9" fill="#9edfff" opacity=".5"/><circle r="6" fill="#fff"/></g></svg>`;
+        ${nodeX.map((x, i) => `<g class="abx-node" data-i="${i}" tabindex="0" role="button" aria-label="Go to step ${i + 1}: ${STEPS[i].t}"><circle r="${22 * u}" cx="${x}" cy="${f(x)}" fill="transparent"/><circle class="abx-o" r="${7 * u}" cx="${x}" cy="${f(x)}"/><text x="${x}" y="${RH - 4 * u}">${STEPS[i].t}</text></g>`).join("")}
+        <g class="abx-orb"><circle class="abx-halo" r="${9 * u}" fill="#9edfff" opacity=".5"/><circle r="${6 * u}" fill="#fff"/></g></svg>`;
       nodeEls = [...rail.querySelectorAll(".abx-node")];
       nodeEls.forEach((n, i) => {
         n.addEventListener("click", () => goStep(i));

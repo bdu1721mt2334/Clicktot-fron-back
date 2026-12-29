@@ -190,9 +190,9 @@ export default function ShutterTransition({ color = "#D2D2D2" }) {
             showLabel={!fromNav}
             onClose={closeAbout}
             onExploreWork={() => {
-              // the home Projects section is gone: "Explore our work" opens the projects page
+              // opens the Clients page once About has closed
               closeAbout();
-              setTimeout(() => navigate("/projects"), 500);
+              setTimeout(() => navigate("/clients"), 500);
             }}
           />
         </Suspense>

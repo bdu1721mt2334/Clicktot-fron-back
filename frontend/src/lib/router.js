@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 
 /* Tiny history-based router (no extra dependency). The site is one page; overlay
-   pages such as /projects and /Webdevelopment are opened by URL, so the browser's
+   pages such as /clients and /Webdevelopment are opened by URL, so the browser's
    back button, refresh and shared links all work. */
 
 const EVENT = "clicktots:navigate";

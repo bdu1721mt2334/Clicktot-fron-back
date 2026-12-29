@@ -21,7 +21,6 @@ const REST_VH_GUESS = 8.1; // first visit only: rough height of the home section
 const loadHomeRest = () => import("./HomeRest");
 const HomeRest = lazy(loadHomeRest);
 const MobileAbout = lazy(() => import("@/pages/About/AboutClicktots"));
-const MobileProjects = lazy(() => import("@/pages/Projects/AllProjects"));
 
 // Inner pages are separate chunks (prefetched while idle after interaction, never during initial load).
 const loaders = {
@@ -30,6 +29,7 @@ const loaders = {
   career: () => import("@/pages/Career/CareerOverlay"),
   case: () => import("@/pages/CaseStudy/CaseStudyOverlay"),
   hub: () => import("@/pages/ServicesHub/ServicesHubOverlay"),
+  clients: () => import("@/pages/Clients/ClientsOverlay"),
   contact: () => import("@/pages/Contact/ContactOverlay")
 };
 const ServiceOverlay = lazy(loaders.service);
@@ -37,6 +37,7 @@ const BlogOverlay = lazy(loaders.blog);
 const CareerOverlay = lazy(loaders.career);
 const CaseStudyOverlay = lazy(loaders.case);
 const ServicesHubOverlay = lazy(loaders.hub);
+const ClientsOverlay = lazy(loaders.clients);
 const ContactOverlay = lazy(loaders.contact);
 
 // Route table: "/<base>" and "/<base>/<slug>" for every shutter-style inner page.
@@ -44,6 +45,7 @@ const ROUTES = [
   { id: "blogs", base: "blog", re: /^\/blog(?:\/([^/]+))?$/i, title: "Blog" },
   { id: "career", base: "career", re: /^\/career(?:\/([^/]+))?$/i, title: "Careers" },
   { id: "casestudy", base: "case-study", re: /^\/case-study(?:\/([^/]+))?$/i, title: "Case Study" },
+  { id: "clients", base: "clients", re: /^\/clients$/i, title: "Our Clients" },
   { id: "contact", base: "contact", re: /^\/contact$/i, title: "Contact" }
 ];
 const ROUTE_BY_ID = Object.fromEntries(ROUTES.map((r) => [r.id, r]));
@@ -216,13 +218,12 @@ function HomePage() {
   }, []);
 
   const pathname = usePathname();
-  // the home sections are built only when they can be seen: on the home page, /about and /projects (they live
+  // the home sections are built only when they can be seen: on the home page and /about (it lives
   // there). With Blog / Case Study / Career… open on top they wait, so that page opens without the phone also
   // building ~1,700 home elements behind it. Once built they stay.
   const restShown = useRef(false);
   const mobileAbout = PHONE_STILL && /^\/about\/?$/i.test(pathname);
-  const mobileProjects = PHONE_STILL && /^\/projects?\/?$/i.test(pathname);
-  const homeSide = PHONE_STILL ? pathname === "/" : /^\/?$|^\/(about|projects)(\/|$)/i.test(pathname);
+  const homeSide = PHONE_STILL ? pathname === "/" : /^\/?$|^\/about(\/|$)/i.test(pathname);
   const showRest = restReady && (homeSide || restShown.current);
   if (showRest) restShown.current = true;
   useLocation(); // re-render on ?query changes too (/service?category=…)
@@ -240,6 +241,7 @@ function HomePage() {
   const careerOpen = route?.id === "career";
   const caseStudyOpen = route?.id === "casestudy";
   const hubRoute = svcUrl?.kind === "hub";
+  const clientsOpen = route?.id === "clients";
   const contactOpen = route?.id === "contact";
   // which folder is open: it is in the path now (/service/marketing); older ?category= links are redirected
   const hubCat = hubRoute ? svcUrl.category || hubCatState || null : null;
@@ -274,6 +276,7 @@ function HomePage() {
   const careerMounted = useEverOpen(careerOpen);
   const caseMounted = useEverOpen(caseStudyOpen);
   const hubMounted = useEverOpen(hubOpen);
+  const clientsMounted = useEverOpen(clientsOpen);
   const contactMounted = useEverOpen(contactOpen);
 
   // Fetch every inner page ahead of time (see below)
@@ -289,7 +292,7 @@ function HomePage() {
         const pick = {blogs:loaders.blog, career:loaders.career, contact:loaders.contact,
           casestudy:loaders.case, hub:loaders.hub, service:loaders.service,
           about:()=>import("@/pages/About/AboutClicktots"),
-          projects:()=>import("@/pages/Projects/AllProjects")};
+          clients:loaders.clients};
         if (id && Object.prototype.hasOwnProperty.call(pick,id)) pick[id]().catch(()=>{});
       };
       window.addEventListener("pointerdown", warmTarget, {passive:true});
@@ -309,9 +312,9 @@ function HomePage() {
         loaders.case,
         loaders.career,
         loaders.contact,
-        loadHomeRest, // the home sections (About and Projects live there)
+        loadHomeRest, // the home sections (About lives there)
         () => import("@/pages/About/AboutClicktots"),
-        () => import("@/pages/Projects/AllProjects"),
+        loaders.clients,
         loaders.hub,
         loaders.service,
       ];
@@ -354,7 +357,9 @@ function HomePage() {
 
   // a wrong or old web address: open the home page (before, only the top of the home page showed)
   useEffect(() => {
-    if (!route && !svcUrl && !/^\/(about|projects?)?$/i.test(pathname)) navigate("/", { replace: true });
+    // the Projects page became the Clients page: old links and bookmarks go there
+    if (/^\/projects?(\/|$)/i.test(pathname)) navigate("/clients", { replace: true });
+    else if (!route && !svcUrl && !/^\/(about)?$/i.test(pathname)) navigate("/", { replace: true });
   }, [route, svcUrl, pathname]);
 
   // sibling / next service: replaces the entry, keeping its "opened from the folder" mark
@@ -371,17 +376,15 @@ function HomePage() {
     ? "services"
     : route
       ? route.id
-      : /^\/projects/i.test(pathname)
-        ? "projects"
-        : /^\/about/i.test(pathname)
-          ? "about"
-          : "home";
+      : /^\/about/i.test(pathname)
+        ? "about"
+        : "home";
 
   const handleTabChange = useCallback((id) => {
     const onHome = window.location.pathname.replace(/\/+$/, "") === "";
-    // already on this tab's page (e.g. "Projects" while at the bottom of the projects page):
+    // already on this tab's page (e.g. "Clients" while at the bottom of the clients page):
     // glide that page back to its beginning instead of doing nothing
-    const TAB_PATH = { about: "/about", services: "/service", projects: "/projects" };
+    const TAB_PATH = { about: "/about", services: "/service" };
     const tabPath = TAB_PATH[id] || (ROUTE_BY_ID[id] ? `/${ROUTE_BY_ID[id].base}` : null);
     if (tabPath && window.location.pathname.replace(/\/+$/, "").toLowerCase() === tabPath) {
       scrollPageToTop();
@@ -420,9 +423,6 @@ function HomePage() {
     } else if (id === "services") {
       // "Services" (navbar, footer, breadcrumbs) opens the services page with all three folders
       navigate("/service", { shutter: true });
-    } else if (id === "projects") {
-      setRestReady(true);
-      navigate("/projects", { shutter: true });
     } else if (ROUTE_BY_ID[id]) navigate(`/${ROUTE_BY_ID[id].base}`, { shutter: true });
   }, []);
 
@@ -466,7 +466,7 @@ function HomePage() {
           fallback={
             <>
               <div aria-hidden="true" style={{ height: spacerH, pointerEvents: "none" }} />
-              {/* About / Projects tapped before the home sections' code arrived: show it is loading */}
+              {/* About tapped before the home sections' code arrived: show it is loading */}
               {pathname !== "/" && <PageLoading />}
             </>
           }
@@ -482,12 +482,7 @@ function HomePage() {
       {mobileAbout && (
         <Suspense fallback={<PageLoading />}>
           <MobileAbout open instant showLabel={false} onClose={closeOverlay}
-            onExploreWork={() => navigate("/projects")} />
-        </Suspense>
-      )}
-      {mobileProjects && (
-        <Suspense fallback={<PageLoading />}>
-          <MobileProjects open onClose={closeOverlay} />
+            onExploreWork={() => navigate("/clients")} />
         </Suspense>
       )}
       {serviceMounted && (
@@ -513,6 +508,11 @@ function HomePage() {
             covered={!!service}
             onClose={closeOverlay}
           />
+        </Suspense>
+      )}
+      {clientsMounted && (
+        <Suspense fallback={<PageLoading />}>
+          <ClientsOverlay open={clientsOpen} onClose={closeOverlay} />
         </Suspense>
       )}
       {contactMounted && (

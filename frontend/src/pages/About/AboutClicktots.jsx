@@ -36,7 +36,7 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
   const [theme] = useSiteTheme();
   const isDark = theme === "dark";
   const bgEnd = isDark ? BG_END_DARK : BG_END_LIGHT;
-  // smooth (Lenis) scrolling inside the page, same as Projects / Blogs / Career
+  // smooth (Lenis) scrolling inside the page, same as Clients / Blogs / Career
   useOverlayScroll(scrollRef, contentRef, [open]);
   useEffect(() => {
     if (!open) {
@@ -139,7 +139,7 @@ export default function AboutClicktots({ open, originRect, onClose, onExploreWor
           }}
           exit="gone"
         >
-          {/* the same animated background as Projects, Blogs and Career */}
+          {/* the same animated background as Clients, Blogs and Career */}
           <PageBackground theme={theme} scrollRef={scrollRef} />
 
           <motion.div

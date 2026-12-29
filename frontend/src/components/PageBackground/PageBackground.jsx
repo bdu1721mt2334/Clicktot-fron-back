@@ -1,5 +1,5 @@
 import { phoneView } from "@/components/MobileEntry";
-// Purpose: Shared animated background for the inner pages (Career, Case Study, Blog, Projects).
+// Purpose: Shared animated background for the inner pages (Career, Case Study, Blog, Clients).
 //   Layer 1: soft top spotlight, two slow drifting glows and a faint blueprint grid (pageBackground.css).
 //   Layer 2: the "crew" constellation canvas – stars link up into a network and reach out to the cursor.
 //   Render it as the first children of a position:relative / absolute page container, behind the scroller.

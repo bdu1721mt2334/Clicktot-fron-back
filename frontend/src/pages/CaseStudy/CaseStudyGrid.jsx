@@ -1,3 +1,4 @@
+import { remCss } from "@/lib/pxToRem";
 import { phoneView } from "@/components/MobileEntry";
 // Purpose: the 3 × 3 case-study grid on /case-study — the "Dynamic Grid Gallery" (Originkit / useLayouts, MIT),
 //   ported from the Framer component into a plain React component:
@@ -179,7 +180,7 @@ export default function CaseStudyGrid({ onOpen }) {
   );
 }
 
-export const gridCss = `
+export const gridCss = remCss(`
 .csg{width:100%;user-select:none}
 .csg-grid{display:grid;width:100%;height:min(92svh,980px);gap:10px;transition:grid-template-columns .5s ${EASE},grid-template-rows .5s ${EASE}}
 .csg-tile{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:14px;background:#121826;cursor:pointer;outline:none;contain:layout paint}
@@ -234,4 +235,4 @@ export const gridCss = `
   .csg-title,.csg-tile[data-on="true"] .csg-title{font-size:14px;line-height:1.4;-webkit-line-clamp:2}
 }
 @media (prefers-reduced-motion:reduce){.csg-grid,.csg-tile img,.csg-shade,.csg-more{transition:none}.csg-tile[data-on="true"] img{transform:none}}
-`;
+`);

@@ -2,6 +2,8 @@
 // flight zooms into the blue dot-matrix map framed on India + Dubai, an orange signal connects the 6 India &
 // Gulf hubs, the camera pulls back to the whole world map and the network reaches Singapore, the UK and the
 // USA; a ripple then opens into Awards.
+import { uiScale } from "@/lib/uiScale";
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { onFrame, scrollRect } from "@/lib/scroll";
@@ -167,7 +169,7 @@ const easeOutBack = (t) => {
 };
 const pad2 = (n) => String(n);
 
-const CSS = `
+const CSS = remCss(`
 .bm-layer{position:absolute;inset:0;transform-origin:0 0;will-change:transform,opacity;pointer-events:none}
 .bm-map{position:absolute;right:4vw;top:5vh;height:90vh;aspect-ratio:${VB_W} / ${VB_H}}
 .bm-map svg{display:block;width:100%;height:100%;overflow:visible}
@@ -246,7 +248,7 @@ const CSS = `
 }
 @media (max-width:899px) and (max-height:700px){.bm-mrow{padding:4px 0}}
 @media (prefers-reduced-motion:reduce){.bm-ring{animation:none;opacity:.5}}
-`;
+`);
 
 export default function BranchesMap() {
   const reduced = useReducedMotion();
@@ -643,7 +645,7 @@ export default function BranchesMap() {
       }
 
       /* markers, lines and labels keep a constant on-screen size whatever the zoom: u = 1 / (screen px per unit) */
-      const u = 1 / (G.ws * wm);
+      const u = uiScale() / (G.ws * wm);
 
       /* CHAPTER 1: India markers + orange signal lines (skip all DOM updates once hidden during world zoom-out) */
       const io = 1 - range(gt, 0, 0.35);
@@ -921,14 +923,14 @@ export default function BranchesMap() {
           </div>
           {STREAKS.map((m, i) => (
             <div key={`s${i}`} className="ct-fly" style={{ "--d": `${m.d}s`, "--delay": `${m.delay}s`, left: `${m.x0}vw`, top: `${m.y0}vh`, opacity: 1 }}>
-              <i className="ct-streak" style={{ "--w": `${m.w}px` }} />
+              <i className="ct-streak" style={{ "--w": `${m.w / 16}rem` }} />
             </div>
           ))}
           {/* the burning space rocks of the rocket flight: they were missing here, so they vanished at the hand-over */}
           {ROCKS.map((m, i) => (
             <div key={`r${i}`} className="ct-fly" style={{ "--d": `${m.d}s`, "--delay": `${m.delay}s`, left: `${m.x0}vw`, top: `${m.y0}vh`, opacity: 1 }}>
-              <i className="ct-tail" style={{ "--s": `${m.s}px`, "--h": `${m.s * 0.7}px` }} />
-              <i className="ct-rock" style={{ "--s": `${m.s}px`, "--spin": `${m.spin}s` }} />
+              <i className="ct-tail" style={{ "--s": `${m.s / 16}rem`, "--h": `${(m.s * 0.7) / 16}rem` }} />
+              <i className="ct-rock" style={{ "--s": `${m.s / 16}rem`, "--spin": `${m.spin}s` }} />
             </div>
           ))}
         </div>
@@ -940,7 +942,7 @@ export default function BranchesMap() {
             position: "absolute",
             borderRadius: "50%",
             background: near ? MOON_BG : MOON_PLACEHOLDER,
-            boxShadow: "inset 0 14px 50px rgba(190,225,255,.45), 0 -6px 90px rgba(80,150,255,.45)",
+            boxShadow: "inset 0 0.875rem 3.125rem rgba(190,225,255,.45), 0 -0.375rem 5.625rem rgba(80,150,255,.45)",
             willChange: "transform, opacity",
           }}
         />
@@ -1073,8 +1075,8 @@ export default function BranchesMap() {
         />
 
         {/* title (top-left, arrives with the map; its second line turns over when the network goes global) */}
-        <div ref={title} className="bm-title" style={{ position: "absolute", left: "6vw", right: "6vw", top: "max(9vh, 112px)", opacity: 0, willChange: "transform, opacity" }}>
-          <p className="bm-title-eyebrow" style={{ margin: "0 0 12px", font: `500 14px/16px ${MONO}`, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(255,255,255,.7)" }}>
+        <div ref={title} className="bm-title" style={{ position: "absolute", left: "6vw", right: "6vw", top: "max(9vh, 7rem)", opacity: 0, willChange: "transform, opacity" }}>
+          <p className="bm-title-eyebrow" style={{ margin: "0 0 0.75rem", font: `500 0.875rem/1rem ${MONO}`, letterSpacing: ".1em", textTransform: "uppercase", color: "rgba(255,255,255,.7)" }}>
             Command center · Where our AI scales brands
           </p>
           <p className="bm-title-h" style={{ margin: 0, font: `400 clamp(1.4rem,2.8vw,2.5rem)/1.15 ${DISPLAY}`, color: "#fff" }}>
@@ -1129,7 +1131,7 @@ export default function BranchesMap() {
         </div>
 
         {/* hub list: each name is typed in as its signal arrives (01–06 India & Gulf, 07–09 global) */}
-        <div ref={list} className="bm-list" style={{ position: "absolute", left: "6vw", width: "min(30vw,420px)", opacity: 0, willChange: "opacity", transform: "translateZ(0)" }}>
+        <div ref={list} className="bm-list" style={{ position: "absolute", left: "6vw", width: "min(30vw,26.25rem)", opacity: 0, willChange: "opacity", transform: "translateZ(0)" }}>
           {STEPS.map(({ hub }, i) => (
             <div key={hub.id} ref={(el) => (rows.current[i] = el)} className={`bm-row${i === INDIA_HUBS.length ? " bm-row-global" : ""}`} style={{ opacity: 0.3 }}>
               <span className="bm-num">{pad2(i + 1)}</span>
@@ -1154,7 +1156,7 @@ export default function BranchesMap() {
             alignItems: "center",
             justifyContent: "center",
             textAlign: "center",
-            padding: "0 24px",
+            padding: "0 1.5rem",
           }}
         >
         </div>

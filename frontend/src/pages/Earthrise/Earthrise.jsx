@@ -484,7 +484,7 @@ export function Earthrise() {
   );
 
   return (
-    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: STAGE_VH + (window.CSS?.supports("height", "100lvh") ? "lvh" : "vh")}}>
+    <section id="top" data-nav-surface="dark" data-theme-lock="dark" data-nav-bar="off" data-theme-scope="home" ref={rootRef} aria-label="Earthrise" className="relative" style={{height: STAGE_VH + (window.CSS?.supports("height", "100lvh") ? "lvh" : "vh")}}>
       <style>{`
         @keyframes clickChromeSweep {
           0%, 18% { background-position: 180% 50%; }

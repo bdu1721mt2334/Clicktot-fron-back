@@ -43,7 +43,7 @@ export const HOME = { label: "Home", tab: "home" };
 export const CRUMB = {
   about: { label: "About", tab: "about" },
   services: { label: "Services", tab: "services" },
-  projects: { label: "Projects", tab: "projects" },
+  clients: { label: "Clients", tab: "clients" },
   casestudy: { label: "Case Study", tab: "casestudy" },
   blogs: { label: "Blogs", tab: "blogs" },
   career: { label: "Career", tab: "career" },

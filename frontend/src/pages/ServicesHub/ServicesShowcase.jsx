@@ -1,3 +1,4 @@
+import { uiScale } from "@/lib/uiScale";
 import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The /service page's main showcase, scroll-driven but NOT pinned (it runs on the overlay's own scroller).
 //   1. hero      → headline + "Take free audit" / "Explore" on the left, the five service cards fanned in a stack on the right
@@ -15,7 +16,7 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { navigate, setNavRect } from "@/lib/router";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import { HUB_CATEGORIES, HUB_SERVICES } from "./servicesHubData";
-import { HUB_CLIENTS } from "./hubClients";
+import { CLIENTS, clientLogo } from "@/lib/clients";
 import "./ServicesShowcase.css";
 
 // one picture per category, same order as HUB_CATEGORIES (SEO · PPC · Content · Brand · Websites)
@@ -144,10 +145,8 @@ function Intro({ onAudit, onExplore }) {
       </div>
       <div className="shc-trust ss-in" style={{ "--i": 4 }}>
         <span className="shc-faces" aria-hidden="true">
-          {HUB_CLIENTS.filter((c) => c.src)
-            .slice(0, 5)
-            .map((c) => (
-              <img key={c.name} src={c.src} alt="" loading="lazy" decoding="async" />
+          {CLIENTS.slice(0, 5).map((c) => (
+              <img key={c.slug} src={clientLogo(c)} alt="" loading="lazy" decoding="async" />
             ))}
         </span>
         <span>Trusted by 100+ happy clients across India &amp; the Gulf</span>
@@ -187,8 +186,8 @@ export default function ServicesShowcase({ category = null }) {
     } else scroller.scrollTo({ top: y, behavior: immediate ? "auto" : "smooth" });
   }, []);
 
-  const goExplore = useCallback(() => scrollToEl(exploreRef.current, 70), [scrollToEl]);
-  const goRow = useCallback((i, immediate = false) => scrollToEl(rowRefs.current[i], 96, immediate), [scrollToEl]);
+  const goExplore = useCallback(() => scrollToEl(exploreRef.current, 70 * uiScale()), [scrollToEl]);
+  const goRow = useCallback((i, immediate = false) => scrollToEl(rowRefs.current[i], 96 * uiScale(), immediate), [scrollToEl]);
 
   /* a service in a row: its own page opens on top of this one with the shutter bars */
   const openService = useCallback((ev, svc) => {
@@ -274,7 +273,7 @@ export default function ServicesShowcase({ category = null }) {
       if (!aRect.width || slots.some((r) => !r || !r.width) || frames.some((r) => !r || !r.width)) return;
       // hero stack card size: sized to the hero's stack area (not to the grid slot), so the cards look bigger
       // up top and shrink down to the slot size as they land
-      const cw = Math.round(Math.max(120, Math.min(HERO_CARD_MAX, aRect.width * 0.52, (aRect.height - 110) / 1.25)));
+      const cw = Math.round(Math.max(120, Math.min(HERO_CARD_MAX * uiScale(), aRect.width * 0.52, (aRect.height - 110) / 1.25)));
       geo = {
         cw,
         a: { cx: aRect.left - sRect.left + aRect.width / 2, cy: aRect.top - sRect.top + aRect.height / 2, w: aRect.width, h: aRect.height },

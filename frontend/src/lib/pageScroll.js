@@ -1,6 +1,6 @@
 // Purpose: Find the scroller of the inner page that is on top, and scroll it back to its start.
-//   Used by the navbar: clicking the tab of the page you are already on (e.g. "Projects" at the bottom of the
-//   projects page) glides that page back to its beginning instead of doing nothing.
+//   Used by the navbar: clicking the tab of the page you are already on (e.g. "Clients" at the bottom of the
+//   clients page) glides that page back to its beginning instead of doing nothing.
 
 /** the scroller of the inner page that is on top (highest z-index dialog), if any */
 export function topPageScroller() {

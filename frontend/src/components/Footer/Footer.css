@@ -523,3 +523,6 @@
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
   mask-image: linear-gradient(to bottom, transparent 0, #000 30%);
 }
+
+/* ultrawide screens: the giant wordmark follows the screen height, so it never pushes the links above it */
+@media (min-width: 1601px) and (min-aspect-ratio: 22/10) { .ft-wrap .ft-word svg { width: min(100%, 205vh); margin-inline: auto; } }

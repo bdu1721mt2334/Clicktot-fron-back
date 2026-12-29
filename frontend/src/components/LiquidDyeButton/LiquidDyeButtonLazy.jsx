@@ -1,6 +1,7 @@
 // Purpose: Same LiquidDyeButton, but its big liquid code (≈46 KB) downloads after the page has loaded
 //   instead of with the first screen. Used by the header, side menu and About transition, which
 //   only show the button after a click. Until the code arrives a plain pill of the same size stands in.
+import { uiScale } from "@/lib/uiScale";
 import { lazy, Suspense } from "react";
 
 const load = () => import("./LiquidDyeButton");
@@ -14,9 +15,10 @@ if (typeof window !== "undefined") {
 }
 
 function Stand({ ref, label, buttonWidth, buttonHeight, onClick, type = "button", disabled, loading, href, className }) {
+  const ui = uiScale();
   const style = {
-    width: buttonWidth, height: buttonHeight, borderRadius: 999, display: "inline-flex", alignItems: "center",
-    justifyContent: "center", background: "#0a84ff", color: "#fff", font: `600 ${Math.round((buttonHeight || 44) * 0.3)}px "Inter Tight Variable", system-ui, sans-serif`,
+    width: buttonWidth && buttonWidth * ui, height: buttonHeight && buttonHeight * ui, borderRadius: 999, display: "inline-flex", alignItems: "center",
+    justifyContent: "center", background: "#0a84ff", color: "#fff", font: `600 ${Math.round((buttonHeight || 44) * 0.3 * ui)}px "Inter Tight Variable", system-ui, sans-serif`,
     border: 0, cursor: "pointer",
   };
   if (href) return <a ref={ref} href={href} className={className} style={style}>{label}</a>;

@@ -1,3 +1,4 @@
+import { uiScale } from "@/lib/uiScale";
 import { MobileWords } from "@/components/MobileEntry";
 import { phoneView } from "@/components/MobileEntry";
 // Purpose: The Blog page (list).
@@ -105,9 +106,9 @@ function Ring({ posts, scrollRef, onOpen }) {
       const w = stage.clientWidth;
       // 14-inch laptops (1280–1599px wide): smaller cards so the ring fits the screen
       const laptop14 = window.innerWidth >= 1280 && window.innerWidth <= 1599;
-      const cardW = w < 700 ? 190 : laptop14 ? 236 : 300;
+      const cardW = w < 700 ? 190 : laptop14 ? 236 : 300 * uiScale();
       stage.style.setProperty("--card-w", `${cardW}px`);
-      R = Math.max(((cardW + (w < 700 ? 26 : 44)) * n) / (2 * Math.PI), w * 0.36);
+      R = Math.max(((cardW + (w < 700 ? 26 : 44 * uiScale())) * n) / (2 * Math.PI), w * 0.36);
     };
     const draw = () => {
       ring.style.transform = `translateZ(${(R * 0.72).toFixed(1)}px) rotateY(${rot.toFixed(3)}deg)`;

@@ -4,8 +4,7 @@
 
    • path   : the URL of the page (the first one is /Webdevelopment). Matching is
               case-insensitive, so /webdevelopment works too.
-   • category must match a ProjectCategory in components/StackSlider/projects.ts –
-              it is used to show the related work at the bottom of the page.
+   • category : the kind of service (used to pick the related pictures and words).
    ───────────────────────────────────────────────────────────────────────────── */
 
 export const SERVICES_DATA = [

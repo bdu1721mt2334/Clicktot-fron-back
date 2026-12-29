@@ -1,4 +1,6 @@
 // Purpose: Implement the RocketJourney pages module, keeping this responsibility separate for maintainability.
+import { uiScale } from "@/lib/uiScale";
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef } from "react";
 import { useNear } from "@/hooks/useNear";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -75,7 +77,8 @@ const smooth = (t) => t * t * (3 - 2 * t);
  *  Shared with BranchesMap so its first frame is IDENTICAL to this section's last frame. */
 export function flightGeometry(vw, vh) {
   const small = vw < 768;
-  const rs = vw < 640 ? 78 : 104;
+  const u = uiScale();
+  const rs = vw < 640 ? 78 : 104 * u;
   const R = Math.max(vw * 0.62, vh * 0.55);
   const capH = vh * (small ? 0.3 : 0.36);
   const cx = vw * 0.5;
@@ -88,8 +91,8 @@ export function flightGeometry(vw, vh) {
   const [ax, ay] = earthPoint(80.27, 13.08); // Chennai on the globe
   const ex = ax;
   const ey = ay - rs * 0.16;
-  const sx = Math.min(vw - rs * 0.62, vw / 2 + 570 - rs * 0.4);
-  const sy = vh - (small ? 48 : 64);
+  const sx = Math.min(vw - rs * 0.62, vw / 2 + 570 * u - rs * 0.4);
+  const sy = vh - (small ? 48 : 64 * u);
   const c1x = Math.min(vw * 1.05, sx + vw * 0.22);
   const c1y = vh * 0.28;
   const c2x = vw * 0.28;
@@ -154,7 +157,7 @@ export const ROCKS = [
   { x0: 135, y0: 22, d: 27, delay: 6, s: 36, spin: 11 },
 ];
 
-export const SPACE_CSS = `
+export const SPACE_CSS = remCss(`
 @keyframes ct-fly{from{transform:translate3d(0,0,0)}to{transform:translate3d(-125vw,105vw,0)}}
 @keyframes ct-spin{to{transform:rotate(360deg)}}
 @keyframes ct-twinkle{0%,100%{opacity:.55}50%{opacity:1}}
@@ -177,7 +180,7 @@ export const SPACE_CSS = `
   .ct-rocket-img{filter:none!important}
 }
 @media (prefers-reduced-motion:reduce){.ct-fly,.ct-rock,.ct-space-anim,.ct-space-anim svg{animation:none!important}}
-`;
+`);
 
 // the planet we land on: a real Earth photo texture (public/space/earth.webp, India near the top),
 // with a plain blue gradient underneath as a fallback while the image loads
@@ -433,6 +436,7 @@ export function RocketJourney({ children }) {
           <div
             ref={bd}
             data-theme-lock="dark"
+            data-nav-bar="off"
             data-theme-scope="home"
             data-theme-lock-except=".soh-panel"
             style={{
@@ -466,14 +470,14 @@ export function RocketJourney({ children }) {
             {/* shooting stars */}
             {STREAKS.map((m, i) => (
               <div key={`s${i}`} className="ct-fly" style={{ "--d": `${m.d}s`, "--delay": `${m.delay}s`, left: `${m.x0}vw`, top: `${m.y0}vh`, opacity: 1 }}>
-                <i className="ct-streak" style={{ "--w": `${m.w}px` }} />
+                <i className="ct-streak" style={{ "--w": `${m.w / 16}rem` }} />
               </div>
             ))}
             {/* burning space rocks with fiery tails */}
             {ROCKS.map((m, i) => (
               <div key={`r${i}`} className="ct-fly" style={{ "--d": `${m.d}s`, "--delay": `${m.delay}s`, left: `${m.x0}vw`, top: `${m.y0}vh`, opacity: 1 }}>
-                <i className="ct-tail" style={{ "--s": `${m.s}px`, "--h": `${m.s * 0.7}px` }} />
-                <i className="ct-rock" style={{ "--s": `${m.s}px`, "--spin": `${m.spin}s` }} />
+                <i className="ct-tail" style={{ "--s": `${m.s / 16}rem`, "--h": `${(m.s * 0.7) / 16}rem` }} />
+                <i className="ct-rock" style={{ "--s": `${m.s / 16}rem`, "--spin": `${m.spin}s` }} />
               </div>
             ))}
             <div
@@ -516,7 +520,7 @@ export function RocketJourney({ children }) {
                 top: 0,
                 opacity: 0,
                 whiteSpace: "nowrap",
-                font: "500 13px/14px Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
+                font: "500 0.8125rem/0.875rem Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif",
                 letterSpacing: ".1em",
                 textTransform: "uppercase",
                 color: INK,

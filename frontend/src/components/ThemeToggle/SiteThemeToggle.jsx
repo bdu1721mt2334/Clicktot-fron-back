@@ -7,6 +7,7 @@
 // ("Day mode available") slides out from under the switch for ~3s and the switch gives a soft pulse – it never blocks
 // clicks or moves anything on the page.
 // Self-contained: every style this file needs is injected once by ensureStyles(), so copying this one file is enough.
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "motion/react";
@@ -21,7 +22,7 @@ const READY_COOLDOWN_MS = 2500; // only stops flicker when stopping right on a s
 
 /* ───────────── styles (injected once, so this file works on its own) ───────────── */
 const STYLE_ID = "ct-switch-lock-styles";
-const CSS = `
+const CSS = remCss(`
 /* locked: 50% opacity only – the frosted glass (backdrop blur) is turned off so nothing looks blurred */
 .ct-switch.is-locked,
 html[data-nav-tone] .ct-switch.is-locked {
@@ -127,7 +128,7 @@ html[data-nav-tone="light"] .ct-switch.is-locked { background: rgb(246, 243, 236
   .ct-switch.is-ready .ct-switch-ico:not(.is-on) svg,
   .ct-ready-pop::after { animation: none; }
 }
-`;
+`);
 function ensureStyles() {
   if (typeof document === "undefined" || document.getElementById(STYLE_ID)) return;
   const el = document.createElement("style");

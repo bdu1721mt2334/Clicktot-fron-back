@@ -1,4 +1,5 @@
 // Purpose: Clicktots Liquid Dye WebGL2 Button (adapted from demo.html with lazy WebGL2 pooling to prevent context exhaustion).
+import { useUiScale } from "@/hooks/useUiScale";
 import { forwardRef, useEffect, useRef, useState } from "react";
 import "./LiquidDyeButton.css";
 
@@ -71,7 +72,7 @@ const ME = 0.3;
 
 const DEFAULTS = {
   link: "",
-  label: "View Projects",
+  label: "Our Clients",
   textColor: "#03152B",
   buttonWidth: 200,
   buttonHeight: 46,
@@ -619,17 +620,19 @@ export const LiquidDyeButton = forwardRef(function LiquidDyeButton(
   forwardedRef
 ) {
   const preset = SIZE_PRESETS[size] || SIZE_PRESETS.md;
+  const ui = useUiScale(); // big screens: the button grows with the rest of the design
   const textContent = typeof label === "string" ? label : typeof children === "string" ? children : "";
   const cleanText = String(textContent || "").trim() || DEFAULTS.label;
   const displayLabel = arrow ? `${cleanText}  ${typeof arrow === "string" ? arrow : "↗"}` : cleanText;
   const lines = [displayLabel];
 
-  const mergedFont = { fontSize: preset.fontSize, ...font };
-  const resolvedHeight = Math.max(30, buttonHeight ?? preset.height);
-  const resolvedWidth = Math.max(
+  const baseFont = { fontSize: preset.fontSize, ...font };
+  const mergedFont = ui === 1 ? baseFont : { ...baseFont, fontSize: numOr(baseFont.fontSize, preset.fontSize) * ui };
+  const resolvedHeight = Math.round(Math.max(30, buttonHeight ?? preset.height) * ui);
+  const resolvedWidth = Math.round(ui * Math.max(
     108,
-    buttonWidth ?? Math.max(preset.minWidth, estimateWidth(displayLabel, numOr(mergedFont.fontSize, preset.fontSize)))
-  );
+    buttonWidth ?? Math.max(preset.minWidth, estimateWidth(displayLabel, numOr(baseFont.fontSize, preset.fontSize)))
+  ));
 
   const m = { ...COLORS_DEFAULTS, ...colors };
   const s = { ...PLACEMENT_DEFAULTS, ...placement };

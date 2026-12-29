@@ -1,6 +1,7 @@
 // Purpose: "Tools we use" on a service page: a dark box the tool logos drop into as balls. Logos are white;
 // hover / touch a ball and it lights up in the tool's real colours with a glow, and the caption says what
 // we use it for. Balls can be grabbed and thrown, and "Drop again" re-runs the rain.
+import { uiScale } from "@/lib/uiScale";
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Hand } from "lucide-react";
 import { toolLogo } from "./toolLogos";
@@ -61,7 +62,7 @@ export default function ToolBox({ service }) {
     let litTimer = 0;
 
     // ball size follows the box width: about 6 balls fit across
-    const radiusFor = (w) => Math.max(22, Math.min(40, w / 12.5));
+    const radiusFor = (w) => Math.max(22, Math.min(40 * uiScale(), w / 12.5));
     const place = (b, i) => {
       const el = ballRefs.current[i];
       if (!el) return;

@@ -21,6 +21,7 @@
  * the focused row.
  * Reduced motion: the photo appears in place without trailing or tilt.
  */
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -230,7 +231,7 @@ export function HoverIndexList({
   );
 }
 
-const css = `
+const css = remCss(`
 :where(.fd-hil,.fd-hil *){box-sizing:border-box;margin:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;list-style:none;border:0;background:none}
 :where(.fd-hil,.fd-hil *)::before,:where(.fd-hil,.fd-hil *)::after{box-sizing:border-box}
 :where(.fd-hil img){display:block}
@@ -303,4 +304,4 @@ const css = `
 @media (prefers-reduced-motion:reduce){
   .fd-hil *{transition-duration:1ms!important}
 }
-`;
+`);

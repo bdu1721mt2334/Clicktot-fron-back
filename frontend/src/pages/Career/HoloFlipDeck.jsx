@@ -6,6 +6,7 @@
 //   - Back: Important role details (Location, Experience, Key Skills) + "More Details & Apply" button.
 //   - Pressing "More" flips that card back to its front, measures its image rect, and hands it to
 //     onKnowMore(slug, { rect, src, radius }) for the fly-to-detail transition.
+import { uiScale } from "@/lib/uiScale";
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, forwardRef } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
@@ -945,9 +946,10 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
     return () => ro.disconnect();
   }, []);
 
+  const ui = uiScale(); // big screens
   const cx = box.w / 2;
   const lineY = (box.h * DEFAULTS.lineY) / 100;
-  const sag = DEFAULTS.lineSag;
+  const sag = DEFAULTS.lineSag * ui;
   const lineWidthPct = twoUp ? 84 : 74;
   const lineHalf = (box.w * lineWidthPct) / 200;
   const x0 = cx - lineHalf;
@@ -959,7 +961,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
     return lineY + 4 * t * (1 - t) * sag;
   };
 
-  const maxCardW = twoUp ? Math.max(180, (box.w - 168 - 44) / 2) : box.w * 0.78;
+  const maxCardW = twoUp ? Math.max(180, (box.w - (168 + 44) * ui) / 2) : box.w * 0.78;
   const midBeadY = lineY + sag;
   const room = Math.max(
     0.1,
@@ -973,7 +975,7 @@ export default function HoloFlipDeck({ onKnowMore, returning = false, onReturnMe
   const stringLen = px(DEFAULTS.stringLength);
   const cardOffset = stringLen + px(6);
 
-  const gap = twoUp ? Math.max(28, Math.min(84, (box.w - 168 - Wc * 2) * 0.45)) : 0;
+  const gap = twoUp ? Math.max(28, Math.min(84 * ui, (box.w - 168 * ui - Wc * 2) * 0.45)) : 0;
   const stepX = twoUp ? Wc + gap : Math.min(box.w * 0.65, Wc + 120);
   const slots = twoUp
     ? [

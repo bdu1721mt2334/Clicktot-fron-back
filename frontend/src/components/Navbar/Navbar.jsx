@@ -178,6 +178,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
   const [onLightSurface, setOnLightSurface] = useState(false);
   // true while an always-dark section (space hero, About robot reveal, Branches, footer…) sits under the day / dark switch
   const [themeLocked, setThemeLocked] = useState(false);
+  const [overScene, setOverScene] = useState(true); // a full-screen space scene is behind the top bar
 
   useEffect(() => {
     document.documentElement.dataset.navTone = onLightSurface ? "light" : "dark";
@@ -281,6 +282,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
       const shutterEl = document.querySelector("[data-shutter-light]");
       const shutterLight = shutterEl?.getAttribute("data-shutter-light") === "1";
       let verdict = false;
+      let scene = false;
       const marked = document.querySelectorAll("[data-theme-lock]");
       for (let i = 0; i < marked.length; i++) {
         const el = marked[i];
@@ -299,7 +301,9 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
           if (skip) continue;
         }
         verdict = el.dataset.themeLock === "dark"; // later in the page = on top = wins
+        scene = el.dataset.navBar === "off";
       }
+      setOverScene(scene);
       if (verdict !== last) {
         last = verdict;
         setThemeLocked(verdict);
@@ -331,6 +335,28 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
   }, [pathname]);
 
   const headerRef = useRef(null);
+
+  // Once a page is scrolled, a solid bar sits behind the logo, so page text never runs through it.
+  // It stays away over the space scenes (hero, rocket flight …): those are marked data-nav-bar="off".
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const inner = pathname.replace(/\/+$/, "") !== "";
+    const check = () => {
+      if (!inner) return setScrolled(window.scrollY > 12);
+      const pages = document.querySelectorAll("[data-entry-page]:not([data-entry-page='home'])");
+      const page = pages[pages.length - 1]; // the page on top
+      setScrolled(!!page && page.scrollTop > 12);
+    };
+    check();
+    const late = setTimeout(check, 700); // the new page has replaced the old one by now
+    const onScroll = (e) => { if (e.target === document || e.target?.dataset?.entryPage) check(); };
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true }); // pages scroll inside their own box
+    return () => {
+      clearTimeout(late);
+      window.removeEventListener("scroll", onScroll, { capture: true });
+    };
+  }, [pathname]);
+  const stuck = scrolled && !overScene;
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 1024) return undefined;
     let t = 0;
@@ -373,6 +399,8 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
     <>
       <header
         ref={headerRef}
+        data-stuck={stuck ? "1" : undefined}
+        data-tone={onLightSurface ? "light" : "dark"}
         className="ct-nav fixed top-0 inset-x-0 z-[9150] pointer-events-none pt-4 sm:pt-6"
       >
         <div className="ct-container relative flex items-center justify-between gap-3">

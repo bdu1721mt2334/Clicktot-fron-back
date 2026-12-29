@@ -11,15 +11,15 @@ export interface Note { id: string; kind: NoteKind; text: string; name: string; 
 // with a stand-in face. Add `photo: "/img/people/file.webp"` only with the client's own photo.
 export const DEFAULT_NOTES: Note[] = [
   {
-    id: "rathish", kind: "index", x: 1.5, y: 36, rot: -3, w: 300, name: "Rathish K", meta: "Owner · Star Sea Food",
+    id: "rathish", kind: "index", x: 1.5, y: 36, rot: -3, w: 300, name: "Rathish K", meta: "Owner · Seafood business",
     text: "Working with Clicktots was seamless. Their AI-driven local SEO and campaign tracking delivered our entire project right on the scheduled date."
   },
   {
-    id: "vikram", kind: "sticky", x: 27.5, y: 4, rot: 4, w: 232, name: "Vikram Khanna", meta: "Marketing Manager · Icon Media",
+    id: "vikram", kind: "sticky", x: 27.5, y: 4, rot: 4, w: 232, name: "Vikram Khanna", meta: "Marketing Manager · Entertainment",
     text: "Their SEO, content and social strategies were a game-changer for our event and entertainment presence."
   },
   {
-    id: "mohammed", kind: "kraft", x: 48, y: 58, rot: -2, w: 300, name: "Mohammed Adik", meta: "CEO · NiloDesigners",
+    id: "mohammed", kind: "kraft", x: 48, y: 58, rot: -2, w: 300, name: "Mohammed Adik", meta: "CEO · Design studio",
     text: "A remarkable mix of creative craft, AI digital know-how and professionalism. They scaled our brand visibility faster than any agency we’ve tried."
   },
   {
@@ -27,7 +27,7 @@ export const DEFAULT_NOTES: Note[] = [
     text: "Clicktots boosted our travel site’s search visibility and high-intent leads through smart, predictive SEO. Noticeable results within weeks."
   },
   {
-    id: "ramisha", kind: "pink", x: 3, y: 430, rot: 5, w: 270, name: "Ramisha Mol", meta: "Icon Legal Services",
+    id: "ramisha", kind: "pink", x: 3, y: 430, rot: 5, w: 270, name: "Ramisha Mol", meta: "Legal services",
     text: "Their targeted Google Ads architecture transformed our client pipeline — qualified consultations instead of wasted clicks."
   },
   {
@@ -35,7 +35,7 @@ export const DEFAULT_NOTES: Note[] = [
     text: "Day 1: full AI audit & funnel architecture. Day 30: live campaigns, transparent ROI telemetry and compounding organic traffic."
   },
   {
-    id: "eumax", kind: "index", x: 67, y: 450, rot: 2, w: 320, name: "Eumaxindia Team", meta: "B2B Web & SEO",
+    id: "b2b", kind: "index", x: 67, y: 450, rot: 2, w: 320, name: "B2B client team", meta: "B2B Web & SEO",
     text: "Full website modernisation and technical SEO shipped in 30 days. Proactive, detail-oriented and genuinely results-driven."
   },
 ];

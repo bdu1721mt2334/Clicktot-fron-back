@@ -1,4 +1,5 @@
 // Purpose: Render the scroll-driven 3D work showcase and its live project video cards.
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PERF, dprGL, androidPhone } from "@/lib/perf";
@@ -102,7 +103,7 @@ function WorkPlayer() {
             <span aria-live="polite">{index + 1} / {WORK.length} · {title}</span>
             <button type="button" aria-label="Next project" onClick={() => select((index + 1) % WORK.length)}>→</button>
           </div>
-          <a href="/projects">View all work ↗</a>
+          <a href="/clients">See our clients ↗</a>
         </div>
       </div>
     </section>
@@ -538,7 +539,7 @@ function WorkRibbon({ onFailure }) {
   );
 }
 
-const css = `
+const css = remCss(`
 .wm-root{--wm-bg:#0a0a0b;--wm-ink:#f4f1ea;--wm-mid:#8d8b86;--wm-line:rgba(244,241,234,.14);position:relative;width:100%;background:var(--wm-bg);color:var(--wm-ink);overflow-x:clip}
 .wm-track{position:relative}
 .wm-player{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:4vw}
@@ -598,6 +599,6 @@ const css = `
   .wm-mid{display:none}
   .wm-bot p{max-width:20em;font-size:11px}
 }
-`;
+`);
 
 export default WorkInMotion;

@@ -1,6 +1,7 @@
 // Purpose: Implement the AboutReveal pages module, keeping this responsibility separate for maintainability.
 
 // Purpose: Implement the AboutReveal pages module, keeping this responsibility separate for maintainability.
+import { uiScale } from "@/lib/uiScale";
 import { Fragment, useRef, useEffect, useCallback } from "react";
 import { useScroll, useMotionValueEvent } from "motion/react";
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
@@ -53,8 +54,8 @@ const easeInOutCubic = (t) =>
 const map = (p, a, b, from, to) => from + (to - from) * clamp01((p - a) / (b - a));
 
 const pillSize = (w) => ({
-  pw: Math.min(w * 0.28, 400),
-  ph: Math.min(w * 0.11, 150),
+  pw: Math.min(w * 0.28, 400 * uiScale()),
+  ph: Math.min(w * 0.11, 150 * uiScale()),
 });
 
 export function AboutReveal() {
@@ -229,6 +230,7 @@ export function AboutReveal() {
     <section
       data-nav-surface="dark"
       data-theme-lock="dark"
+      data-nav-bar="off"
       data-theme-scope="home"
       data-nav-section="about"
       className="relative z-10 w-full"
@@ -282,7 +284,7 @@ export function AboutReveal() {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: "0 16px",
+            padding: "0 1rem",
             pointerEvents: "none",
             opacity: 0,
             willChange: "transform, opacity",
@@ -313,7 +315,7 @@ export function AboutReveal() {
               // the middle, where the video pill opens – on phones "Human" used to push it off-centre
               gridTemplateColumns: "minmax(0,1fr) auto minmax(0,1fr)",
               alignItems: "center",
-              columnGap: "clamp(10px, 2vw, 24px)",
+              columnGap: "clamp(10px, 2vw, 1.5rem)",
               width: "100%",
               lineHeight: 1,
               letterSpacing: "-0.025em",

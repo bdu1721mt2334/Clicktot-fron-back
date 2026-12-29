@@ -15,7 +15,7 @@ export const SIDE_NAV_ITEMS = [
   { id: "home", label: "Home", hint: "Back to launch" },
   { id: "about", label: "About", hint: "Inside our AI engine" },
   { id: "services", label: "Services", hint: "5 mission paths", hasSub: true },
-  { id: "projects", label: "Projects", hint: "Work we are proud of" },
+  { id: "clients", label: "Clients", hint: "Brands that trust us" },
   { id: "casestudy", label: "Case Study", hint: "Results, in detail" },
   { id: "blogs", label: "Blogs", hint: "Insights and ideas" },
   { id: "career", label: "Career", hint: "Join the crew" },

@@ -1,4 +1,5 @@
 // Purpose: Implement the HandwrittenNotes components module, keeping this responsibility separate for maintainability.
+import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { DEFAULT_NOTES, type Note, type NoteKind } from "./testimonials";
 
@@ -152,7 +153,7 @@ export function HandwrittenNotes({
         tabIndex={0}
         aria-roledescription="movable note"
         aria-label={`Note from ${n.name}, ${n.meta}: ${n.text}`}
-        style={{ left: `${n.x}%`, ["--ny" as string]: `${n.y}px`, width: n.w, zIndex: z, transform: `rotate(${n.rot}deg)`, ["--rot" as string]: `${n.rot}deg` }}
+        style={{ left: `${n.x}%`, ["--ny" as string]: `${n.y / 16}rem`, width: `${n.w / 16}rem`, zIndex: z, transform: `rotate(${n.rot}deg)`, ["--rot" as string]: `${n.rot}deg` }}
         onPointerDown={onDown(n.id)}
         onPointerMove={onMove(n.id)}
         onPointerUp={onUp(n.id)}
@@ -219,7 +220,7 @@ const SANS = `Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe
 const MONO = `Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif`;
 const HAND = `Inter Tight Variable, Inter Tight, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif`;
 
-const css = `
+const css = remCss(`
 .fd-hwn,.fd-hwn *,.fd-hwn *::before,.fd-hwn *::after{box-sizing:border-box}
 .fd-hwn{--fd-ease-out:cubic-bezier(.22,1,.36,1);--fd-spring:cubic-bezier(.34,1.56,.64,1);--fd-dur-1:120ms;--fd-dur-2:240ms;--fd-dur-3:420ms;
   --fd-hwn-mat:#1E3B30;--fd-hwn-grid:rgba(214,232,214,.09);--fd-hwn-grid2:rgba(214,232,214,.18);--fd-hwn-cream:#EFE8D6;--fd-hwn-mut:#9DB5A6;--fd-hwn-ink:#2A2620;--fd-hwn-marker:#F2C14E;
@@ -313,4 +314,4 @@ const css = `
 @keyframes fd-hwn-swipe{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.fd-hwn *{transition-duration:1ms!important}}
 @media (prefers-contrast:more){.fd-hwn-note{box-shadow:0 0 0 1px #000}}
-`;
+`);

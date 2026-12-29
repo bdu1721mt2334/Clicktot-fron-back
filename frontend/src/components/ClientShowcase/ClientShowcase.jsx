@@ -1,3 +1,4 @@
+import { uiScale } from "@/lib/uiScale";
 import { androidPhone } from "@/lib/perf";
 // Purpose: Implement the ClientShowcase components module, keeping this responsibility separate for maintainability.
 import { useEffect, useRef, useState } from "react";
@@ -8,9 +9,8 @@ import ClientBackground from "./ClientBackground";
 import "./ClientShowcase.css";
 
 /* ------------------------------------------------------------------ *
- *  CLIENTS – real logos (public/clients/*.webp / .png) + 5 real clients shown as
- *  text wordmarks until their logo files are added.
- *  To swap a wordmark later: replace `sample` with `src: "/clients/xyz.webp"`.
+ *  CLIENTS – real logos (public/clients/*.webp / .png), the same companies as the Clients page (src/lib/clients.js).
+ *  No logo file yet? Use `sample: { text, color, size }` instead of `src` to show the name as text.
  *  hoverBg : circle colour when hovered / held (default white)
  *  glow    : colour of the light that blooms around the ball
  *  w / h   : logo size inside the ball, in % (optional)
@@ -19,23 +19,18 @@ import "./ClientShowcase.css";
  * ------------------------------------------------------------------ */
 const CLIENTS = [
   { name: "Climate Changers", src: "/clients/climate.webp", glow: "#3f63c9", w: 74, h: 30 },
-  { name: "Eumaxindia", sample: { text: "Eumaxindia", color: "#0B6FB8", size: 30 }, glow: "#3b9be0" },
   { name: "Shaya", src: "/clients/shaya.webp", glow: "#c42f45", w: 52, h: 58 },
-  { name: "Icon Legal Services", sample: { text: "Icon Legal", color: "#7a4a1f", size: 31 }, glow: "#c98a4b" },
-  { name: "Icon Gift Box", src: "/clients/icongift.webp", glow: "#f2b632", w: 76, h: 40 },
-  { name: "Icon Media Entertainment", sample: { text: "Icon Media", color: "#6d28d9", size: 30 }, glow: "#8b5cf6" },
   { name: "Mani Mathew", src: "/clients/manimathew.webp", glow: "#1d8fa8", w: 58, h: 52 },
-  { name: "Star Sea Food", sample: { text: "Star Sea Food", color: "#0f766e", size: 25 }, glow: "#14b8a6" },
   { name: "KingMakers IAS Academy", src: "/clients/kingmakers.webp", glow: "#1d3f9a", w: 76, h: 34 },
-  { name: "NiloDesigners", sample: { text: "NiloDesigners", color: "#1e3a8a", size: 24 }, glow: "#3b82f6" },
   { name: "Anil Foods", src: "/clients/anil.webp", glow: "#f9a21f", w: 54, h: 60 },
   { name: "MakeMyTrip", src: "/clients/makemytrip.webp", glow: "#e7362a", w: 76, h: 40, fit: true },
   { name: "Mahalakshmi", src: "/clients/Mahalakshmi.webp", glow: "#d4a017", w: 62, h: 66, fit: true },
-  { name: "Cubic Holidays", src: "/clients/cubicholiday.webp", glow: "#1d8fd6", w: 82, h: 42, fit: true },
+  { name: "Cubix Holidays", src: "/clients/cubicholiday.webp", glow: "#1d8fd6", w: 82, h: 42, fit: true },
   { name: "Polo", src: "/clients/polo.webp", glow: "#1e3a8a", w: 72, h: 46, fit: true },
   { name: "Rixo", src: "/clients/rixo.webp", glow: "#ef4444", w: 78, h: 42, fit: true },
   { name: "SMIT", src: "/clients/smit.webp", glow: "#2563eb", w: 78, h: 40, fit: true },
   { name: "SSI TMT Bars", src: "/clients/ssi.png", glow: "#c62828", w: 74, h: 42, fit: true },
+  { name: "Pioneer", src: "/clients/page/pioneer.webp", glow: "#2457d6", w: 66, h: 66 },
   { name: "St. Joseph University", src: "/clients/stjoseph%20university.webp", glow: "#7c2d12", w: 68, h: 68, fit: true },
 ];
 
@@ -189,11 +184,11 @@ export default function ClientShowcase() {
 
     const radiusFor = (w, h) => {
       if (w >= 1024 && (w <= 1480 || h <= 820)) {
-        return Math.max(40, Math.min(58, w / 22));
+        return Math.max(40, Math.min(58 * uiScale(), w / 22));
       }
       // phones: smaller balls so the bigger client list still sits below the heading
       if (w < 600) return Math.max(32, w / 11.5);
-      return Math.max(40, Math.min(74, w / 15.5));
+      return Math.max(40, Math.min(74 * uiScale(), w / 15.5));
     };
 
     const place = (b, i) => {

@@ -1,3 +1,4 @@
+import { uiScale } from "@/lib/uiScale";
 import { androidPhone } from "@/lib/perf";
 import { phoneView } from "@/components/MobileEntry";
 // Purpose: The rocket story of a service page – a scroll-driven "short film" with real 3D models.
@@ -205,7 +206,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
     const badge = hero?.querySelector("[data-rk-origin]");
     const scroller = findScroller(root);
 
-    const G = { vw: 0, vh: 0, H: 240, O: [0, 0], C: [0, 0], L: 1, badgeH: 40, mobile: false, parts: [], s3: null };
+    const G = { vw: 0, vh: 0, H: 240, O: [0, 0], C: [0, 0], L: 1, u: 1, badgeH: 40, mobile: false, parts: [], s3: null };
     let active = false;
     let lastKey = "";
     let target = 0;
@@ -250,17 +251,18 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
       const vh = st.offsetHeight;
       if (!vw || !vh) return;
       const mobile = vw < 900;
-      Object.assign(G, { vw, vh, mobile });
-      G.H = Math.round(mobile ? vh * 0.16 : clamp(vh * 0.32, 200, 300)); // shuttle stack height while climbing
+      const u = uiScale(); // big screens
+      Object.assign(G, { vw, vh, mobile, u });
+      G.H = Math.round(mobile ? vh * 0.16 : clamp(vh * 0.32, 200, 300 * u)); // shuttle stack height while climbing
       const r = rocketRef.current;
       if (r) {
         r.style.width = `${Math.round(G.H * 0.32)}px`;
         r.style.height = `${G.H}px`;
       }
-      G.swing = mobile ? vw * 0.2 : clamp(vw * 0.15, 150, 260);
+      G.swing = mobile ? vw * 0.2 : clamp(vw * 0.15, 150, 260 * u);
       // Moon scene: orbiter in the midground (left), astronaut + flag in the foreground
       G.groundY = vh * (mobile ? 0.64 : 0.7);
-      G.landLen = mobile ? vw * 0.74 : clamp(vw * 0.44, 460, 780); // orbiter length on screen (big enough to read the hatch + stairs)
+      G.landLen = mobile ? vw * 0.74 : clamp(vw * 0.44, 460, 780 * u); // orbiter length on screen (big enough to read the hatch + stairs)
       G.landX = mobile ? vw * 0.5 : Math.max(vw * 0.1 + G.landLen * 0.4, vw * 0.1) + vw * 0.02; // nose stays on screen
       G.footY = vh * (mobile ? 0.94 : 0.92);
       G.astroH = vh * (mobile ? 0.2 : 0.25); // astronaut height in the foreground
@@ -611,15 +613,15 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
       let avoided = 0;
       T.gaps.forEach((gp, i) => {
         const y = cy + (s - gp.mid) * vh * 1.7;
-        const size = mobile ? 86 : clamp(vw * 0.085, 90, 140);
-        const x = cx - gp.dir * (mobile ? vw * 0.14 : clamp(vw * 0.07, 70, 120));
+        const size = mobile ? 86 : clamp(vw * 0.085, 90, 140 * G.u);
+        const x = cx - gp.dir * (mobile ? vw * 0.14 : clamp(vw * 0.07, 70, 120 * G.u));
         const vis = y > -size && y < vh + size && s < T.moon && alt > 0.55;
         if (vis) rocks.push({ x, y, size, z: 0, rx: gp.g * 1.3 + s * 0.6, ry: gp.g * 0.7 + s * 0.4, spin: 0.25, prio: 0 });
         // two medium rocks around the path
         [-1, 1].forEach((k) => {
           const y2 = cy + (s - gp.mid - k * 0.18) * vh * 1.5;
-          const x2 = cx + k * gp.dir * (mobile ? vw * 0.36 : clamp(vw * 0.3, 260, 440));
-          if (y2 > -60 && y2 < vh + 60 && s < T.moon && alt > 0.55) rocks.push({ x: x2, y: y2, size: mobile ? 34 : 54, z: -2, rx: s * 0.8 + k, ry: s * 0.5 + i, spin: 0.35, prio: 1 });
+          const x2 = cx + k * gp.dir * (mobile ? vw * 0.36 : clamp(vw * 0.3, 260, 440 * G.u));
+          if (y2 > -60 && y2 < vh + 60 && s < T.moon && alt > 0.55) rocks.push({ x: x2, y: y2, size: mobile ? 34 : 54 * G.u, z: -2, rx: s * 0.8 + k, ry: s * 0.5 + i, spin: 0.35, prio: 1 });
         });
         if (s >= gp.mid) avoided = i + 1;
         const tag = tagRefs.current[i];
@@ -925,7 +927,7 @@ export default function RocketStory({ service, story, simpleSteps = false }) {
       aria-labelledby={`rk-title-${service.slug}`}
     >
       {/* ═══ BACKDROP (under the pinned hero): space, dusk, sky, ground, clouds, Earth + moonscape ═══ */}
-      <div ref={bdRef} className="rk-backdrop" data-theme-lock="dark" data-theme-scope="inner" style={{ ...layer, zIndex: 0 }} aria-hidden="true">
+      <div ref={bdRef} className="rk-backdrop" data-theme-lock="dark" data-nav-bar="off" data-theme-scope="inner" style={{ ...layer, zIndex: 0 }} aria-hidden="true">
         <style>{SPACE_CSS}</style>
         <div ref={bgRef} className="rk-milkyway" />
         <div className="rk-nebula" />

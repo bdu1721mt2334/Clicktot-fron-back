@@ -1,4 +1,4 @@
-// Purpose: Smooth (Lenis) scrolling for full-screen overlay pages, shared by Projects, Blog, Career,
+// Purpose: Smooth (Lenis) scrolling for full-screen overlay pages, shared by Clients, Blog, Career,
 //   Case Study and the Service pages.
 //   Why it matters: every overlay ends with the site footer, which is position:fixed (revealed from underneath).
 //   Browsers do NOT chain wheel scrolling from a fixed element into the scroller behind it, so with plain native

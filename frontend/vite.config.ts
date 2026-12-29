@@ -4,6 +4,17 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 import {securityHeaders} from './scripts/security-headers';
+import {KEEP_PX, pxToRem} from './src/lib/pxToRem.js';
+
+// Big screens: px sizes in the CSS become rem, so the whole design can grow with the screen (see src/lib/pxToRem.js)
+const bigScreens: any = {
+  postcssPlugin: 'px-to-rem',
+  Declaration(d: {prop: string; value: string; parent?: {selector?: string; parent?: {params?: string}}}) {
+    if (d.prop.startsWith('stroke') || KEEP_PX.test(d.parent?.selector || '') || KEEP_PX.test(d.parent?.parent?.params || '')) return;
+    const v = pxToRem(d.value);
+    if (v !== d.value) d.value = v;
+  },
+};
 
 function nonBlockingCssPlugin(): Plugin {
   return {
@@ -21,6 +32,7 @@ function nonBlockingCssPlugin(): Plugin {
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss(), nonBlockingCssPlugin(), securityHeaders()],
+    css: {postcss: {plugins: [bigScreens]}},
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),

@@ -1,5 +1,5 @@
 import { PHONE_STILL } from "@/lib/perf";
-// Purpose: Page state machine shared by the Blog, Career, Case Study, Services and Projects overlays.
+// Purpose: Page state machine shared by the Blog, Career, Case Study, Services and Clients overlays.
 //   hidden → opening → idle → closing (back to home: shrink into the button) | handoff (to another inner page:
 //   stay put under the next page for a moment) → hidden.
 //   The content is mounted from the very first frame of "opening", so it is revealed INSIDE the growing shape.

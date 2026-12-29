@@ -1,4 +1,5 @@
 // Purpose: Scroll-driven 3D Services Ring Gallery optimized for zero layout-thrash 120fps motion.
+import { uiScale } from "@/lib/uiScale";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { onFrame, scrollRect, wakeLoop, keepLoopAlive } from "@/lib/scroll";
@@ -477,20 +478,24 @@ export default function RingGallery({ overlapTop = true }) {
 
       const ce = power2InOut(cover);
       if (pageRef.current) pageRef.current.style.opacity = ce.toFixed(3);
+      // big screens: everything below is worked out in "laptop pixels" (vw, vh) and multiplied by u when it is written
+      const u = uiScale();
+      const vw = ww / u;
+      const vh = hh / u;
       const base = ww <= 820 ? 10 : 16;
-      const frameTopNum = base + (Math.max(base, metrics.textH) - base) * ce;
-      const frameTopStr = `${frameTopNum.toFixed(1)}px`;
+      const frameTopNum = base + (Math.max(base, metrics.textH / u) - base) * ce;
+      const frameTopStr = `${(frameTopNum * u).toFixed(1)}px`;
       if (s.lastFrameTop !== frameTopStr) {
         s.lastFrameTop = frameTopStr;
         frame.style.top = frameTopStr;
       }
 
-      const frameH = Math.max(120, hh - frameTopNum - base);
-      const wallScale = ww <= 820 ? 0.8 : hh <= 760 ? 0.9 : 1.1;
-      const fit = Math.min(1.3, (ww - 32) / 1340, (0.82 * hh) / 800) / wallScale;
-      const headerBottom = frameTopNum + metrics.headerBottom + 18;
-      const ringTop = 0.25 * hh * Math.min(1.2, Math.max(0.5, (fit * wallScale) / 0.92));
-      const ringCentreY = Math.min(0.58 * hh, Math.max(0.44 * hh, headerBottom + ringTop));
+      const frameH = Math.max(120, vh - frameTopNum - base);
+      const wallScale = ww <= 820 ? 0.8 : vh <= 760 ? 0.9 : 1.1;
+      const fit = Math.min(1.3, (vw - 32) / 1340, (0.82 * vh) / 800) / wallScale;
+      const headerBottom = frameTopNum + metrics.headerBottom / u + 18;
+      const ringTop = 0.25 * vh * Math.min(1.2, Math.max(0.5, (fit * wallScale) / 0.92));
+      const ringCentreY = Math.min(0.58 * vh, Math.max(0.44 * vh, headerBottom + ringTop));
       const SMALL = ww <= 767 ? 0.68 : ww <= 1023 ? 0.78 : 1; // phones: a bigger card fills the screen better
       const mul = 1 + (SMALL - 1) * expansion;
       const A = wallScale * (fit + (1 - fit) * expansion) * mul;
@@ -505,10 +510,10 @@ export default function RingGallery({ overlapTop = true }) {
       const roll = -20 * (1 - expansion);
       const introOff = ringCentreY - (frameTopNum + frameH / 2);
 
-      wall.style.setProperty("--perspective", `${(pers * A).toFixed(1)}px`);
-      wall.style.setProperty("--origin-y", `${(introOff * (1 - expansion)).toFixed(1)}px`);
-      centre.style.setProperty("--intro-offset", `${(introOff * (1 - expansion) + anchor * A).toFixed(1)}px`);
-      centre.style.setProperty("--intro-x", `${(160 * Math.sin((roll * Math.PI) / 180) * A).toFixed(1)}px`);
+      wall.style.setProperty("--perspective", `${(pers * A * u).toFixed(1)}px`);
+      wall.style.setProperty("--origin-y", `${(introOff * (1 - expansion) * u).toFixed(1)}px`);
+      centre.style.setProperty("--intro-offset", `${((introOff * (1 - expansion) + anchor * A) * u).toFixed(1)}px`);
+      centre.style.setProperty("--intro-x", `${(160 * Math.sin((roll * Math.PI) / 180) * A * u).toFixed(1)}px`);
       centre.style.setProperty("--intro-tilt", `${tilt.toFixed(2)}deg`);
       centre.style.setProperty("--intro-roll", `${roll.toFixed(2)}deg`);
       centre.style.setProperty("--intro-scale", `${((fit + (1 - fit) * expansion) * mul).toFixed(4)}`);
@@ -584,7 +589,7 @@ export default function RingGallery({ overlapTop = true }) {
         }
         if (!hidden) {
           const flip = z > flipZ ? " rotateY(180deg)" : "";
-          el.style.transform = `translate3d(${x.toFixed(2)}px,0,${(z + lift).toFixed(2)}px) rotateY(${yaw.toFixed(2)}deg) scale(${(
+          el.style.transform = `translate3d(${(x * u).toFixed(2)}px,0,${((z + lift) * u).toFixed(2)}px) rotateY(${yaw.toFixed(2)}deg) scale(${(
             baseCardScale * focusScale
           ).toFixed(4)})${flip}`;
         }
@@ -605,7 +610,7 @@ export default function RingGallery({ overlapTop = true }) {
             wrap.style.transform =
               Math.abs(ti.rx) < 0.01 && Math.abs(ti.ry) < 0.01 && Math.abs(ti.rz) < 0.02
                 ? "none"
-                : `translateZ(${ti.rz.toFixed(1)}px) rotateX(${ti.rx.toFixed(2)}deg) rotateY(${ti.ry.toFixed(2)}deg)`;
+                : `translateZ(${(ti.rz * u).toFixed(1)}px) rotateX(${ti.rx.toFixed(2)}deg) rotateY(${ti.ry.toFixed(2)}deg)`;
           }
         }
       }
@@ -625,8 +630,8 @@ export default function RingGallery({ overlapTop = true }) {
       const pvEl = previewRef.current;
       if (pvEl && activeRef.current && finePointer) {
         const pv = s.pv;
-        const w = 260;
-        const h = 252;
+        const w = 260 * uiScale();
+        const h = 252 * uiScale();
         const { x: px, y: py } = s.pointer;
         if (!pv.left && px + 18 + w > ww - 36) pv.left = true;
         else if (pv.left && px - w - 18 < 36) pv.left = false;

@@ -1,11 +1,9 @@
 import { budgetPhone, whenHeroQuiet } from "@/lib/heroIdle";
-import { PHONE_STILL } from "@/lib/perf";
 // Purpose: Code-split below-the-fold home page sections (including AboutReveal) so the hero paints with minimal initial JS and CSS.
 import { startTransition, useEffect, useRef, useState } from "react";
 import NoiseProblem from "@/components/NoiseProblem/NoiseProblem";
 import { AboutReveal } from "@/pages/About/AboutReveal";
 import ShutterTransition from "@/components/ShutterTransition/ShutterTransition";
-import ProjectsRoute from "@/pages/Projects/ProjectsRoute";
 import RingGallery from "@/components/RingGallery/RingGallery";
 import ClientShowcase from "@/components/ClientShowcase/ClientShowcase";
 import Testimonials from "@/pages/Testimonials/Testimonials";
@@ -76,7 +74,7 @@ export default function HomeRest({ reduced, theme = "light" }) {
     if (typeof window === "undefined" || reduced || location.hash) return LAST;
     return !budgetPhone() && window.scrollY > 10 ? LAST : 1;
   });
-  // About / Projects (or any page) open on top: the rest waits until the visitor is back on the home page,
+  // About (or any page) open on top: the rest waits until the visitor is back on the home page,
   // so the page that is opening does not have to share the phone with it
   const onHome = usePathname().replace(/\/+$/, "") === "";
   useEffect(() => {
@@ -112,9 +110,6 @@ export default function HomeRest({ reduced, theme = "light" }) {
       <NoiseProblem />
       <AboutReveal />
       <ShutterTransition color={orbitColor} />
-      {/* the /projects page itself stays (navbar "Projects", "Explore our work") */}
-      {!PHONE_STILL && <ProjectsRoute />}
-      {/* Key Facts + the Projects slider were removed: straight on to the orbit */}
       {stage >= 2 && <RingGallery overlapTop={false} />}
 
       {stage >= 3 && (
