@@ -36,7 +36,7 @@ export const HUB_CATEGORIES = [
       { slug: "generative-engine-optimization", name: "Generative Engine Optimization (GEO)", sub: "For ChatGPT and Gemini", desc: "Generative Engine Optimization (GEO) improves how your brand is understood by AI tools that generate answers.", image: "/services/art/geo.webp" },
       { slug: "answer-engine-optimization", name: "Answer Engine Optimization (AEO)", sub: "For Direct Answers", desc: "Answer Engine Optimization (AEO) prepares your content to appear as a direct answer in search results.", image: "/services/art/aeo.webp" },
       { slug: "voice-search-optimization", name: "Voice Search Optimization", desc: "We optimise your website and business listings for spoken searches on phones and smart devices.", image: "/services/art/voice.webp" },
-      { slug: "ai-brand-visibility-report", name: "AI Brand Visibility Report", desc: "We review how popular AI tools describe your brand and how often you appear compared with competitors.", image: "/services/photos/p053.webp" },
+      { slug: "ai-brand-visibility-report", name: "AI Brand Visibility Report", desc: "We review how popular AI tools describe your brand and how often you appear compared with competitors.", image: "/services/photos/p008.webp" },
     ],
   },
   {
@@ -68,8 +68,8 @@ export const HUB_CATEGORIES = [
     card: "/services/categories/content-engine.webp",
     image: "/services/pages/content-marketing.webp",
     services: [
-      { slug: "social-media-management", name: "Social Media Management", desc: "We manage your social media pages from planning to reporting.", image: "/services/pages/social-media-marketing.webp" },
-      { slug: "reels-short-videos", name: "Reels and Short Videos", desc: "We produce short videos for Instagram, Facebook and YouTube Shorts.", image: "/services/art/reels.webp" },
+      { slug: "social-media-management", name: "Social Media Management", desc: "We manage your social media pages from planning to reporting.", image: "/services/photos/paid-advertising-4.webp" },
+      { slug: "reels-short-videos", name: "Reels and Short Videos", desc: "We produce short videos for Instagram, Facebook and YouTube Shorts.", image: "/services/steps/online-reputation-management/phase-3.webp" },
       { slug: "website-blog-content-writing", name: "Website and Blog Content Writing", desc: "We write clear and accurate content for websites, blogs and business communication.", image: "/services/photos/content-marketing-3.webp" },
       { slug: "tamil-regional-content", name: "Tamil and Regional Language Content", desc: "We create marketing content in Tamil and other regional languages.", image: "/services/art/regional.webp" },
       { slug: "influencer-celebrity-marketing", name: "Influencer and Celebrity Marketing", desc: "We connect your brand with suitable influencers and celebrities to promote your products or services.", image: "/services/pages/influencer-marketing.webp" },
@@ -145,7 +145,7 @@ export const HUB_CATEGORIES = [
     color: "#F472B6",
     headline: "Use data to plan ahead and respond early",
     blurb: "Our predictive services analyse past business data to estimate future trends. Our proactive services monitor campaigns and websites continuously so that issues can be identified and addressed early. Predictions are estimates that support your planning and decisions.",
-    card: "/services/categories/card-predictive-proactive-growth.webp",
+    card: "/services/categories/card-predictive.webp",
     image: "/services/photos/p009.webp",
     services: [
       { slug: "sales-lead-forecasting", name: "Sales and Lead Forecasting", desc: "We analyse past sales, enquiries and seasonal patterns to estimate future demand.", image: "/services/art/forecasting.webp" },
@@ -182,8 +182,8 @@ export const HUB_CATEGORIES = [
     color: "#FB7185",
     headline: "Build trust and protect your brand image",
     blurb: "Our Public Relations (PR) and reputation services manage how your brand is seen by customers, media and the public. We support positive visibility, monitor feedback and respond to concerns professionally.",
-    card: "/services/categories/card-pr-reputation.webp",
-    image: "/services/photos/p011.webp",
+    card: "/services/categories/card-pr.webp",
+    image: "/services/pages/corporate-identity-branding.webp",
     services: [
       { slug: "online-pr-news-coverage", name: "Online PR and News Coverage", desc: "We communicate your business news to relevant media and online publications.", image: "/services/art/news.webp" },
       { slug: "online-reputation-management", name: "Online Reputation Management (ORM)", desc: "Online Reputation Management (ORM) covers the monitoring and improvement of your brand’s reviews, ratings and search results.", image: "/services/pages/online-reputation-management.webp" },
@@ -200,7 +200,7 @@ export const HUB_CATEGORIES = [
     headline: "Increase product visibility and online sales",
     blurb: "We support online sellers across marketplaces, social media and their own websites. Our services improve product presentation, advertising, customer retention and partner sales.",
     card: "/services/categories/card-ecommerce-marketplace-growth.webp",
-    image: "/services/photos/p012.webp",
+    image: "/services/pages/ecommerce-website-development.webp",
     services: [
       { slug: "amazon-flipkart-marketing", name: "Amazon and Flipkart Marketing", desc: "We manage and improve your product performance on Amazon and Flipkart.", image: "/services/art/marketplace.webp" },
       { slug: "product-listings-catalog", name: "Product Listings and Catalog Management", desc: "We create and maintain accurate product information across your sales channels.", image: "/services/art/catalog.webp" },

@@ -31,7 +31,7 @@ export default {
         gives: "A data and business review.",
         badge: "Ask Better Questions",
         team: ["Business Analyst"],
-        image: "/services/photos/data-analytics-consulting-1.webp",
+        image: "/services/art/aeo.webp",
       },
       {
         mission: "Collecting the right signals",
@@ -70,7 +70,7 @@ export default {
         gives: "A dashboard and action plan.",
         badge: "Plan With Proof",
         team: ["Growth Strategist"],
-        image: "/services/photos/data-analytics-consulting-4.webp",
+        image: "/services/steps/ecommerce-website-development/phase-4.webp",
       },
       {
         mission: "Guiding the next move",
@@ -301,7 +301,7 @@ export default {
           gives: "A clear performance analysis.",
           badge: "See The Return",
           team: ["Marketing Analyst"],
-          image: "/services/photos/p066.webp",
+          image: "/services/steps/email-marketing/phase-2.webp",
         },
         {
           mission: "Building your growth map",
@@ -395,7 +395,7 @@ export default {
           gives: "Test results you can trust.",
           badge: "Test The Change",
           team: ["CRO Specialist"],
-          image: "/services/photos/p085.webp",
+          image: "/services/steps/app-development/phase-2.webp",
         },
         {
           mission: "Guiding the next move",
@@ -476,7 +476,7 @@ export default {
           gives: "A customer insight report.",
           badge: "See The Customer",
           team: ["Insights Specialist"],
-          image: "/services/photos/content-marketing-5.webp",
+          image: "/services/photos/p097.webp",
         },
         {
           mission: "Guiding the next move",
@@ -489,7 +489,7 @@ export default {
           gives: "Insights your teams can apply.",
           badge: "Serve Them Better",
           team: ["Customer Consultant"],
-          image: "/services/photos/ecommerce-marketplace-growth-5.webp",
+          image: "/services/steps/packaging-design/phase-1.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A clear research plan.",
           badge: "Choose The Market",
           team: ["Research Lead"],
-          image: "/services/photos/paid-advertising-1.webp",
+          image: "/services/photos/p115.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -570,7 +570,7 @@ export default {
           gives: "A complete research report.",
           badge: "Move With Facts",
           team: ["Business Consultant"],
-          image: "/services/photos/website-app-development-1.webp",
+          image: "/services/steps/brochure-design/phase-1.webp",
         },
       ],
     },
@@ -638,7 +638,7 @@ export default {
           gives: "A plan that moves into action.",
           badge: "Put Plans Into Action",
           team: ["Project Consultant"],
-          image: "/services/photos/branding-creative-design-5.webp",
+          image: "/services/photos/p117.webp",
         },
         {
           mission: "Guiding the next move",

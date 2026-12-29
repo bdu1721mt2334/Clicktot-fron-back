@@ -113,7 +113,7 @@ export default {
           gives: "A clear audit scope and starting point.",
           badge: "Set The Baseline",
           team: ["SEO Analyst"],
-          image: "/services/photos/p013.webp",
+          image: "/services/photos/p061.webp",
         },
         {
           mission: "Charting the search galaxy",
@@ -544,7 +544,7 @@ export default {
           gives: "Content that websites want to publish.",
           badge: "Create Real Value",
           team: ["Content Writer"],
-          image: "/services/photos/p035.webp",
+          image: "/services/pages/content-marketing.webp",
         },
         {
           mission: "Building your digital constellation",
@@ -557,7 +557,7 @@ export default {
           gives: "Links from relevant websites.",
           badge: "Reach New Worlds",
           team: ["Outreach Specialist"],
-          image: "/services/photos/p036.webp",
+          image: "/services/steps/email-marketing/phase-3.webp",
         },
         {
           mission: "Tracking your search trajectory",

@@ -152,7 +152,7 @@ export default {
           gives: "Professional media communication.",
           badge: "Pitch The Story",
           team: ["Media Relations Manager"],
-          image: "/services/photos/p045.webp",
+          image: "/services/steps/email-marketing/phase-1.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -220,7 +220,7 @@ export default {
           gives: "Professional review responses.",
           badge: "Answer Every Review",
           team: ["ORM Executive"],
-          image: "/services/photos/p096.webp",
+          image: "/services/pages/app-development.webp",
         },
         {
           mission: "Sharing your story with the world",
@@ -275,7 +275,7 @@ export default {
           gives: "A clear listening brief.",
           badge: "Tune The Radar",
           team: ["Social Analyst"],
-          image: "/services/photos/p048.webp",
+          image: "/services/steps/graphic-design/phase-5.webp",
         },
         {
           mission: "Listening to public signals",
@@ -327,7 +327,7 @@ export default {
           gives: "A monthly listening report.",
           badge: "Turn Talk Into Action",
           team: ["Social Analyst"],
-          image: "/services/photos/p122.webp",
+          image: "/services/art/chatbot.webp",
         },
       ],
     },
@@ -395,7 +395,7 @@ export default {
           gives: "One calm and clear voice.",
           badge: "Stay Calm And Clear",
           team: ["Crisis Manager"],
-          image: "/services/photos/p108.webp",
+          image: "/services/photos/p104.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -437,7 +437,7 @@ export default {
           gives: "A clear promotion brief.",
           badge: "Know The Event",
           team: ["Event Strategist"],
-          image: "/services/photos/p119.webp",
+          image: "/services/steps/corporate-identity-branding/phase-5.webp",
         },
         {
           mission: "Listening to public signals",
@@ -476,7 +476,7 @@ export default {
           gives: "An active registration campaign.",
           badge: "Fill The Seats",
           team: ["Event Marketer"],
-          image: "/services/photos/p107.webp",
+          image: "/services/photos/p121.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -489,7 +489,7 @@ export default {
           gives: "An event report and shared content.",
           badge: "Keep It Alive",
           team: ["Social Media Manager"],
-          image: "/services/photos/p092.webp",
+          image: "/services/pages/ott-marketing.webp",
         },
       ],
     },
