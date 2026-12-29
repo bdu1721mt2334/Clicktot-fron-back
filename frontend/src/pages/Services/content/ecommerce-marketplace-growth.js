@@ -31,7 +31,7 @@ export default {
         gives: "An e-commerce performance review.",
         badge: "Know Your Numbers",
         team: ["E-commerce Analyst"],
-        image: "/services/steps/q-commerce-marketing/phase-5.webp",
+        image: "/services/photos/ecommerce-marketplace-growth-1.webp",
       },
       {
         mission: "Exploring your sales channels",
@@ -44,7 +44,7 @@ export default {
         gives: "A channel and product plan.",
         badge: "Pick The Channels",
         team: ["E-commerce Strategist"],
-        image: "/services/steps/q-commerce-marketing/phase-1.webp",
+        image: "/services/photos/ecommerce-marketplace-growth-2.webp",
       },
       {
         mission: "Preparing your product payload",
@@ -57,7 +57,7 @@ export default {
         gives: "A complete, accurate catalogue.",
         badge: "Ready The Catalogue",
         team: ["Catalogue Specialist"],
-        image: "/services/steps/packaging-design/phase-5.webp",
+        image: "/services/photos/ecommerce-marketplace-growth-3.webp",
       },
       {
         mission: "Boosting product visibility",
@@ -70,7 +70,7 @@ export default {
         gives: "Active product promotion.",
         badge: "Boost Your Sales",
         team: ["Marketplace Manager"],
-        image: "/services/art/marketplace.webp",
+        image: "/services/photos/ecommerce-marketplace-growth-4.webp",
       },
       {
         mission: "Growing customer loyalty",
@@ -83,7 +83,7 @@ export default {
         gives: "A regular e-commerce growth report.",
         badge: "Bring Them Back",
         team: ["Retention Specialist"],
-        image: "/services/art/loyalty.webp",
+        image: "/services/photos/ecommerce-marketplace-growth-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A seller account report.",
           badge: "Check The Account",
           team: ["Marketplace Analyst"],
-          image: "/services/steps/performance-marketing/phase-2.webp",
+          image: "/services/steps/ecommerce-website-development/phase-1.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -126,7 +126,7 @@ export default {
           gives: "A product growth plan.",
           badge: "Study The Shelf",
           team: ["Marketplace Researcher"],
-          image: "/services/steps/seo/phase-2.webp",
+          image: "/services/steps/ecommerce-website-development/phase-3.webp",
         },
         {
           mission: "Preparing your product payload",
@@ -139,7 +139,7 @@ export default {
           gives: "Clear and complete listings.",
           badge: "Improve Every Listing",
           team: ["Listing Specialist"],
-          image: "/services/art/catalog.webp",
+          image: "/services/photos/p031.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -152,7 +152,7 @@ export default {
           gives: "Better product visibility.",
           badge: "Get Seen First",
           team: ["Marketplace Ads Specialist"],
-          image: "/services/steps/ecommerce-website-development/phase-5.webp",
+          image: "/services/steps/q-commerce-marketing/phase-2.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -165,7 +165,7 @@ export default {
           gives: "A monthly marketplace report.",
           badge: "Grow With Profit",
           team: ["Marketplace Manager"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p136.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A catalogue review report.",
           badge: "Check The Shelves",
           team: ["Catalogue Analyst"],
-          image: "/services/steps/ecommerce-website-development/phase-3.webp",
+          image: "/services/photos/p110.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -207,7 +207,7 @@ export default {
           gives: "A product data template.",
           badge: "Organise The Data",
           team: ["Catalogue Planner"],
-          image: "/services/steps/packaging-design/phase-5.webp",
+          image: "/services/photos/p082.webp",
         },
         {
           mission: "Preparing your product payload",
@@ -220,7 +220,7 @@ export default {
           gives: "Complete product content.",
           badge: "Tell Buyers More",
           team: ["Product Content Writer"],
-          image: "/services/art/product-photo.webp",
+          image: "/services/steps/packaging-design/phase-1.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -233,7 +233,7 @@ export default {
           gives: "Accurate live listings.",
           badge: "List It Right",
           team: ["Listing Specialist"],
-          image: "/services/steps/ecommerce-website-development/phase-4.webp",
+          image: "/services/photos/p133.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -246,7 +246,7 @@ export default {
           gives: "A catalogue that stays current.",
           badge: "Always Up To Date",
           team: ["Catalogue Manager"],
-          image: "/services/steps/web-application-development/phase-5.webp",
+          image: "/services/photos/p021.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A social selling review.",
           badge: "Start Where They Scroll",
           team: ["Social Commerce Analyst"],
-          image: "/blog/cover-1.webp",
+          image: "/services/photos/p064.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -288,7 +288,7 @@ export default {
           gives: "A simple selling plan.",
           badge: "Plan The Sale",
           team: ["Social Commerce Strategist"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p137.webp",
         },
         {
           mission: "Preparing your product payload",
@@ -301,7 +301,7 @@ export default {
           gives: "A ready social store.",
           badge: "Open Your Social Shop",
           team: ["Social Commerce Specialist"],
-          image: "/services/steps/social-media-marketing/phase-1.webp",
+          image: "/services/steps/social-media-marketing/phase-4.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -314,7 +314,7 @@ export default {
           gives: "Active selling on social media.",
           badge: "Chat To Checkout",
           team: ["Social Media Manager"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/steps/social-media-marketing/phase-1.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -327,7 +327,7 @@ export default {
           gives: "A social sales report.",
           badge: "Sell Smarter",
           team: ["Sales Analyst"],
-          image: "/services/steps/q-commerce-marketing/phase-5.webp",
+          image: "/services/photos/p138.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A customer retention report.",
           badge: "Know Your Regulars",
           team: ["Customer Analyst"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/p084.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -369,7 +369,7 @@ export default {
           gives: "An approved loyalty plan.",
           badge: "Reward The Right Way",
           team: ["Retention Strategist"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/steps/performance-marketing/phase-4.webp",
         },
         {
           mission: "Preparing your product payload",
@@ -382,7 +382,7 @@ export default {
           gives: "A loyalty programme ready to launch.",
           badge: "Build The Bond",
           team: ["CRM Specialist"],
-          image: "/services/steps/business-card-design/phase-4.webp",
+          image: "/services/steps/business-card-design/phase-3.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -395,7 +395,7 @@ export default {
           gives: "A live loyalty programme.",
           badge: "Say Thank You",
           team: ["Retention Manager"],
-          image: "/services/steps/whatsapp-marketing/phase-2.webp",
+          image: "/services/steps/ecommerce-website-development/phase-5.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -408,7 +408,7 @@ export default {
           gives: "A regular loyalty report.",
           badge: "Keep Them Coming",
           team: ["Customer Analyst"],
-          image: "/services/steps/email-marketing/phase-5.webp",
+          image: "/services/photos/p075.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "An affiliate programme brief.",
           badge: "Set Fair Goals",
           team: ["Affiliate Strategist"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/photos/p013.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -463,7 +463,7 @@ export default {
           gives: "A tested affiliate system.",
           badge: "Track Every Sale",
           team: ["Tracking Specialist"],
-          image: "/images/role-seo.webp",
+          image: "/services/photos/p074.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -476,7 +476,7 @@ export default {
           gives: "Approved partners, ready to promote.",
           badge: "Grow Your Crew",
           team: ["Partner Manager"],
-          image: "/images/career-hero.webp",
+          image: "/services/steps/influencer-marketing/phase-4.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -489,7 +489,7 @@ export default {
           gives: "A partner performance report.",
           badge: "Reward Real Results",
           team: ["Affiliate Analyst"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p102.webp",
         },
       ],
     },

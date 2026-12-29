@@ -31,7 +31,7 @@ export default {
         gives: "A data and business review.",
         badge: "Ask Better Questions",
         team: ["Business Analyst"],
-        image: "/services/steps/corporate-identity-branding/phase-2.webp",
+        image: "/services/photos/data-analytics-consulting-1.webp",
       },
       {
         mission: "Collecting the right signals",
@@ -44,7 +44,7 @@ export default {
         gives: "Reliable data in one place.",
         badge: "Collect It Right",
         team: ["Analytics Specialist"],
-        image: "/services/steps/web-application-development/phase-5.webp",
+        image: "/services/photos/data-analytics-consulting-2.webp",
       },
       {
         mission: "Turning data into insight",
@@ -57,7 +57,7 @@ export default {
         gives: "Clear findings from your data.",
         badge: "Find The Meaning",
         team: ["Data Analyst"],
-        image: "/services/steps/seo/phase-5.webp",
+        image: "/services/photos/data-analytics-consulting-3.webp",
       },
       {
         mission: "Building your growth map",
@@ -70,7 +70,7 @@ export default {
         gives: "A dashboard and action plan.",
         badge: "Plan With Proof",
         team: ["Growth Strategist"],
-        image: "/services/art/dashboards.webp",
+        image: "/services/photos/data-analytics-consulting-4.webp",
       },
       {
         mission: "Guiding the next move",
@@ -83,7 +83,7 @@ export default {
         gives: "Regular reviews with clear advice.",
         badge: "Decide With Confidence",
         team: ["Business Consultant"],
-        image: "/images/job-project-coordinator.webp",
+        image: "/services/photos/data-analytics-consulting-5.webp",
       },
     ],
   },
@@ -126,7 +126,7 @@ export default {
           gives: "An approved tracking plan.",
           badge: "Measure What Matters",
           team: ["Analytics Consultant"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/steps/content-marketing/phase-1.webp",
         },
         {
           mission: "Turning data into insight",
@@ -139,7 +139,7 @@ export default {
           gives: "A complete analytics setup.",
           badge: "Set The Tags",
           team: ["Tracking Developer"],
-          image: "/images/role-seo.webp",
+          image: "/services/steps/app-development/phase-3.webp",
         },
         {
           mission: "Building your growth map",
@@ -152,7 +152,7 @@ export default {
           gives: "Data you can rely on.",
           badge: "Trust The Numbers",
           team: ["QA Analyst"],
-          image: "/services/steps/web-application-development/phase-2.webp",
+          image: "/services/steps/app-development/phase-4.webp",
         },
         {
           mission: "Guiding the next move",
@@ -165,7 +165,7 @@ export default {
           gives: "Easy reports and team training.",
           badge: "Read Your Data",
           team: ["Analytics Trainer"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/predictive-proactive-growth-5.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A clear dashboard brief.",
           badge: "Pick Key Numbers",
           team: ["Business Analyst"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/steps/graphic-design/phase-4.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -207,7 +207,7 @@ export default {
           gives: "A data source map.",
           badge: "Find The Sources",
           team: ["Data Engineer"],
-          image: "/blog/cover-7.webp",
+          image: "/services/steps/online-reputation-management/phase-1.webp",
         },
         {
           mission: "Turning data into insight",
@@ -220,7 +220,7 @@ export default {
           gives: "An approved dashboard design.",
           badge: "Clear At A Glance",
           team: ["Dashboard Designer"],
-          image: "/services/steps/ui-ux-design/phase-3.webp",
+          image: "/services/photos/p089.webp",
         },
         {
           mission: "Building your growth map",
@@ -233,7 +233,7 @@ export default {
           gives: "A working live dashboard.",
           badge: "Bring Data Together",
           team: ["BI Developer"],
-          image: "/services/art/data.webp",
+          image: "/services/photos/website-app-development-3.webp",
         },
         {
           mission: "Guiding the next move",
@@ -246,7 +246,7 @@ export default {
           gives: "A dashboard your team can use daily.",
           badge: "Use It Daily",
           team: ["BI Support Specialist"],
-          image: "/images/role-performance.webp",
+          image: "/services/photos/email-marketing-5.webp",
         },
       ],
     },
@@ -288,7 +288,7 @@ export default {
           gives: "Channel-wise result tracking.",
           badge: "Follow The Money",
           team: ["Tracking Specialist"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/ecommerce-marketplace-growth-4.webp",
         },
         {
           mission: "Turning data into insight",
@@ -301,7 +301,7 @@ export default {
           gives: "A clear performance analysis.",
           badge: "See The Return",
           team: ["Marketing Analyst"],
-          image: "/images/role-seo.webp",
+          image: "/services/photos/p066.webp",
         },
         {
           mission: "Building your growth map",
@@ -314,7 +314,7 @@ export default {
           gives: "An easy-to-read ROI report.",
           badge: "Know Your ROI",
           team: ["Reporting Specialist"],
-          image: "/services/steps/q-commerce-marketing/phase-5.webp",
+          image: "/services/photos/ecommerce-marketplace-growth-3.webp",
         },
         {
           mission: "Guiding the next move",
@@ -327,7 +327,7 @@ export default {
           gives: "Practical budget recommendations.",
           badge: "Spend It Better",
           team: ["Growth Consultant"],
-          image: "/services/steps/performance-marketing/phase-4.webp",
+          image: "/services/photos/paid-advertising-2.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A conversion review report.",
           badge: "Find The Leaks",
           team: ["CRO Analyst"],
-          image: "/services/steps/web-application-development/phase-3.webp",
+          image: "/services/photos/p043.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -369,7 +369,7 @@ export default {
           gives: "A list of visitor barriers.",
           badge: "Watch The Journey",
           team: ["UX Researcher"],
-          image: "/services/steps/influencer-marketing/phase-1.webp",
+          image: "/services/photos/ai-search-visibility-2.webp",
         },
         {
           mission: "Turning data into insight",
@@ -382,7 +382,7 @@ export default {
           gives: "A priority test plan.",
           badge: "Plan Better Pages",
           team: ["CRO Strategist"],
-          image: "/services/steps/ui-ux-design/phase-2.webp",
+          image: "/services/photos/corporate-identity-branding-4.webp",
         },
         {
           mission: "Building your growth map",
@@ -395,7 +395,7 @@ export default {
           gives: "Test results you can trust.",
           badge: "Test The Change",
           team: ["CRO Specialist"],
-          image: "/services/art/landing.webp",
+          image: "/services/photos/p085.webp",
         },
         {
           mission: "Guiding the next move",
@@ -408,7 +408,7 @@ export default {
           gives: "Ongoing page improvements.",
           badge: "Improve Step By Step",
           team: ["CRO Analyst"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/ai-solutions-automation-1.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A focused research brief.",
           badge: "Know What To Ask",
           team: ["Research Lead"],
-          image: "/services/steps/brochure-design/phase-2.webp",
+          image: "/services/photos/pr-reputation-3.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -450,7 +450,7 @@ export default {
           gives: "Real feedback from customers.",
           badge: "Hear Them Out",
           team: ["Customer Researcher"],
-          image: "/services/steps/whatsapp-marketing/phase-2.webp",
+          image: "/services/photos/p055.webp",
         },
         {
           mission: "Turning data into insight",
@@ -463,7 +463,7 @@ export default {
           gives: "Clear customer groups and needs.",
           badge: "Understand The Why",
           team: ["Insights Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p095.webp",
         },
         {
           mission: "Building your growth map",
@@ -476,7 +476,7 @@ export default {
           gives: "A customer insight report.",
           badge: "See The Customer",
           team: ["Insights Specialist"],
-          image: "/images/role-seo.webp",
+          image: "/services/photos/content-marketing-5.webp",
         },
         {
           mission: "Guiding the next move",
@@ -489,7 +489,7 @@ export default {
           gives: "Insights your teams can apply.",
           badge: "Serve Them Better",
           team: ["Customer Consultant"],
-          image: "/images/career-hero.webp",
+          image: "/services/photos/ecommerce-marketplace-growth-5.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A clear research plan.",
           badge: "Choose The Market",
           team: ["Research Lead"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/paid-advertising-1.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -531,7 +531,7 @@ export default {
           gives: "A market demand report.",
           badge: "Measure The Demand",
           team: ["Market Researcher"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/p098.webp",
         },
         {
           mission: "Turning data into insight",
@@ -544,7 +544,7 @@ export default {
           gives: "A competitor comparison.",
           badge: "Study The Field",
           team: ["Competitor Analyst"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p111.webp",
         },
         {
           mission: "Building your growth map",
@@ -557,7 +557,7 @@ export default {
           gives: "A list of clear opportunities.",
           badge: "Find Your Space",
           team: ["Business Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/steps/performance-marketing/phase-3.webp",
         },
         {
           mission: "Guiding the next move",
@@ -570,7 +570,7 @@ export default {
           gives: "A complete research report.",
           badge: "Move With Facts",
           team: ["Business Consultant"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/website-app-development-1.webp",
         },
       ],
     },
@@ -612,7 +612,7 @@ export default {
           gives: "A growth opportunity report.",
           badge: "See The Options",
           team: ["Market Analyst"],
-          image: "/blog/cover-7.webp",
+          image: "/services/photos/p116.webp",
         },
         {
           mission: "Turning data into insight",
@@ -638,7 +638,7 @@ export default {
           gives: "A plan that moves into action.",
           badge: "Put Plans Into Action",
           team: ["Project Consultant"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/branding-creative-design-5.webp",
         },
         {
           mission: "Guiding the next move",
@@ -651,7 +651,7 @@ export default {
           gives: "Regular guidance and updated plans.",
           badge: "Keep Moving Forward",
           team: ["Growth Consultant"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/social-media-content-marketing-5.webp",
         },
       ],
     },

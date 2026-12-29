@@ -31,7 +31,7 @@ export default {
         gives: "A list of automation opportunities.",
         badge: "Find The Busywork",
         team: ["Automation Analyst"],
-        image: "/services/steps/performance-marketing/phase-3.webp",
+        image: "/services/photos/ai-solutions-automation-1.webp",
       },
       {
         mission: "Finding the right signals",
@@ -44,7 +44,7 @@ export default {
         gives: "A practical automation plan.",
         badge: "Plan Smart",
         team: ["AI Consultant"],
-        image: "/services/steps/corporate-identity-branding/phase-2.webp",
+        image: "/services/photos/ai-solutions-automation-2.webp",
       },
       {
         mission: "Designing the smart system",
@@ -57,7 +57,7 @@ export default {
         gives: "A working AI solution for testing.",
         badge: "Teach The System",
         team: ["AI Engineer"],
-        image: "/services/steps/app-development/phase-3.webp",
+        image: "/services/photos/ai-solutions-automation-3.webp",
       },
       {
         mission: "Training and connecting AI",
@@ -70,7 +70,7 @@ export default {
         gives: "A live and connected system.",
         badge: "Switch It On",
         team: ["Automation Developer"],
-        image: "/services/art/integration.webp",
+        image: "/services/photos/ai-solutions-automation-4.webp",
       },
       {
         mission: "Improving with every orbit",
@@ -83,7 +83,7 @@ export default {
         gives: "Regular checks and improvements.",
         badge: "Smarter Every Month",
         team: ["AI Support Specialist"],
-        image: "/services/steps/ott-marketing/phase-4.webp",
+        image: "/services/photos/ai-solutions-automation-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A clear picture of current work.",
           badge: "Ask Before AI",
           team: ["AI Consultant"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p058.webp",
         },
         {
           mission: "Finding the right signals",
@@ -126,7 +126,7 @@ export default {
           gives: "A ranked list of AI opportunities.",
           badge: "Find Real Value",
           team: ["Business Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p057.webp",
         },
         {
           mission: "Designing the smart system",
@@ -139,7 +139,7 @@ export default {
           gives: "A tool and budget recommendation.",
           badge: "Choose With Care",
           team: ["AI Solution Architect"],
-          image: "/services/steps/performance-marketing/phase-2.webp",
+          image: "/services/photos/p059.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -152,7 +152,7 @@ export default {
           gives: "A tested pilot with results.",
           badge: "Start Small",
           team: ["AI Project Manager"],
-          image: "/services/steps/app-development/phase-3.webp",
+          image: "/services/photos/p056.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -165,7 +165,7 @@ export default {
           gives: "An AI roadmap for your business.",
           badge: "Scale With Confidence",
           team: ["AI Consultant"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/predictive-proactive-growth-4.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A clear chatbot scope.",
           badge: "Know The Questions",
           team: ["Chatbot Analyst"],
-          image: "/services/steps/brochure-design/phase-2.webp",
+          image: "/services/photos/p044.webp",
         },
         {
           mission: "Finding the right signals",
@@ -207,7 +207,7 @@ export default {
           gives: "An approved conversation plan.",
           badge: "Plan The Talk",
           team: ["Conversation Designer"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/steps/whatsapp-marketing/phase-4.webp",
         },
         {
           mission: "Designing the smart system",
@@ -220,7 +220,7 @@ export default {
           gives: "A trained chatbot for testing.",
           badge: "Train The Bot",
           team: ["AI Engineer"],
-          image: "/services/steps/app-development/phase-3.webp",
+          image: "/services/photos/seo-3.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -233,7 +233,7 @@ export default {
           gives: "A live chatbot for your customers.",
           badge: "Say Hello",
           team: ["Chatbot Developer"],
-          image: "/services/steps/whatsapp-marketing/phase-4.webp",
+          image: "/services/photos/p088.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -246,7 +246,7 @@ export default {
           gives: "A monthly chatbot report.",
           badge: "Better Every Chat",
           team: ["AI Support Specialist"],
-          image: "/services/steps/social-media-marketing/phase-5.webp",
+          image: "/services/photos/p062.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A list of suitable calls.",
           badge: "Study Every Call",
           team: ["Call Process Analyst"],
-          image: "/services/steps/business-card-design/phase-1.webp",
+          image: "/services/photos/p028.webp",
         },
         {
           mission: "Finding the right signals",
@@ -288,7 +288,7 @@ export default {
           gives: "An approved call script.",
           badge: "Script The Call",
           team: ["Conversation Designer"],
-          image: "/blog/cover-3.webp",
+          image: "/services/photos/p112.webp",
         },
         {
           mission: "Designing the smart system",
@@ -301,7 +301,7 @@ export default {
           gives: "A voice agent ready for testing.",
           badge: "Give It Voice",
           team: ["Voice AI Engineer"],
-          image: "/images/role-web-dev.webp",
+          image: "/services/photos/p106.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -314,7 +314,7 @@ export default {
           gives: "A live calling agent.",
           badge: "Take The Call",
           team: ["Automation Developer"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/p049.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -327,7 +327,7 @@ export default {
           gives: "A regular call quality report.",
           badge: "Listen And Improve",
           team: ["Call Quality Analyst"],
-          image: "/images/role-performance.webp",
+          image: "/services/photos/p052.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A clearly defined task.",
           badge: "Pick One Task",
           team: ["Process Analyst"],
-          image: "/services/steps/performance-marketing/phase-5.webp",
+          image: "/services/photos/p037.webp",
         },
         {
           mission: "Finding the right signals",
@@ -369,7 +369,7 @@ export default {
           gives: "An approved agent workflow.",
           badge: "Set The Rules",
           team: ["AI Solution Architect"],
-          image: "/services/steps/graphic-design/phase-4.webp",
+          image: "/services/photos/p086.webp",
         },
         {
           mission: "Designing the smart system",
@@ -382,7 +382,7 @@ export default {
           gives: "A tested AI agent.",
           badge: "Build The Helper",
           team: ["AI Engineer"],
-          image: "/services/steps/app-development/phase-3.webp",
+          image: "/services/photos/p135.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -395,7 +395,7 @@ export default {
           gives: "An agent working with your tools.",
           badge: "Put It On Duty",
           team: ["Automation Developer"],
-          image: "/services/art/integration.webp",
+          image: "/services/photos/ai-search-visibility-5.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -408,7 +408,7 @@ export default {
           gives: "A regular agent performance report.",
           badge: "Do More Together",
           team: ["AI Operations Specialist"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/website-app-development-5.webp",
         },
       ],
     },
@@ -450,7 +450,7 @@ export default {
           gives: "An approved message plan.",
           badge: "Plan Every Message",
           team: ["Conversation Designer"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p046.webp",
         },
         {
           mission: "Designing the smart system",
@@ -463,7 +463,7 @@ export default {
           gives: "A ready WhatsApp system.",
           badge: "Reply Faster",
           team: ["Automation Specialist"],
-          image: "/services/steps/app-development/phase-3.webp",
+          image: "/services/steps/social-media-marketing/phase-1.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -476,7 +476,7 @@ export default {
           gives: "Live WhatsApp automation.",
           badge: "Start Chatting",
           team: ["Integration Developer"],
-          image: "/services/steps/whatsapp-marketing/phase-4.webp",
+          image: "/services/steps/whatsapp-marketing/phase-2.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -489,7 +489,7 @@ export default {
           gives: "A monthly WhatsApp report.",
           badge: "Keep It Helpful",
           team: ["Automation Analyst"],
-          image: "/services/steps/whatsapp-marketing/phase-5.webp",
+          image: "/services/photos/whatsapp-marketing-5.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A follow-up gap report.",
           badge: "Find Missed Moments",
           team: ["Marketing Analyst"],
-          image: "/services/steps/email-marketing/phase-1.webp",
+          image: "/services/photos/p081.webp",
         },
         {
           mission: "Finding the right signals",
@@ -531,7 +531,7 @@ export default {
           gives: "An automation flow plan.",
           badge: "Map The Follow-Up",
           team: ["CRM Strategist"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/website-app-development-2.webp",
         },
         {
           mission: "Designing the smart system",
@@ -544,7 +544,7 @@ export default {
           gives: "Approved message templates.",
           badge: "Right Words Ready",
           team: ["Content Writer"],
-          image: "/services/steps/email-marketing/phase-3.webp",
+          image: "/services/photos/p094.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -557,7 +557,7 @@ export default {
           gives: "Live automated follow-ups.",
           badge: "Send On Time",
           team: ["Automation Specialist"],
-          image: "/services/steps/whatsapp-marketing/phase-2.webp",
+          image: "/services/steps/performance-marketing/phase-5.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -570,7 +570,7 @@ export default {
           gives: "A clear automation report.",
           badge: "Tune The Timing",
           team: ["Marketing Analyst"],
-          image: "/services/steps/email-marketing/phase-5.webp",
+          image: "/services/photos/predictive-proactive-growth-2.webp",
         },
       ],
     },
@@ -599,7 +599,7 @@ export default {
           gives: "A clear sales process map.",
           badge: "Follow The Lead",
           team: ["CRM Consultant"],
-          image: "/images/career-hero.webp",
+          image: "/services/steps/business-card-design/phase-5.webp",
         },
         {
           mission: "Finding the right signals",
@@ -612,7 +612,7 @@ export default {
           gives: "A CRM setup plan.",
           badge: "Choose The Right CRM",
           team: ["CRM Consultant"],
-          image: "/images/role-performance.webp",
+          image: "/services/photos/p114.webp",
         },
         {
           mission: "Designing the smart system",
@@ -625,7 +625,7 @@ export default {
           gives: "A CRM ready with your data.",
           badge: "Organise Every Contact",
           team: ["CRM Specialist"],
-          image: "/services/steps/web-application-development/phase-5.webp",
+          image: "/services/steps/business-card-design/phase-4.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -638,7 +638,7 @@ export default {
           gives: "A connected CRM and trained team.",
           badge: "Bring The Team",
           team: ["Integration Developer"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p109.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -651,7 +651,7 @@ export default {
           gives: "Clear reports and ongoing support.",
           badge: "See Every Follow-Up",
           team: ["CRM Support Specialist"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p041.webp",
         },
       ],
     },
@@ -680,7 +680,7 @@ export default {
           gives: "A system connection report.",
           badge: "Spot The Gaps",
           team: ["Systems Analyst"],
-          image: "/services/steps/website-development/phase-1.webp",
+          image: "/services/photos/p034.webp",
         },
         {
           mission: "Finding the right signals",
@@ -693,7 +693,7 @@ export default {
           gives: "An approved data flow map.",
           badge: "Map The Flow",
           team: ["Integration Architect"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p022.webp",
         },
         {
           mission: "Designing the smart system",
@@ -706,7 +706,7 @@ export default {
           gives: "Connections ready for testing.",
           badge: "Join The Dots",
           team: ["Integration Developer"],
-          image: "/services/steps/web-application-development/phase-2.webp",
+          image: "/services/photos/p023.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -719,7 +719,7 @@ export default {
           gives: "Tools that share data automatically.",
           badge: "Make It Flow",
           team: ["QA Engineer"],
-          image: "/services/steps/app-development/phase-3.webp",
+          image: "/services/photos/branding-creative-design-4.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -732,7 +732,7 @@ export default {
           gives: "Reliable connections with support.",
           badge: "Keep It Connected",
           team: ["Support Engineer"],
-          image: "/services/steps/web-application-development/phase-4.webp",
+          image: "/services/steps/online-reputation-management/phase-1.webp",
         },
       ],
     },

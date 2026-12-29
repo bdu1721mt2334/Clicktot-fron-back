@@ -31,7 +31,7 @@ export default {
         gives: "A clear brand review.",
         badge: "Know Your Brand",
         team: ["Brand Strategist"],
-        image: "/services/steps/corporate-identity-branding/phase-1.webp",
+        image: "/services/photos/branding-creative-design-1.webp",
       },
       {
         mission: "Mapping your brand universe",
@@ -44,7 +44,7 @@ export default {
         gives: "A brand strategy and mood board.",
         badge: "Set The Direction",
         team: ["Brand Planner"],
-        image: "/services/steps/graphic-design/phase-1.webp",
+        image: "/services/photos/branding-creative-design-2.webp",
       },
       {
         mission: "Designing your brand star",
@@ -57,7 +57,7 @@ export default {
         gives: "A complete visual identity.",
         badge: "Design The Star",
         team: ["Brand Designer"],
-        image: "/services/steps/logo-design/phase-3.webp",
+        image: "/services/photos/branding-creative-design-3.webp",
       },
       {
         mission: "Bringing your brand to life",
@@ -70,7 +70,7 @@ export default {
         gives: "Creative assets ready to use.",
         badge: "Bring It Alive",
         team: ["Creative Director"],
-        image: "/services/steps/graphic-design/phase-3.webp",
+        image: "/services/photos/branding-creative-design-4.webp",
       },
       {
         mission: "Keeping your brand in orbit",
@@ -83,7 +83,7 @@ export default {
         gives: "A consistent brand across channels.",
         badge: "Shine Everywhere",
         team: ["Brand Manager"],
-        image: "/services/steps/corporate-identity-branding/phase-5.webp",
+        image: "/services/photos/branding-creative-design-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A clear discovery summary.",
           badge: "Start With Why",
           team: ["Brand Strategist"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p109.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -126,7 +126,7 @@ export default {
           gives: "A market and audience report.",
           badge: "Read The Market",
           team: ["Market Researcher"],
-          image: "/services/steps/influencer-marketing/phase-1.webp",
+          image: "/services/photos/p110.webp",
         },
         {
           mission: "Designing your brand star",
@@ -139,7 +139,7 @@ export default {
           gives: "A clear brand position.",
           badge: "Claim Your Place",
           team: ["Brand Planner"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p111.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -152,7 +152,7 @@ export default {
           gives: "A practical message guide.",
           badge: "Find Your Voice",
           team: ["Brand Copywriter"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p112.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -165,7 +165,7 @@ export default {
           gives: "A strategy your team can use.",
           badge: "Speak As One",
           team: ["Brand Consultant"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/p113.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A clear design brief.",
           badge: "Know The Brief",
           team: ["Brand Strategist"],
-          image: "/services/steps/logo-design/phase-1.webp",
+          image: "/services/photos/p114.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -207,7 +207,7 @@ export default {
           gives: "Logo concepts to review.",
           badge: "Explore The Ideas",
           team: ["Logo Designer"],
-          image: "/services/steps/logo-design/phase-2.webp",
+          image: "/services/photos/logo-design-2.webp",
         },
         {
           mission: "Designing your brand star",
@@ -220,7 +220,7 @@ export default {
           gives: "Your final approved logo.",
           badge: "Perfect The Mark",
           team: ["Logo Designer"],
-          image: "/services/steps/logo-design/phase-3.webp",
+          image: "/services/photos/logo-design-3.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -233,7 +233,7 @@ export default {
           gives: "A full brand identity.",
           badge: "Build The System",
           team: ["Brand Designer"],
-          image: "/services/steps/corporate-identity-branding/phase-3.webp",
+          image: "/services/steps/business-card-design/phase-3.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -275,7 +275,7 @@ export default {
           gives: "A brand review report.",
           badge: "Look Back First",
           team: ["Brand Analyst"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/photos/p115.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -288,7 +288,7 @@ export default {
           gives: "An approved rebranding plan.",
           badge: "Choose New Direction",
           team: ["Brand Strategist"],
-          image: "/services/steps/ui-ux-design/phase-2.webp",
+          image: "/services/photos/p116.webp",
         },
         {
           mission: "Designing your brand star",
@@ -301,7 +301,7 @@ export default {
           gives: "A refreshed brand identity.",
           badge: "Renew The Look",
           team: ["Brand Designer"],
-          image: "/services/steps/logo-design/phase-2.webp",
+          image: "/services/steps/business-card-design/phase-2.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -314,7 +314,7 @@ export default {
           gives: "All key materials, updated.",
           badge: "Change With Care",
           team: ["Creative Lead"],
-          image: "/services/steps/business-card-design/phase-2.webp",
+          image: "/services/photos/p117.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -356,7 +356,7 @@ export default {
           gives: "A clear campaign brief.",
           badge: "Set The Mission",
           team: ["Campaign Strategist"],
-          image: "/services/steps/content-marketing/phase-1.webp",
+          image: "/services/photos/p118.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -369,7 +369,7 @@ export default {
           gives: "An approved campaign idea.",
           badge: "Find One Idea",
           team: ["Creative Director"],
-          image: "/services/steps/seo/phase-4.webp",
+          image: "/services/photos/p119.webp",
         },
         {
           mission: "Designing your brand star",
@@ -382,7 +382,7 @@ export default {
           gives: "A full set of campaign creatives.",
           badge: "Build The Campaign",
           team: ["Graphic Designer"],
-          image: "/services/steps/graphic-design/phase-2.webp",
+          image: "/services/photos/p120.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -395,7 +395,7 @@ export default {
           gives: "One message, live everywhere.",
           badge: "Light It Up",
           team: ["Campaign Manager"],
-          image: "/services/steps/social-media-marketing/phase-4.webp",
+          image: "/services/photos/p121.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -408,7 +408,7 @@ export default {
           gives: "A campaign summary report.",
           badge: "Learn For Next",
           team: ["Campaign Analyst"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p122.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A complete design brief.",
           badge: "Know The Purpose",
           team: ["Design Coordinator"],
-          image: "/services/steps/graphic-design/phase-1.webp",
+          image: "/services/pages/brochure-design.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -476,7 +476,7 @@ export default {
           gives: "An approved final design.",
           badge: "Check Every Detail",
           team: ["Design Lead"],
-          image: "/services/steps/graphic-design/phase-3.webp",
+          image: "/services/photos/brochure-design-3.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -518,7 +518,7 @@ export default {
           gives: "A clear production brief.",
           badge: "Set The Scene",
           team: ["Video Strategist"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/steps/corporate-identity-branding/phase-2.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -531,7 +531,7 @@ export default {
           gives: "An approved shoot plan.",
           badge: "Plan Every Shot",
           team: ["Script Writer"],
-          image: "/services/steps/influencer-marketing/phase-2.webp",
+          image: "/services/photos/p071.webp",
         },
         {
           mission: "Designing your brand star",
@@ -544,7 +544,7 @@ export default {
           gives: "High-quality video footage.",
           badge: "Camera Ready",
           team: ["Videographer"],
-          image: "/services/steps/influencer-marketing/phase-4.webp",
+          image: "/services/photos/p073.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -570,7 +570,7 @@ export default {
           gives: "Final videos in all formats.",
           badge: "Show The World",
           team: ["Production Manager"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/p079.webp",
         },
       ],
     },
@@ -599,7 +599,7 @@ export default {
           gives: "A clear animation brief.",
           badge: "Simplify The Subject",
           team: ["Animation Strategist"],
-          image: "/services/steps/seo/phase-4.webp",
+          image: "/services/photos/p127.webp",
         },
         {
           mission: "Mapping your brand universe",
@@ -612,7 +612,7 @@ export default {
           gives: "An approved storyboard.",
           badge: "Draw The Story",
           team: ["Storyboard Artist"],
-          image: "/services/steps/ui-ux-design/phase-1.webp",
+          image: "/services/photos/p128.webp",
         },
         {
           mission: "Designing your brand star",
@@ -625,7 +625,7 @@ export default {
           gives: "Approved visual frames.",
           badge: "Design The World",
           team: ["Illustrator"],
-          image: "/services/steps/graphic-design/phase-2.webp",
+          image: "/services/steps/packaging-design/phase-2.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -638,7 +638,7 @@ export default {
           gives: "A complete animated video.",
           badge: "Set It Moving",
           team: ["Motion Designer"],
-          image: "/services/steps/social-media-marketing/phase-3.webp",
+          image: "/services/photos/p129.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -651,7 +651,7 @@ export default {
           gives: "Animation ready for every channel.",
           badge: "Ready To Play",
           team: ["Production Manager"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/p130.webp",
         },
       ],
     },
@@ -693,7 +693,7 @@ export default {
           gives: "An organised shoot plan.",
           badge: "Plan The Frame",
           team: ["Creative Planner"],
-          image: "/services/steps/ui-ux-design/phase-2.webp",
+          image: "/services/steps/packaging-design/phase-3.webp",
         },
         {
           mission: "Designing your brand star",
@@ -706,7 +706,7 @@ export default {
           gives: "A full set of product photos.",
           badge: "Capture The Detail",
           team: ["Product Photographer"],
-          image: "/services/steps/packaging-design/phase-3.webp",
+          image: "/services/photos/p132.webp",
         },
         {
           mission: "Bringing your brand to life",
@@ -719,7 +719,7 @@ export default {
           gives: "Accurate, polished images.",
           badge: "Show True Colours",
           team: ["Photo Editor"],
-          image: "/services/steps/content-marketing/phase-4.webp",
+          image: "/services/photos/content-marketing-4.webp",
         },
         {
           mission: "Keeping your brand in orbit",
@@ -732,7 +732,7 @@ export default {
           gives: "Images ready to upload.",
           badge: "Ready To Sell",
           team: ["Production Manager"],
-          image: "/services/steps/ecommerce-website-development/phase-5.webp",
+          image: "/services/photos/p133.webp",
         },
       ],
     },

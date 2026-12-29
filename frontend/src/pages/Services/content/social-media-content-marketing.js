@@ -31,7 +31,7 @@ export default {
         gives: "A content and social media review.",
         badge: "Know Your Presence",
         team: ["Social Media Analyst"],
-        image: "/blog/cover-1.webp",
+        image: "/services/photos/social-media-content-marketing-1.webp",
       },
       {
         mission: "Discovering your audience",
@@ -44,7 +44,7 @@ export default {
         gives: "A clear content plan.",
         badge: "Plan The Story",
         team: ["Content Strategist"],
-        image: "/services/steps/social-media-marketing/phase-2.webp",
+        image: "/services/photos/social-media-content-marketing-2.webp",
       },
       {
         mission: "Creating your content fuel",
@@ -57,7 +57,7 @@ export default {
         gives: "Approved, ready-to-publish content.",
         badge: "Create With Purpose",
         team: ["Content Creator"],
-        image: "/services/steps/content-marketing/phase-4.webp",
+        image: "/services/photos/social-media-content-marketing-3.webp",
       },
       {
         mission: "Broadcasting your story",
@@ -70,7 +70,7 @@ export default {
         gives: "An active and professional presence.",
         badge: "Start Conversations",
         team: ["Social Media Manager"],
-        image: "/services/steps/social-media-marketing/phase-4.webp",
+        image: "/services/photos/social-media-content-marketing-4.webp",
       },
       {
         mission: "Measuring audience response",
@@ -83,7 +83,7 @@ export default {
         gives: "A clear monthly report.",
         badge: "Learn And Grow",
         team: ["Social Media Analyst"],
-        image: "/services/steps/social-media-marketing/phase-5.webp",
+        image: "/services/photos/social-media-content-marketing-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A social media health report.",
           badge: "Refresh Your Pages",
           team: ["Social Media Analyst"],
-          image: "/services/steps/social-media-marketing/phase-1.webp",
+          image: "/services/steps/social-media-marketing/phase-2.webp",
         },
         {
           mission: "Discovering your audience",
@@ -139,7 +139,7 @@ export default {
           gives: "A month of approved posts.",
           badge: "Make It Yours",
           team: ["Graphic Designer"],
-          image: "/services/steps/graphic-design/phase-3.webp",
+          image: "/services/photos/p089.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -194,7 +194,7 @@ export default {
           gives: "A short video direction.",
           badge: "Find The Idea",
           team: ["Video Strategist"],
-          image: "/services/steps/seo/phase-4.webp",
+          image: "/services/photos/p090.webp",
         },
         {
           mission: "Discovering your audience",
@@ -207,7 +207,7 @@ export default {
           gives: "Scripts ready for shooting.",
           badge: "Plan The Shots",
           team: ["Script Writer"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p091.webp",
         },
         {
           mission: "Creating your content fuel",
@@ -220,7 +220,7 @@ export default {
           gives: "Edited, ready-to-post videos.",
           badge: "Lights And Action",
           team: ["Video Editor"],
-          image: "/services/steps/influencer-marketing/phase-4.webp",
+          image: "/services/steps/influencer-marketing/phase-3.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -233,7 +233,7 @@ export default {
           gives: "Videos live on your channels.",
           badge: "Go Live",
           team: ["Social Media Manager"],
-          image: "/services/steps/social-media-marketing/phase-3.webp",
+          image: "/services/photos/p092.webp",
         },
         {
           mission: "Measuring audience response",
@@ -246,7 +246,7 @@ export default {
           gives: "A video performance report.",
           badge: "Make The Next Hit",
           team: ["Content Analyst"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p093.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A content gap report.",
           badge: "Find The Gaps",
           team: ["Content Strategist"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/steps/content-marketing/phase-1.webp",
         },
         {
           mission: "Discovering your audience",
@@ -288,7 +288,7 @@ export default {
           gives: "An approved content outline.",
           badge: "Plan The Page",
           team: ["Content Researcher"],
-          image: "/blog/cover-3.webp",
+          image: "/services/steps/seo/phase-4.webp",
         },
         {
           mission: "Creating your content fuel",
@@ -301,7 +301,7 @@ export default {
           gives: "A complete first draft.",
           badge: "Words That Work",
           team: ["Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p094.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -314,7 +314,7 @@ export default {
           gives: "Polished content, ready to publish.",
           badge: "Polish Every Line",
           team: ["Content Editor"],
-          image: "/services/steps/web-application-development/phase-5.webp",
+          image: "/services/photos/p095.webp",
         },
         {
           mission: "Measuring audience response",
@@ -327,7 +327,7 @@ export default {
           gives: "Content that stays useful.",
           badge: "Keep It Current",
           team: ["Content Analyst"],
-          image: "/services/steps/email-marketing/phase-5.webp",
+          image: "/services/photos/p096.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A regional language plan.",
           badge: "Know Their Language",
           team: ["Regional Strategist"],
-          image: "/services/steps/influencer-marketing/phase-5.webp",
+          image: "/services/photos/p097.webp",
         },
         {
           mission: "Discovering your audience",
@@ -369,7 +369,7 @@ export default {
           gives: "A message guide for each language.",
           badge: "Speak Their Way",
           team: ["Regional Content Planner"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p098.webp",
         },
         {
           mission: "Creating your content fuel",
@@ -382,7 +382,7 @@ export default {
           gives: "Content that feels local.",
           badge: "Write From Home",
           team: ["Tamil Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p099.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -395,7 +395,7 @@ export default {
           gives: "Accurate regional content.",
           badge: "Go Local",
           team: ["Language Editor"],
-          image: "/services/steps/social-media-marketing/phase-4.webp",
+          image: "/services/photos/p100.webp",
         },
         {
           mission: "Measuring audience response",
@@ -408,7 +408,7 @@ export default {
           gives: "A language-wise report.",
           badge: "Learn What Connects",
           team: ["Campaign Analyst"],
-          image: "/services/steps/social-media-marketing/phase-5.webp",
+          image: "/services/photos/p101.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A clear influencer brief.",
           badge: "Set The Stage",
           team: ["Influencer Strategist"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/photos/p102.webp",
         },
         {
           mission: "Discovering your audience",
@@ -450,7 +450,7 @@ export default {
           gives: "A shortlist of suitable partners.",
           badge: "Find The Right Face",
           team: ["Talent Researcher"],
-          image: "/services/steps/influencer-marketing/phase-1.webp",
+          image: "/services/photos/p103.webp",
         },
         {
           mission: "Creating your content fuel",
@@ -463,7 +463,7 @@ export default {
           gives: "A signed plan with clear terms.",
           badge: "Align The Stars",
           team: ["Partnership Manager"],
-          image: "/images/career-hero.webp",
+          image: "/services/steps/influencer-marketing/phase-2.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -489,7 +489,7 @@ export default {
           gives: "A campaign result report.",
           badge: "Measure The Buzz",
           team: ["Campaign Analyst"],
-          image: "/services/steps/influencer-marketing/phase-5.webp",
+          image: "/services/photos/content-marketing-5.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A clean and ready email list.",
           badge: "Clean The List",
           team: ["Email Specialist"],
-          image: "/services/steps/email-marketing/phase-4.webp",
+          image: "/services/steps/email-marketing/phase-2.webp",
         },
         {
           mission: "Discovering your audience",
@@ -557,7 +557,7 @@ export default {
           gives: "Emails delivered to the right groups.",
           badge: "Hit Send",
           team: ["Email Specialist"],
-          image: "/services/steps/email-marketing/phase-2.webp",
+          image: "/services/photos/email-marketing-4.webp",
         },
         {
           mission: "Measuring audience response",
@@ -570,7 +570,7 @@ export default {
           gives: "A clear email report.",
           badge: "Improve Every Send",
           team: ["Email Analyst"],
-          image: "/services/steps/email-marketing/phase-5.webp",
+          image: "/services/photos/email-marketing-5.webp",
         },
       ],
     },
@@ -599,7 +599,7 @@ export default {
           gives: "A personal brand review.",
           badge: "Know Your Story",
           team: ["Personal Brand Strategist"],
-          image: "/services/steps/logo-design/phase-1.webp",
+          image: "/services/photos/logo-design-1.webp",
         },
         {
           mission: "Discovering your audience",
@@ -612,7 +612,7 @@ export default {
           gives: "A clear content direction.",
           badge: "Own Your Topic",
           team: ["Content Strategist"],
-          image: "/services/steps/graphic-design/phase-1.webp",
+          image: "/services/photos/p105.webp",
         },
         {
           mission: "Creating your content fuel",
@@ -625,7 +625,7 @@ export default {
           gives: "A professional profile and content.",
           badge: "Share Your Voice",
           team: ["Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p106.webp",
         },
         {
           mission: "Broadcasting your story",
@@ -638,7 +638,7 @@ export default {
           gives: "A regular professional presence.",
           badge: "Build Connections",
           team: ["Profile Manager"],
-          image: "/services/steps/business-card-design/phase-5.webp",
+          image: "/services/photos/p107.webp",
         },
         {
           mission: "Measuring audience response",
@@ -651,7 +651,7 @@ export default {
           gives: "A monthly personal brand report.",
           badge: "Grow Your Name",
           team: ["Brand Analyst"],
-          image: "/services/steps/influencer-marketing/phase-5.webp",
+          image: "/services/photos/p108.webp",
         },
       ],
     },

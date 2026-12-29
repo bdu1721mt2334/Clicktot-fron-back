@@ -31,7 +31,7 @@ export default {
         gives: "A brand reputation report.",
         badge: "Know Your Name",
         team: ["Reputation Analyst"],
-        image: "/services/steps/online-reputation-management/phase-1.webp",
+        image: "/services/photos/pr-reputation-1.webp",
       },
       {
         mission: "Listening to public signals",
@@ -44,7 +44,7 @@ export default {
         gives: "A PR and communication plan.",
         badge: "Shape The Message",
         team: ["PR Strategist"],
-        image: "/services/steps/performance-marketing/phase-3.webp",
+        image: "/services/photos/pr-reputation-2.webp",
       },
       {
         mission: "Preparing your brand story",
@@ -57,7 +57,7 @@ export default {
         gives: "Approved PR content.",
         badge: "Tell It Truthfully",
         team: ["PR Writer"],
-        image: "/services/steps/content-marketing/phase-3.webp",
+        image: "/services/photos/pr-reputation-3.webp",
       },
       {
         mission: "Sharing your story with the world",
@@ -70,7 +70,7 @@ export default {
         gives: "Active and professional communication.",
         badge: "Reach The Public",
         team: ["Media Relations Manager"],
-        image: "/services/art/news.webp",
+        image: "/services/photos/pr-reputation-4.webp",
       },
       {
         mission: "Protecting your name in orbit",
@@ -83,7 +83,7 @@ export default {
         gives: "A regular PR and reputation report.",
         badge: "Guard Your Reputation",
         team: ["Reputation Manager"],
-        image: "/services/steps/online-reputation-management/phase-5.webp",
+        image: "/services/photos/pr-reputation-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A list of story ideas.",
           badge: "Find The Story",
           team: ["PR Analyst"],
-          image: "/blog/cover-19.webp",
+          image: "/services/photos/p100.webp",
         },
         {
           mission: "Listening to public signals",
@@ -126,7 +126,7 @@ export default {
           gives: "A focused media list.",
           badge: "Choose The Media",
           team: ["Media Planner"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/social-media-content-marketing-4.webp",
         },
         {
           mission: "Preparing your brand story",
@@ -139,7 +139,7 @@ export default {
           gives: "An approved press kit.",
           badge: "Write The News",
           team: ["PR Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/content-marketing-3.webp",
         },
         {
           mission: "Sharing your story with the world",
@@ -152,7 +152,7 @@ export default {
           gives: "Professional media communication.",
           badge: "Pitch The Story",
           team: ["Media Relations Manager"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p045.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -194,7 +194,7 @@ export default {
           gives: "A reputation review report.",
           badge: "See What They See",
           team: ["ORM Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p038.webp",
         },
         {
           mission: "Listening to public signals",
@@ -220,7 +220,7 @@ export default {
           gives: "Professional review responses.",
           badge: "Answer Every Review",
           team: ["ORM Executive"],
-          image: "/services/art/social-listening.webp",
+          image: "/services/photos/p096.webp",
         },
         {
           mission: "Sharing your story with the world",
@@ -233,7 +233,7 @@ export default {
           gives: "A fair and complete brand image.",
           badge: "Show Your Best",
           team: ["Content Specialist"],
-          image: "/services/steps/influencer-marketing/phase-5.webp",
+          image: "/services/photos/p027.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -246,7 +246,7 @@ export default {
           gives: "A monthly reputation report.",
           badge: "Earn More Trust",
           team: ["ORM Analyst"],
-          image: "/services/steps/online-reputation-management/phase-5.webp",
+          image: "/services/photos/online-reputation-management-5.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A clear listening brief.",
           badge: "Tune The Radar",
           team: ["Social Analyst"],
-          image: "/services/steps/online-reputation-management/phase-1.webp",
+          image: "/services/photos/p048.webp",
         },
         {
           mission: "Listening to public signals",
@@ -288,7 +288,7 @@ export default {
           gives: "A complete tracking list.",
           badge: "Set The Frequency",
           team: ["Research Specialist"],
-          image: "/services/steps/seo/phase-2.webp",
+          image: "/services/photos/p069.webp",
         },
         {
           mission: "Preparing your brand story",
@@ -301,7 +301,7 @@ export default {
           gives: "Organised brand mentions.",
           badge: "Hear Every Mention",
           team: ["Social Listening Executive"],
-          image: "/services/steps/social-media-marketing/phase-1.webp",
+          image: "/services/photos/social-media-content-marketing-1.webp",
         },
         {
           mission: "Sharing your story with the world",
@@ -314,7 +314,7 @@ export default {
           gives: "Clear insights from conversations.",
           badge: "Understand The Talk",
           team: ["Insights Analyst"],
-          image: "/images/role-seo.webp",
+          image: "/services/steps/content-marketing/phase-2.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -327,7 +327,7 @@ export default {
           gives: "A monthly listening report.",
           badge: "Turn Talk Into Action",
           team: ["Social Analyst"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/p122.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A communication risk report.",
           badge: "Prepare Before Trouble",
           team: ["Crisis Consultant"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p067.webp",
         },
         {
           mission: "Listening to public signals",
@@ -369,7 +369,7 @@ export default {
           gives: "A crisis communication plan.",
           badge: "Know Who Speaks",
           team: ["PR Strategist"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/steps/online-reputation-management/phase-4.webp",
         },
         {
           mission: "Preparing your brand story",
@@ -382,7 +382,7 @@ export default {
           gives: "An accurate public statement.",
           badge: "Facts Come First",
           team: ["PR Writer"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p015.webp",
         },
         {
           mission: "Sharing your story with the world",
@@ -395,7 +395,7 @@ export default {
           gives: "One calm and clear voice.",
           badge: "Stay Calm And Clear",
           team: ["Crisis Manager"],
-          image: "/services/steps/influencer-marketing/phase-3.webp",
+          image: "/services/photos/p108.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -408,7 +408,7 @@ export default {
           gives: "A recovery and prevention plan.",
           badge: "Come Back Stronger",
           team: ["Reputation Manager"],
-          image: "/services/steps/online-reputation-management/phase-4.webp",
+          image: "/services/photos/p113.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A clear promotion brief.",
           badge: "Know The Event",
           team: ["Event Strategist"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/photos/p119.webp",
         },
         {
           mission: "Listening to public signals",
@@ -450,7 +450,7 @@ export default {
           gives: "An event promotion calendar.",
           badge: "Plan The Buzz",
           team: ["Campaign Planner"],
-          image: "/services/steps/performance-marketing/phase-5.webp",
+          image: "/services/photos/p083.webp",
         },
         {
           mission: "Preparing your brand story",
@@ -476,7 +476,7 @@ export default {
           gives: "An active registration campaign.",
           badge: "Fill The Seats",
           team: ["Event Marketer"],
-          image: "/services/steps/social-media-marketing/phase-4.webp",
+          image: "/services/photos/p107.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -489,7 +489,7 @@ export default {
           gives: "An event report and shared content.",
           badge: "Keep It Alive",
           team: ["Social Media Manager"],
-          image: "/services/steps/influencer-marketing/phase-4.webp",
+          image: "/services/photos/p092.webp",
         },
       ],
     },

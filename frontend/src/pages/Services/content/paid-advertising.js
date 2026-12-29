@@ -31,7 +31,7 @@ export default {
         gives: "A clear advertising brief.",
         badge: "Set The Target",
         team: ["Ads Strategist"],
-        image: "/services/steps/corporate-identity-branding/phase-1.webp",
+        image: "/services/photos/paid-advertising-1.webp",
       },
       {
         mission: "Locking on your audience",
@@ -44,7 +44,7 @@ export default {
         gives: "An audience and media plan.",
         badge: "Find Your Audience",
         team: ["Media Planner"],
-        image: "/services/steps/influencer-marketing/phase-1.webp",
+        image: "/services/photos/paid-advertising-2.webp",
       },
       {
         mission: "Preparing the ad payload",
@@ -57,7 +57,7 @@ export default {
         gives: "Ads that are ready to launch.",
         badge: "Create The Ads",
         team: ["Creative Designer"],
-        image: "/services/steps/graphic-design/phase-2.webp",
+        image: "/services/photos/paid-advertising-3.webp",
       },
       {
         mission: "Entering the live orbit",
@@ -70,7 +70,7 @@ export default {
         gives: "Live campaigns with proper tracking.",
         badge: "Go Live",
         team: ["Performance Marketer"],
-        image: "/services/art/meta-ads.webp",
+        image: "/services/photos/paid-advertising-4.webp",
       },
       {
         mission: "Tracking campaign results",
@@ -83,7 +83,7 @@ export default {
         gives: "Regular reports and better budget use.",
         badge: "Improve Every Click",
         team: ["PPC Analyst"],
-        image: "/blog/cover-4.webp",
+        image: "/services/photos/paid-advertising-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A clear campaign starting point.",
           badge: "Check The Account",
           team: ["PPC Analyst"],
-          image: "/services/steps/performance-marketing/phase-2.webp",
+          image: "/services/photos/p059.webp",
         },
         {
           mission: "Locking on your audience",
@@ -126,7 +126,7 @@ export default {
           gives: "A focused keyword list.",
           badge: "Pick The Right Words",
           team: ["Keyword Researcher"],
-          image: "/services/steps/seo/phase-2.webp",
+          image: "/services/photos/p060.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -139,7 +139,7 @@ export default {
           gives: "Ads that answer the search.",
           badge: "Write To Win",
           team: ["Ad Copywriter"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p061.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -152,7 +152,7 @@ export default {
           gives: "Live ads for active searches.",
           badge: "Reach Ready Buyers",
           team: ["PPC Specialist"],
-          image: "/services/art/tech-seo.webp",
+          image: "/services/photos/p062.webp",
         },
         {
           mission: "Tracking campaign results",
@@ -165,7 +165,7 @@ export default {
           gives: "A monthly PPC report.",
           badge: "Lower The Waste",
           team: ["PPC Analyst"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p063.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A ready Meta ads foundation.",
           badge: "Ready The Account",
           team: ["Social Ads Strategist"],
-          image: "/services/steps/social-media-marketing/phase-1.webp",
+          image: "/services/photos/p064.webp",
         },
         {
           mission: "Locking on your audience",
@@ -207,7 +207,7 @@ export default {
           gives: "A clear audience plan.",
           badge: "Know Who To Reach",
           team: ["Media Planner"],
-          image: "/services/steps/influencer-marketing/phase-1.webp",
+          image: "/services/photos/p065.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -220,7 +220,7 @@ export default {
           gives: "Ads that catch attention.",
           badge: "Stop The Scroll",
           team: ["Creative Designer"],
-          image: "/services/steps/graphic-design/phase-3.webp",
+          image: "/services/photos/graphic-design-3.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -246,7 +246,7 @@ export default {
           gives: "A clear Meta ads report.",
           badge: "Grow What Works",
           team: ["Performance Analyst"],
-          image: "/services/steps/social-media-marketing/phase-5.webp",
+          image: "/services/photos/p066.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A focused B2B campaign brief.",
           badge: "Define The Deal",
           team: ["B2B Strategist"],
-          image: "/images/career-hero.webp",
+          image: "/services/photos/p067.webp",
         },
         {
           mission: "Locking on your audience",
@@ -288,7 +288,7 @@ export default {
           gives: "A precise business audience.",
           badge: "Reach Decision Makers",
           team: ["Media Planner"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/p068.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -301,7 +301,7 @@ export default {
           gives: "A useful offer for business buyers.",
           badge: "Offer Real Value",
           team: ["B2B Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p069.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -327,7 +327,7 @@ export default {
           gives: "A lead quality report.",
           badge: "Focus On Quality",
           team: ["Performance Analyst"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p070.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A clear video ad brief.",
           badge: "Set The Scene",
           team: ["Video Ads Strategist"],
-          image: "/services/steps/content-marketing/phase-1.webp",
+          image: "/services/photos/p071.webp",
         },
         {
           mission: "Locking on your audience",
@@ -369,7 +369,7 @@ export default {
           gives: "A YouTube media plan.",
           badge: "Choose The Format",
           team: ["Media Planner"],
-          image: "/services/steps/influencer-marketing/phase-4.webp",
+          image: "/services/photos/p072.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -382,7 +382,7 @@ export default {
           gives: "A video ad ready to publish.",
           badge: "Win First Seconds",
           team: ["Video Producer"],
-          image: "/services/steps/social-media-marketing/phase-3.webp",
+          image: "/services/photos/p073.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -395,7 +395,7 @@ export default {
           gives: "A live YouTube campaign.",
           badge: "Press Play",
           team: ["YouTube Ads Specialist"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/p074.webp",
         },
         {
           mission: "Tracking campaign results",
@@ -408,7 +408,7 @@ export default {
           gives: "A video performance report.",
           badge: "Keep Them Watching",
           team: ["Performance Analyst"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p075.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A clear OTT campaign brief.",
           badge: "Think Big Screen",
           team: ["Media Strategist"],
-          image: "/services/pages/ott-marketing.webp",
+          image: "/services/photos/p076.webp",
         },
         {
           mission: "Locking on your audience",
@@ -450,7 +450,7 @@ export default {
           gives: "A platform and media plan.",
           badge: "Choose The Platform",
           team: ["Media Planner"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/p077.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -463,7 +463,7 @@ export default {
           gives: "An approved video ad.",
           badge: "Ready For Screens",
           team: ["Video Producer"],
-          image: "/services/steps/social-media-marketing/phase-3.webp",
+          image: "/services/photos/p078.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -476,7 +476,7 @@ export default {
           gives: "Your ad on streaming platforms.",
           badge: "Go Prime Time",
           team: ["OTT Campaign Manager"],
-          image: "/services/steps/ott-marketing/phase-5.webp",
+          image: "/services/photos/p079.webp",
         },
         {
           mission: "Tracking campaign results",
@@ -489,7 +489,7 @@ export default {
           gives: "A clear OTT reach report.",
           badge: "Measure The Reach",
           team: ["Media Analyst"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/p080.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A remarketing opportunity report.",
           badge: "Find Lost Visitors",
           team: ["Performance Analyst"],
-          image: "/images/role-seo.webp",
+          image: "/services/photos/p081.webp",
         },
         {
           mission: "Locking on your audience",
@@ -531,7 +531,7 @@ export default {
           gives: "Organised remarketing lists.",
           badge: "Group Your Visitors",
           team: ["Media Planner"],
-          image: "/services/art/insights.webp",
+          image: "/services/photos/p082.webp",
         },
         {
           mission: "Preparing the ad payload",
@@ -544,7 +544,7 @@ export default {
           gives: "A complete banner set.",
           badge: "Design The Reminder",
           team: ["Graphic Designer"],
-          image: "/services/steps/graphic-design/phase-2.webp",
+          image: "/services/photos/p083.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -557,7 +557,7 @@ export default {
           gives: "Live display and remarketing ads.",
           badge: "Bring Them Back",
           team: ["Display Ads Specialist"],
-          image: "/services/steps/web-application-development/phase-3.webp",
+          image: "/services/photos/p084.webp",
         },
         {
           mission: "Tracking campaign results",
@@ -570,7 +570,7 @@ export default {
           gives: "A regular display ads report.",
           badge: "Refine The Reach",
           team: ["Performance Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p085.webp",
         },
       ],
     },
@@ -599,7 +599,7 @@ export default {
           gives: "A shared lead generation goal.",
           badge: "Define Good Leads",
           team: ["Growth Strategist"],
-          image: "/services/steps/corporate-identity-branding/phase-1.webp",
+          image: "/services/photos/p086.webp",
         },
         {
           mission: "Locking on your audience",
@@ -625,7 +625,7 @@ export default {
           gives: "A page that is ready for enquiries.",
           badge: "Make It Easy",
           team: ["Landing Page Designer"],
-          image: "/services/steps/web-application-development/phase-3.webp",
+          image: "/services/photos/p087.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -638,7 +638,7 @@ export default {
           gives: "Enquiries that reach your team.",
           badge: "Connect Every Lead",
           team: ["Performance Marketer"],
-          image: "/services/art/crm.webp",
+          image: "/services/steps/business-card-design/phase-1.webp",
         },
         {
           mission: "Tracking campaign results",
@@ -651,7 +651,7 @@ export default {
           gives: "A lead quality and cost report.",
           badge: "Better Leads Ahead",
           team: ["Lead Analyst"],
-          image: "/images/job-digital-marketing-executive.webp",
+          image: "/services/photos/p088.webp",
         },
       ],
     },

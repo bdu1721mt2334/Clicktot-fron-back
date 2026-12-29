@@ -31,7 +31,7 @@ export default {
         gives: "A starting report on your AI visibility.",
         badge: "See What AI Sees",
         team: ["AI Search Analyst"],
-        image: "/services/art/geo.webp",
+        image: "/services/photos/ai-search-visibility-1.webp",
       },
       {
         mission: "Scanning the AI universe",
@@ -44,7 +44,7 @@ export default {
         gives: "A question and topic map.",
         badge: "Ask The Right Questions",
         team: ["Search Researcher"],
-        image: "/services/steps/brochure-design/phase-2.webp",
+        image: "/services/photos/ai-search-visibility-2.webp",
       },
       {
         mission: "Teaching AI your story",
@@ -57,7 +57,7 @@ export default {
         gives: "Content that AI tools can understand.",
         badge: "Speak To AI",
         team: ["AI Content Specialist"],
-        image: "/services/steps/content-marketing/phase-3.webp",
+        image: "/services/photos/ai-search-visibility-3.webp",
       },
       {
         mission: "Building trusted signals",
@@ -70,7 +70,7 @@ export default {
         gives: "Stronger trust signals for your brand.",
         badge: "Become A Source",
         team: ["Digital PR Specialist"],
-        image: "/services/art/news.webp",
+        image: "/services/photos/ai-search-visibility-4.webp",
       },
       {
         mission: "Tracking your AI presence",
@@ -83,7 +83,7 @@ export default {
         gives: "Regular AI visibility reports.",
         badge: "Stay In The Answer",
         team: ["AI Search Analyst"],
-        image: "/services/art/ai-report.webp",
+        image: "/services/photos/ai-search-visibility-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A clear AI brand snapshot.",
           badge: "Meet Your AI Image",
           team: ["GEO Analyst"],
-          image: "/services/art/ai-search.webp",
+          image: "/services/photos/p038.webp",
         },
         {
           mission: "Scanning the AI universe",
@@ -126,7 +126,7 @@ export default {
           gives: "A GEO content plan.",
           badge: "Find The Sources",
           team: ["Search Researcher"],
-          image: "/blog/cover-2.webp",
+          image: "/services/photos/p039.webp",
         },
         {
           mission: "Teaching AI your story",
@@ -139,7 +139,7 @@ export default {
           gives: "Content ready for AI-generated answers.",
           badge: "Feed The Right Facts",
           team: ["AI Content Specialist"],
-          image: "/blog/cover-3.webp",
+          image: "/services/photos/p040.webp",
         },
         {
           mission: "Building trusted signals",
@@ -152,7 +152,7 @@ export default {
           gives: "A clear and consistent brand record.",
           badge: "Spread The Signal",
           team: ["Digital PR Specialist"],
-          image: "/services/art/links.webp",
+          image: "/services/photos/p041.webp",
         },
         {
           mission: "Tracking your AI presence",
@@ -165,7 +165,7 @@ export default {
           gives: "A regular GEO progress report.",
           badge: "Keep AI Updated",
           team: ["GEO Analyst"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p042.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A list of answer opportunities.",
           badge: "Spot The Openings",
           team: ["SEO Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p043.webp",
         },
         {
           mission: "Scanning the AI universe",
@@ -207,7 +207,7 @@ export default {
           gives: "A complete customer question list.",
           badge: "Know Every Question",
           team: ["Keyword Researcher"],
-          image: "/services/steps/brochure-design/phase-2.webp",
+          image: "/services/photos/p044.webp",
         },
         {
           mission: "Teaching AI your story",
@@ -220,7 +220,7 @@ export default {
           gives: "Accurate answers customers can trust.",
           badge: "Answer It Clearly",
           team: ["AEO Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p045.webp",
         },
         {
           mission: "Building trusted signals",
@@ -233,7 +233,7 @@ export default {
           gives: "Pages that are easy to pick answers from.",
           badge: "Shape The Answer",
           team: ["Technical SEO Specialist"],
-          image: "/services/steps/web-application-development/phase-5.webp",
+          image: "/services/photos/p046.webp",
         },
         {
           mission: "Tracking your AI presence",
@@ -246,7 +246,7 @@ export default {
           gives: "A monthly AEO report.",
           badge: "Keep Answers Fresh",
           team: ["SEO Analyst"],
-          image: "/services/steps/email-marketing/phase-5.webp",
+          image: "/services/photos/p047.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A voice search readiness report.",
           badge: "Test The Signal",
           team: ["SEO Analyst"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/p048.webp",
         },
         {
           mission: "Scanning the AI universe",
@@ -288,7 +288,7 @@ export default {
           gives: "A list of spoken search phrases.",
           badge: "Hear Your Customers",
           team: ["Keyword Researcher"],
-          image: "/services/steps/whatsapp-marketing/phase-4.webp",
+          image: "/services/photos/p049.webp",
         },
         {
           mission: "Teaching AI your story",
@@ -301,7 +301,7 @@ export default {
           gives: "Content that suits spoken searches.",
           badge: "Talk Like People",
           team: ["Content Writer"],
-          image: "/services/steps/content-marketing/phase-3.webp",
+          image: "/services/photos/p050.webp",
         },
         {
           mission: "Building trusted signals",
@@ -314,7 +314,7 @@ export default {
           gives: "Accurate details for voice assistants.",
           badge: "Be Easy To Find",
           team: ["Local SEO Specialist"],
-          image: "/services/art/local-seo.webp",
+          image: "/services/photos/p051.webp",
         },
         {
           mission: "Tracking your AI presence",
@@ -327,7 +327,7 @@ export default {
           gives: "Regular voice search improvements.",
           badge: "Stay Heard",
           team: ["SEO Analyst"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p052.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A clear plan for the report.",
           badge: "Set The Mission",
           team: ["AI Search Analyst"],
-          image: "/services/steps/performance-marketing/phase-3.webp",
+          image: "/services/photos/p054.webp",
         },
         {
           mission: "Scanning the AI universe",
@@ -369,7 +369,7 @@ export default {
           gives: "A complete question set.",
           badge: "Plan The Questions",
           team: ["Search Researcher"],
-          image: "/services/steps/brochure-design/phase-2.webp",
+          image: "/services/photos/p055.webp",
         },
         {
           mission: "Teaching AI your story",
@@ -382,7 +382,7 @@ export default {
           gives: "Organised AI response data.",
           badge: "Test Every Answer",
           team: ["AI Search Analyst"],
-          image: "/services/art/geo.webp",
+          image: "/services/photos/p056.webp",
         },
         {
           mission: "Building trusted signals",
@@ -395,7 +395,7 @@ export default {
           gives: "A clear list of visibility gaps.",
           badge: "Find The Gaps",
           team: ["Data Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p057.webp",
         },
         {
           mission: "Tracking your AI presence",
@@ -408,7 +408,7 @@ export default {
           gives: "An AI visibility report with an action plan.",
           badge: "Know Your Position",
           team: ["AI Search Consultant"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p058.webp",
         },
       ],
     },

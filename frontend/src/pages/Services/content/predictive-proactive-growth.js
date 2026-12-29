@@ -31,7 +31,7 @@ export default {
         gives: "A data readiness report.",
         badge: "Check Your Data",
         team: ["Data Analyst"],
-        image: "/blog/cover-7.webp",
+        image: "/services/photos/predictive-proactive-growth-1.webp",
       },
       {
         mission: "Reading the data stars",
@@ -44,7 +44,7 @@ export default {
         gives: "A clear report of key patterns.",
         badge: "Find The Pattern",
         team: ["Data Scientist"],
-        image: "/services/steps/seo/phase-5.webp",
+        image: "/services/photos/predictive-proactive-growth-2.webp",
       },
       {
         mission: "Building the prediction engine",
@@ -57,7 +57,7 @@ export default {
         gives: "A tested prediction model.",
         badge: "See What's Next",
         team: ["Machine Learning Engineer"],
-        image: "/services/art/forecasting.webp",
+        image: "/services/photos/predictive-proactive-growth-3.webp",
       },
       {
         mission: "Putting early signals to work",
@@ -70,7 +70,7 @@ export default {
         gives: "Early signals your team can use.",
         badge: "Act Early",
         team: ["Growth Strategist"],
-        image: "/images/job-project-coordinator.webp",
+        image: "/services/photos/predictive-proactive-growth-4.webp",
       },
       {
         mission: "Correcting the course",
@@ -83,7 +83,7 @@ export default {
         gives: "Regular accuracy reviews.",
         badge: "Sharper Every Time",
         team: ["Data Analyst"],
-        image: "/services/steps/performance-marketing/phase-4.webp",
+        image: "/services/photos/predictive-proactive-growth-5.webp",
       },
     ],
   },
@@ -113,7 +113,7 @@ export default {
           gives: "A forecast readiness report.",
           badge: "Look Back First",
           team: ["Data Analyst"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/p054.webp",
         },
         {
           mission: "Reading the data stars",
@@ -126,7 +126,7 @@ export default {
           gives: "A sales trend report.",
           badge: "Find The Rhythm",
           team: ["Business Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/data-analytics-consulting-3.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -139,7 +139,7 @@ export default {
           gives: "Your first sales forecast.",
           badge: "Look Ahead",
           team: ["Forecast Specialist"],
-          image: "/blog/cover-4.webp",
+          image: "/services/photos/p042.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -152,7 +152,7 @@ export default {
           gives: "A practical planning guide.",
           badge: "Plan With Confidence",
           team: ["Growth Consultant"],
-          image: "/services/steps/corporate-identity-branding/phase-2.webp",
+          image: "/services/photos/social-media-content-marketing-2.webp",
         },
         {
           mission: "Correcting the course",
@@ -165,7 +165,7 @@ export default {
           gives: "A monthly forecast review.",
           badge: "Stay On Course",
           team: ["Data Analyst"],
-          image: "/services/steps/q-commerce-marketing/phase-5.webp",
+          image: "/services/photos/data-analytics-consulting-2.webp",
         },
       ],
     },
@@ -194,7 +194,7 @@ export default {
           gives: "A lead data report.",
           badge: "Study Past Leads",
           team: ["CRM Analyst"],
-          image: "/blog/cover-7.webp",
+          image: "/services/photos/pr-reputation-2.webp",
         },
         {
           mission: "Reading the data stars",
@@ -207,7 +207,7 @@ export default {
           gives: "A list of buying signals.",
           badge: "Spot The Signals",
           team: ["Data Analyst"],
-          image: "/services/steps/influencer-marketing/phase-1.webp",
+          image: "/services/steps/seo/phase-2.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -220,7 +220,7 @@ export default {
           gives: "A tested scoring method.",
           badge: "Score Every Lead",
           team: ["Data Scientist"],
-          image: "/images/role-seo.webp",
+          image: "/services/photos/p103.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -233,7 +233,7 @@ export default {
           gives: "Lead scores your team can use.",
           badge: "Call First",
           team: ["CRM Specialist"],
-          image: "/services/art/crm.webp",
+          image: "/services/photos/whatsapp-marketing-5.webp",
         },
         {
           mission: "Correcting the course",
@@ -246,7 +246,7 @@ export default {
           gives: "Regular lead scoring reviews.",
           badge: "Refine The Score",
           team: ["Data Analyst"],
-          image: "/images/job-digital-marketing-executive.webp",
+          image: "/services/photos/p070.webp",
         },
       ],
     },
@@ -275,7 +275,7 @@ export default {
           gives: "A customer activity report.",
           badge: "Know Your Customers",
           team: ["Customer Analyst"],
-          image: "/images/job-business-development-manager.webp",
+          image: "/services/photos/p065.webp",
         },
         {
           mission: "Reading the data stars",
@@ -288,7 +288,7 @@ export default {
           gives: "A list of early warning signs.",
           badge: "Notice The Silence",
           team: ["Data Analyst"],
-          image: "/services/steps/whatsapp-marketing/phase-5.webp",
+          image: "/services/photos/p035.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -301,7 +301,7 @@ export default {
           gives: "A customer risk list.",
           badge: "Spot The Risk",
           team: ["Data Scientist"],
-          image: "/images/role-seo.webp",
+          image: "/services/steps/seo/phase-5.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -327,7 +327,7 @@ export default {
           gives: "A regular retention report.",
           badge: "Keep Them Close",
           team: ["Customer Analyst"],
-          image: "/blog/cover-1.webp",
+          image: "/services/photos/pr-reputation-5.webp",
         },
       ],
     },
@@ -356,7 +356,7 @@ export default {
           gives: "A product data report.",
           badge: "Count The Stock",
           team: ["Inventory Analyst"],
-          image: "/services/steps/ecommerce-website-development/phase-3.webp",
+          image: "/services/photos/ecommerce-marketplace-growth-2.webp",
         },
         {
           mission: "Reading the data stars",
@@ -369,7 +369,7 @@ export default {
           gives: "A demand pattern report.",
           badge: "Follow The Demand",
           team: ["Data Analyst"],
-          image: "/services/steps/seo/phase-5.webp",
+          image: "/services/photos/p026.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -382,7 +382,7 @@ export default {
           gives: "Demand estimates by product.",
           badge: "Know What Sells",
           team: ["Forecast Specialist"],
-          image: "/images/role-performance.webp",
+          image: "/services/steps/q-commerce-marketing/phase-4.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -395,7 +395,7 @@ export default {
           gives: "A practical stock plan.",
           badge: "Stock It Right",
           team: ["Supply Planner"],
-          image: "/services/steps/packaging-design/phase-5.webp",
+          image: "/services/photos/p030.webp",
         },
         {
           mission: "Correcting the course",
@@ -408,7 +408,7 @@ export default {
           gives: "A demand accuracy report.",
           badge: "Adjust And Improve",
           team: ["Data Analyst"],
-          image: "/services/steps/q-commerce-marketing/phase-5.webp",
+          image: "/services/photos/p032.webp",
         },
       ],
     },
@@ -437,7 +437,7 @@ export default {
           gives: "A campaign baseline report.",
           badge: "Know What's Normal",
           team: ["Performance Analyst"],
-          image: "/services/steps/performance-marketing/phase-2.webp",
+          image: "/services/photos/p053.webp",
         },
         {
           mission: "Reading the data stars",
@@ -450,7 +450,7 @@ export default {
           gives: "An alert and action plan.",
           badge: "Set The Limits",
           team: ["Media Strategist"],
-          image: "/services/steps/performance-marketing/phase-5.webp",
+          image: "/services/steps/social-media-marketing/phase-5.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -463,7 +463,7 @@ export default {
           gives: "A working monitoring system.",
           badge: "Watch The Signals",
           team: ["Automation Specialist"],
-          image: "/services/steps/ott-marketing/phase-4.webp",
+          image: "/services/photos/p080.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -476,7 +476,7 @@ export default {
           gives: "Problems handled early.",
           badge: "Act In Time",
           team: ["Performance Marketer"],
-          image: "/images/job-project-coordinator.webp",
+          image: "/services/photos/p118.webp",
         },
         {
           mission: "Correcting the course",
@@ -489,7 +489,7 @@ export default {
           gives: "A clear monitoring report.",
           badge: "Prevent The Next",
           team: ["Performance Analyst"],
-          image: "/services/steps/social-media-marketing/phase-5.webp",
+          image: "/services/photos/p017.webp",
         },
       ],
     },
@@ -518,7 +518,7 @@ export default {
           gives: "A website health baseline.",
           badge: "Know Your Baseline",
           team: ["Support Engineer"],
-          image: "/services/art/tech-seo.webp",
+          image: "/services/steps/web-application-development/phase-3.webp",
         },
         {
           mission: "Reading the data stars",
@@ -531,7 +531,7 @@ export default {
           gives: "A website monitoring plan.",
           badge: "Protect Key Pages",
           team: ["Technical Lead"],
-          image: "/services/steps/performance-marketing/phase-5.webp",
+          image: "/services/steps/ui-ux-design/phase-2.webp",
         },
         {
           mission: "Building the prediction engine",
@@ -544,7 +544,7 @@ export default {
           gives: "Active website monitoring.",
           badge: "Eyes On Always",
           team: ["DevOps Engineer"],
-          image: "/services/steps/web-application-development/phase-2.webp",
+          image: "/services/photos/ai-solutions-automation-4.webp",
         },
         {
           mission: "Putting early signals to work",
@@ -557,7 +557,7 @@ export default {
           gives: "Quicker response to website issues.",
           badge: "Fix It Fast",
           team: ["Web Developer"],
-          image: "/services/steps/web-application-development/phase-4.webp",
+          image: "/services/steps/web-application-development/phase-2.webp",
         },
         {
           mission: "Correcting the course",
@@ -570,7 +570,7 @@ export default {
           gives: "A regular website health report.",
           badge: "Stronger Every Month",
           team: ["Support Manager"],
-          image: "/images/role-web-dev.webp",
+          image: "/services/photos/p040.webp",
         },
       ],
     },
