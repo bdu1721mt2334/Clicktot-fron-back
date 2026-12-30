@@ -64,7 +64,7 @@ const LOCATIONS = [
 export const CONTACT = {
   phone: "+91 99627 34666",
   tel: "+919962734666",
-  email: "info@clicktots.com",
+  email: "clicktotstechnologies@gmail.com",
   address: [
     "1st Floor, Amaravathi Building,",
     "No. 15, 5th Cross Street,",
@@ -486,7 +486,10 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
               </g>
             </svg>
           </div>
-          <p className="ft-copy">© 2026 Clicktots Technologies · Made in Chennai</p>
+          <p className="ft-copy">
+            © 2026 Clicktots Technologies · Made in Chennai ·{" "}
+            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); setNavRect(e.currentTarget); navigate("/privacy-policy", { shutter: true }); }}>Privacy Policy</a>
+          </p>
         </div>
       </footer>
     </div>

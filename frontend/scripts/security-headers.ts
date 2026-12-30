@@ -19,11 +19,13 @@ const sha = (text: string) => `'sha256-${createHash('sha256').update(text).diges
 export function securityHeaders(): Plugin {
   let outDir = 'dist';
   let api = API;
+  let oneServer = false; // website and API on one address (HOSTINGER.md): no other server to allow
   return {
     name: 'security-headers',
     apply: 'build',
     configResolved(c) {
       outDir = path.resolve(c.root, c.build.outDir);
+      oneServer = Boolean(c.env.VITE_ONE_SERVER);
       try { api = new URL(c.env.VITE_API_URL).origin; } catch { /* not set: the default address above */ }
     },
     closeBundle() {
@@ -31,7 +33,7 @@ export function securityHeaders(): Plugin {
       try { html = readFileSync(path.join(outDir, 'index.html'), 'utf8'); } catch { return; } // the build failed earlier
       const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => sha(m[1]));
       const handlers = [...html.matchAll(/\sonload="([^"]*)"/g)].map((m) => sha(m[1]));
-      const apis = [...new Set([api, API])];
+      const apis = oneServer ? [] : [...new Set([api, API])];
       const csp = [
         `default-src 'self'`,
         `script-src 'self' 'wasm-unsafe-eval' ${inline.join(' ')} 'unsafe-hashes' ${handlers.join(' ')} ${TURNSTILE} ${CF_ANALYTICS}`,

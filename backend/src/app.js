@@ -8,6 +8,7 @@ import { apiHelmet, adminHelmet, corsMiddleware, originGuard, sanitizeInput, glo
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
 import adminRoutes from './routes/admin.js';
+import { compressed, website } from './website.js';
 
 export function createApp() {
   const app = express();
@@ -17,7 +18,7 @@ export function createApp() {
   // Built admin SPA (optional: only if `admin/dist` exists) with its own CSP
   const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../admin/dist');
   if (fs.existsSync(dist)) {
-    app.use('/admin', adminHelmet, express.static(dist, { index: false, maxAge: '1h' }));
+    app.use('/admin', adminHelmet, compressed(dist), express.static(dist, { index: false, maxAge: '1h' }));
     app.get(/^\/admin(\/.*)?$/, adminHelmet, (_req, res) => res.sendFile(path.join(dist, 'index.html')));
   }
 
@@ -30,6 +31,10 @@ export function createApp() {
   app.use('/api/admin', adminLimiter, csrfGuard, adminRoutes);
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
+
+  // The website itself (only when it was built here: one-app hosting, see HOSTINGER.md)
+  const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
+  if (env.NODE_ENV === 'production' && fs.existsSync(path.join(site, 'index.html'))) app.use(website(site));
   app.use((err, _req, res, next) => {
     if (res.headersSent) return next(err); // the answer already started: Express closes the connection
     if (err?.type === 'entity.parse.failed' || err?.type === 'entity.too.large') return res.status(400).json({ error: 'Invalid request body' });

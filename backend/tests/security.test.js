@@ -1,11 +1,10 @@
 import './setup.js'; // must be first: ES imports are hoisted
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import net from 'node:net';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { sanitizeInput } from '../src/middleware/security.js';
-import { validateResume, scanBuffer } from '../src/services/files.js';
+import { validateResume } from '../src/services/files.js';
 import { toCsv, safeCell } from '../src/utils/export.js';
 import { can } from '../src/middleware/auth.js';
 import { esc } from '../src/services/templates.js';
@@ -96,17 +95,6 @@ test('resume validation checks real content, not just the extension', () => {
   assert.throws(() => validateResume(Buffer.alloc(11 * 1024 * 1024, 1), 'big.pdf'));
   assert.throws(() => validateResume(Buffer.from('PK\x03\x04 nothing'), 'x.docx'));
   assert.throws(() => validateResume(Buffer.from('PK\x03\x04 word/ [Content_Types].xml vbaProject.bin'), 'x.docx'), /Macro/);
-});
-
-test('ClamAV INSTREAM client: clean, infected and unreachable', async () => {
-  const mk = (reply) => new Promise((res) => {
-    const s = net.createServer((c) => { c.on('data', () => {}); c.on('end', () => {}); setTimeout(() => c.end(reply), 50); }).listen(0, () => res(s));
-  });
-  const ok = await mk('stream: OK\0');
-  assert.equal(await scanBuffer(Buffer.from('hello'), { port: ok.address().port }), 'clean'); ok.close();
-  const bad = await mk('stream: Eicar-Test-Signature FOUND\0');
-  await assert.rejects(scanBuffer(Buffer.from('x'), { port: bad.address().port }), (e) => e.infected === true); bad.close();
-  await assert.rejects(scanBuffer(Buffer.from('x'), { port: 1 }));
 });
 
 test('CSV/Excel export neutralises formula injection', () => {

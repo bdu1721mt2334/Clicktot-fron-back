@@ -59,7 +59,6 @@ Environment:
 | `FIREBASE_SERVICE_ACCOUNT_JSON`, `SUPER_ADMIN_EMAILS` | same as `backend/.env` |
 | `VITE_FIREBASE_*` (all four) | same as `admin/.env` |
 | `TURNSTILE_SECRET_KEY` | from your real Turnstile widget |
-| `ALLOW_UNSCANNED_RESUMES` | `true` only if your company accepts resumes without a virus scan |
 
 In MongoDB Atlas > Network Access, allow Render's outbound IP addresses (Render shows them under **Connect**).
 

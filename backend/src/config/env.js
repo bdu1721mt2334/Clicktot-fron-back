@@ -34,17 +34,13 @@ const schema = z.object({
   SMTP_SECURE: bool,
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
-  MAIL_FROM: z.string().default('ClickTots Technologies <info@clicktots.com>'),
+  MAIL_FROM: z.string().default('ClickTots Technologies <clicktotstechnologies@gmail.com>'),
   SALES_NOTIFY_TO: z.string().optional(),
   HR_NOTIFY_TO: z.string().optional(),
   REPLY_TO: z.string().optional(),
   EMAIL_MAX_PER_HOUR: z.coerce.number().default(60),
   EMAIL_MAX_PER_RECIPIENT_DAY: z.coerce.number().default(3),
   EMAIL_MAX_ATTEMPTS: z.coerce.number().default(6),
-  CLAMAV_HOST: z.string().default('127.0.0.1'),
-  CLAMAV_PORT: z.coerce.number().default(3310),
-  MALWARE_SCAN_REQUIRED: bool,
-  ALLOW_UNSCANNED_RESUMES: bool, // true = accept resumes in production even when no virus scanner is running
 }).superRefine((e, ctx) => {
   if (e.NODE_ENV !== 'production') return;
   const mailKeys = e.MAIL_PROVIDER === 'gmail-api'
@@ -54,7 +50,6 @@ const schema = z.object({
     if (!e[k] && !(k === 'FIREBASE_SERVICE_ACCOUNT_JSON' && process.env.GOOGLE_APPLICATION_CREDENTIALS))
       ctx.addIssue({ code: 'custom', path: [k], message: 'required in production' });
   }
-  if (!e.MALWARE_SCAN_REQUIRED && !e.ALLOW_UNSCANNED_RESUMES) ctx.addIssue({ code: 'custom', path: ['MALWARE_SCAN_REQUIRED'], message: 'must be true in production (or set ALLOW_UNSCANNED_RESUMES=true to accept resumes without a virus scan)' });
   if (e.ALLOWED_ORIGINS.some((o) => o === '*' || o.startsWith('http://')))
     ctx.addIssue({ code: 'custom', path: ['ALLOWED_ORIGINS'], message: 'must be https origins in production' });
 });

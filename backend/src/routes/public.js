@@ -9,7 +9,7 @@ import { validate, enquirySchema, applicationSchema } from '../middleware/valida
 import { enqueue } from '../services/mailQueue.js';
 import { ENQUIRY_LIMIT_MESSAGE, ENQUIRIES_PER_DAY, KEPT_PER_DAY, REAPPLY_MESSAGE, appliedRecently, doubleClick, enquiriesToday, phoneKey } from '../utils/limits.js';
 import { env } from '../config/env.js';
-import { validateResume, scanResume, storeEncrypted, deleteStored, safeFileName, MAX_RESUME_BYTES } from '../services/files.js';
+import { validateResume, storeEncrypted, deleteStored, safeFileName, MAX_RESUME_BYTES } from '../services/files.js';
 
 const r = safeRouter();
 const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
@@ -82,12 +82,11 @@ r.post('/applications', applicationLimiter, (req, res, next) =>
     let stored;
     try {
       const { mime } = validateResume(req.file.buffer, req.file.originalname);
-      const scan = await scanResume(req.file.buffer);
       const name = safeFileName(req.file.originalname);
       stored = await storeEncrypted(req.file.buffer, name);
       const doc = await Application.create({
         ...d, roleTitle, phoneKey: phoneKey(d.phone), dedupeKey, ipHash: hashIp(req.ip),
-        resume: { fileId: stored.fileId, originalName: name, mime, size: req.file.size, sha256: stored.sha256, iv: stored.iv, tag: stored.tag, scan },
+        resume: { fileId: stored.fileId, originalName: name, mime, size: req.file.size, sha256: stored.sha256, iv: stored.iv, tag: stored.tag, scan: 'skipped' }, // no virus scanner yet: the admin panel shows a reminder
       });
       const ctx = { fullName: d.fullName, email: d.email, phone: d.phone, location: d.location, experience: d.experience, portfolioUrl: d.portfolioUrl, roleTitle: doc.roleTitle };
       await enqueue({ to: env.HR_NOTIFY_TO, template: 'applicationHr', kind: 'application', context: ctx, refId: doc._id });
@@ -96,7 +95,7 @@ r.post('/applications', applicationLimiter, (req, res, next) =>
     } catch (e) {
       if (stored) deleteStored(stored.fileId);
       if (e.code === 11000) return res.status(409).json({ error: REAPPLY_MESSAGE, code: 'already-applied' });
-      const known = /Resume|File|PDF|DOC|Macro|scan|security/i.test(e.message);
+      const known = /Resume|File|PDF|DOC|Macro/i.test(e.message);
       if (!known) console.error('application failed', e.message);
       res.status(e.status || (known ? 400 : 500)).json({ error: known ? e.message : 'Could not submit your application. Please try again.' });
     }

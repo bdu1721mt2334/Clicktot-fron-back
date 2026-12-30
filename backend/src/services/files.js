@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
-import net from 'node:net';
 import { Readable } from 'node:stream';
-import { env, isProd } from '../config/env.js';
+import { env } from '../config/env.js';
 import { gridBucket } from '../config/db.js';
 
 export const MAX_RESUME_BYTES = 10 * 1024 * 1024;
@@ -35,42 +34,6 @@ export function validateResume(buf, originalName = '') {
 
 export const safeFileName = (name) =>
   (name.split(/[\\/]/).pop() || 'resume').replace(/[^\w.\- ]+/g, '_').replace(/\.{2,}/g, '.').slice(0, 100);
-
-/** Scan with ClamAV (clamd INSTREAM over TCP). Fails closed when MALWARE_SCAN_REQUIRED=true. */
-export function scanBuffer(buf, { host = env.CLAMAV_HOST, port = env.CLAMAV_PORT, timeoutMs = 20000 } = {}) {
-  return new Promise((resolve, reject) => {
-    const sock = net.connect({ host, port });
-    let out = '';
-    sock.setTimeout(timeoutMs, () => sock.destroy(new Error('scan timeout')));
-    sock.on('error', reject);
-    sock.on('data', (d) => (out += d.toString()));
-    sock.on('close', () => {
-      if (/OK\s*$/.test(out.replace(/\0/g, ''))) return resolve('clean');
-      if (/FOUND/.test(out)) return reject(Object.assign(new Error('Malware detected'), { infected: true }));
-      reject(new Error('scan failed: ' + out.slice(0, 100)));
-    });
-    sock.on('connect', () => {
-      sock.write('zINSTREAM\0');
-      for (let i = 0; i < buf.length; i += 64 * 1024) {
-        const chunk = buf.subarray(i, i + 64 * 1024);
-        const len = Buffer.alloc(4); len.writeUInt32BE(chunk.length);
-        sock.write(len); sock.write(chunk);
-      }
-      sock.write(Buffer.alloc(4)); // zero-length terminator
-    });
-  });
-}
-
-export async function scanResume(buf) {
-  try { return await scanBuffer(buf); }
-  catch (e) {
-    if (e.infected) throw new Error('The file failed our security scan.');
-    if (env.MALWARE_SCAN_REQUIRED) throw Object.assign(new Error('File scanning is unavailable. Please try again later.'), { status: 503 });
-    if (isProd && !env.ALLOW_UNSCANNED_RESUMES) throw Object.assign(new Error('File scanning is unavailable.'), { status: 503 });
-    console.warn('[scan] ClamAV unavailable; resume accepted without a virus scan:', e.message);
-    return 'skipped';
-  }
-}
 
 // AES-256-GCM at rest, stored in GridFS (private; only reachable through authenticated API).
 const key = () => Buffer.from(env.FILE_ENCRYPTION_KEY, 'hex');

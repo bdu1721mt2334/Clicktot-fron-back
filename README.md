@@ -6,6 +6,8 @@
 | `admin/` | The admin panel (React), opened at `/admin` | Render, served by the backend |
 | `backend/` | The API (Node, Express, MongoDB): forms, resumes, emails, jobs, admin | Render |
 
+To host everything as one app on Hostinger, see [HOSTINGER.md](HOSTINGER.md).
+
 - Putting it online, and every setting: `DEPLOY-GUIDE.md`
 - Which file to edit for each part of the website: `frontend/docs/PROJECT-GUIDE.md`
 
@@ -42,4 +44,4 @@ The backend checks the role on every request. Login is email + password (Firebas
 - Job openings are managed in the admin panel. `frontend/src/pages/Career/careerData.js` is only the backup list, shown when the backend cannot be reached.
 - Visitor limits are kept in memory. If you ever run more than one backend server, use a shared store such as Redis.
 - Excel / CSV downloads hold up to 10,000 rows.
-- `ALLOW_UNSCANNED_RESUMES=true` means resumes are accepted without a virus scan. Open them with care.
+- Resumes are not virus scanned (only the file type is checked, and files with scripts or macros are refused). Scan them with your antivirus before opening.

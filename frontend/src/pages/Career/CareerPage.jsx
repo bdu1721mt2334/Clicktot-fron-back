@@ -110,7 +110,7 @@ export default function CareerPage({ onOpenRole, returning = false, onReturnMeas
             <h2 className="ct-h2 ct-ink font-semibold">No open roles right now</h2>
             <p className="ct-lead ct-soft mt-4">
               We are not hiring at the moment, but we always like to meet good people. Send your resume to{" "}
-              <a className="ct-accent-ink underline underline-offset-4" href="mailto:info@clicktots.com?subject=Job%20enquiry">info@clicktots.com</a>
+              <a className="ct-accent-ink underline underline-offset-4" href="mailto:clicktotstechnologies@gmail.com?subject=Job%20enquiry">clicktotstechnologies@gmail.com</a>
               {" "}and we will keep it for the next opening.
             </p>
           </div>

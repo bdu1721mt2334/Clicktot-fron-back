@@ -30,7 +30,8 @@ const loaders = {
   case: () => import("@/pages/CaseStudy/CaseStudyOverlay"),
   hub: () => import("@/pages/ServicesHub/ServicesHubOverlay"),
   clients: () => import("@/pages/Clients/ClientsOverlay"),
-  contact: () => import("@/pages/Contact/ContactOverlay")
+  contact: () => import("@/pages/Contact/ContactOverlay"),
+  privacy: () => import("@/pages/Privacy/PrivacyOverlay")
 };
 const ServiceOverlay = lazy(loaders.service);
 const BlogOverlay = lazy(loaders.blog);
@@ -39,6 +40,7 @@ const CaseStudyOverlay = lazy(loaders.case);
 const ServicesHubOverlay = lazy(loaders.hub);
 const ClientsOverlay = lazy(loaders.clients);
 const ContactOverlay = lazy(loaders.contact);
+const PrivacyOverlay = lazy(loaders.privacy);
 
 // Route table: "/<base>" and "/<base>/<slug>" for every shutter-style inner page.
 const ROUTES = [
@@ -47,7 +49,9 @@ const ROUTES = [
   // hidden for now (lib/siteFlags.js): without this line /case-study opens the home page
   ...(SHOW_CASE_STUDY ? [{ id: "casestudy", base: "case-study", re: /^\/case-study(?:\/([^/]+))?$/i, title: "Case Study" }] : []),
   { id: "clients", base: "clients", re: /^\/clients$/i, title: "Our Clients" },
-  { id: "contact", base: "contact", re: /^\/contact$/i, title: "Contact" }
+  { id: "contact", base: "contact", re: /^\/contact$/i, title: "Contact" },
+  // Google's app settings link to this address: keep it
+  { id: "privacy", base: "privacy-policy", re: /^\/privacy-policy$/i, title: "Privacy Policy" }
 ];
 const ROUTE_BY_ID = Object.fromEntries(ROUTES.map((r) => [r.id, r]));
 const idle =
@@ -243,6 +247,7 @@ function HomePage() {
   const hubRoute = svcUrl?.kind === "hub";
   const clientsOpen = route?.id === "clients";
   const contactOpen = route?.id === "contact";
+  const privacyOpen = route?.id === "privacy";
   // older ?category= links: the category has its own page now
   const legacyCat = hubRoute ? getQuery("category") : null;
   useEffect(() => {
@@ -275,6 +280,7 @@ function HomePage() {
   const hubMounted = useEverOpen(hubOpen);
   const clientsMounted = useEverOpen(clientsOpen);
   const contactMounted = useEverOpen(contactOpen);
+  const privacyMounted = useEverOpen(privacyOpen);
 
   // Fetch every inner page ahead of time (see below)
   useEffect(() => {
@@ -514,6 +520,11 @@ function HomePage() {
       {contactMounted && (
         <Suspense fallback={<PageLoading />}>
           <ContactOverlay open={contactOpen} onClose={closeOverlay} />
+        </Suspense>
+      )}
+      {privacyMounted && (
+        <Suspense fallback={<PageLoading />}>
+          <PrivacyOverlay open={privacyOpen} onClose={closeOverlay} />
         </Suspense>
       )}
       {caseMounted && (

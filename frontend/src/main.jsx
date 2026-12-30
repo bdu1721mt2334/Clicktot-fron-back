@@ -52,7 +52,8 @@ if (!cssLink || cssLink.sheet) {
 
 // Wake the free Render server (it sleeps when idle) so forms answer fast, but only after the page has loaded,
 // so this request never slows the first screen.
-window.addEventListener('load', () => {
+// (Not needed when the website and the API are one app, see HOSTINGER.md.)
+if (!import.meta.env.VITE_ONE_SERVER) window.addEventListener('load', () => {
   setTimeout(() => {
     fetch(`${import.meta.env.VITE_API_URL || 'https://clicktot-fron-back.onrender.com'}/api/health`, { mode: 'no-cors' }).catch(() => {});
   }, 3000);
