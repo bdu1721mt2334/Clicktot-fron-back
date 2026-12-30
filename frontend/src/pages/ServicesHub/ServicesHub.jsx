@@ -1,5 +1,5 @@
 // Purpose: /service – the services page (ServicesShowcase): headline + "Take free audit" / "Explore" on the left with the
-//   five category cards stacked on the right; scrolling flies them into a turning loop of all 11 categories, and
+//   five category cards stacked on the right; scrolling flies them into a turning loop of all 10 categories, and
 //   below that each category has its own row with its individual services. Below it: the "talk to us" banner.
 import { LiquidDyeButton } from "@/components/LiquidDyeButton/LiquidDyeButton";
 import useSiteTheme from "@/hooks/useSiteTheme";

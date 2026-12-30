@@ -2,13 +2,13 @@ import { uiScale } from "@/lib/uiScale";
 import { MobileWords } from "@/components/MobileEntry";
 // Purpose: The /service page's main showcase, scroll-driven but NOT pinned (it runs on the overlay's own scroller).
 //   1. hero → headline + "Take free audit" / "Explore" on the left, five category cards fanned in a stack on the right
-//   2. loop → as you scroll, the five cards fly down and join the other six: all 11 categories on a slowly turning
+//   2. loop → as you scroll, the five cards fly down and join the other five: all 10 categories on a slowly turning
 //             3D ring (the same idea as the ring on the Blog page). Hover slows it, a click glides to that category.
 //   3. rows → one row per category (picture left / right, alternating) with its text and its individual services.
 //             As the page reaches a row, that category's card leaves the loop and flies down into the row's picture.
 //   The cards live in one absolutely-positioned layer over the whole section. Where they start and land is measured
 //   from placeholder elements, so the landing is exact at any screen size.
-//   Phones (and "reduced motion"): no flying – the 11 cards are a row you swipe, then the category rows.
+//   Phones (and "reduced motion"): no flying – the 10 cards are a row you swipe, then the category rows.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PHONE_STILL } from "@/lib/perf";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -19,7 +19,7 @@ import { CLIENTS, clientLogo, retryLogo } from "@/lib/clients";
 import "./ServicesShowcase.css";
 
 const N = HUB_CATEGORIES.length;
-// the order around the loop: the five hero cards first (they land in front), then the other six
+// the order around the loop: the five hero cards first (they land in front), then the other five
 const LOOP = [
   ...HERO_CATEGORIES.map((slug) => HUB_CATEGORIES.findIndex((c) => c.slug === slug)),
   ...HUB_CATEGORIES.map((_, i) => i).filter((i) => !HERO_CATEGORIES.includes(HUB_CATEGORIES[i].slug)),
@@ -127,8 +127,8 @@ function Intro({ onAudit, onExplore }) {
         <MobileWords>Services built to</MobileWords>{" "}<span><MobileWords>grow your brand.</MobileWords></span>
       </h1>
       <p className="ss-lede ss-in ct-lead" style={{ "--i": 1 }}><MobileWords>
-        From search and advertising to branding, websites, AI and data: our team plans, builds and manages each service
-        around your business goals.
+        From marketing and branding to websites, software, AI and business consulting: our team plans, builds and manages
+        each service around your business goals.
       </MobileWords></p>
       <div className="ss-ctas ss-in" style={{ "--i": 2 }}>
         <LiquidDyeButton label="Take Free Audit" arrow="→" size="md" buttonWidth={196} buttonHeight={46} onClick={onAudit} />
@@ -405,7 +405,7 @@ export default function ServicesShowcase() {
   const head = (
     <div ref={exploreRef} className="ss-explore-head">
       <span className="ss-chip">Explore</span>
-      <h2 className="ss-h2b ct-h2">Eleven core services built to scale your brand.</h2>
+      <h2 className="ss-h2b ct-h2">Ten core services built to scale your brand.</h2>
     </div>
   );
 

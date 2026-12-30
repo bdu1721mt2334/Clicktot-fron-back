@@ -157,7 +157,7 @@ html[data-site-theme="light"] .ss-scope {
   line-height: 1.08;
 }
 
-/* where the loop of 11 cards turns (its height is set by the script) */
+/* where the loop of 10 cards turns (its height is set by the script) */
 .ss-loop {
   width: 100%;
   height: 420px;
@@ -675,7 +675,7 @@ html[data-site-theme="light"] .ss-scope {
   transform: translate(3px, -3px);
 }
 
-/* phones / reduced motion: the 11 cards in a row to swipe */
+/* phones / reduced motion: the 10 cards in a row to swipe */
 .ss-swipe {
   display: flex;
   gap: 14px;

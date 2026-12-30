@@ -45,20 +45,21 @@ const TEXT_INK = "#121110";
 
 const SERVICES = {
   // page = the category / service its word in the sentence opens
-  Websites: { name: "Web Development", color: "#E5A93C", page: "website-app-development" },
+  Websites: { name: "Web Development", color: "#E5A93C", page: "website-development" },
   SEO: { name: "SEO", color: "#2DD4BF", page: "seo" },
   Design: { name: "Design", color: "#60A5FA", page: "graphic-design" },
-  Branding: { name: "Branding", color: "#E08263", page: "branding-creative-design" },
-  Marketing: { name: "Digital Marketing", color: "#FB923C", page: "paid-advertising" },
+  Branding: { name: "Branding", color: "#E08263", page: "branding" },
+  Marketing: { name: "Digital Marketing", color: "#FB923C", page: "performance-marketing" },
 };
 
 // which word of the sentence each service belongs to (hub category → ring category)
 const RING_CATEGORY = {
-  seo: () => "SEO",
-  "ai-search-visibility": () => "SEO",
-  "website-app-development": (slug) => (slug === "ui-ux-design" ? "Design" : "Websites"),
-  "ai-solutions-automation": () => "Websites",
-  "branding-creative-design": (slug) => (/brand/.test(slug) ? "Branding" : "Design"),
+  "digital-marketing": (slug) => (/^seo$|ai-search/.test(slug) ? "SEO" : "Marketing"),
+  "branding": () => "Branding",
+  "creative-services": (slug) => (/content|campaign/.test(slug) ? "Marketing" : "Design"),
+  "website-development": (slug) => (slug === "ui-ux-design" ? "Design" : "Websites"),
+  "software-mobile-app-development": () => "Websites",
+  "ai-automation": () => "Websites",
 };
 
 const EYEBROW = "The autonomous growth stack";

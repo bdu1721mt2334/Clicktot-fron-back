@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1];
 export const SIDE_NAV_ITEMS = [
   { id: "home", label: "Home", hint: "Back to launch" },
   { id: "about", label: "About", hint: "Inside our AI engine" },
-  { id: "services", label: "Services", hint: "11 categories, 72 services", hasSub: true },
+  { id: "services", label: "Services", hint: "10 categories, 58 services", hasSub: true },
   { id: "clients", label: "Clients", hint: "Brands that trust us" },
   ...(SHOW_CASE_STUDY ? [{ id: "casestudy", label: "Case Study", hint: "Results, in detail" }] : []), // hidden for now (lib/siteFlags.js)
   { id: "blogs", label: "Blogs", hint: "Insights and ideas" },
@@ -318,7 +318,6 @@ export function SideNav({
                           >
                             <span className="sn-label">
                               <span className="sn-label-main">{svc.name}</span>
-                              {svc.sub && <span className="sn-label-hint">{svc.sub}</span>}
                             </span>
                             <span className="sn-arrow" aria-hidden="true">
                               <ArrowUpRight size={18} />

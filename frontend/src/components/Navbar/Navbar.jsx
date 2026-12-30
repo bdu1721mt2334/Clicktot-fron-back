@@ -31,7 +31,7 @@ const drop = (revealed, delay = 0) => ({
 /* ───────────────────────── "Talk to Our Experts" form ───────────────────────── */
 const sendLead = (data) => sendLeadToApi(data, null, "expert-modal");
 
-function ExpertModal({ open, submitted, onSubmitted, onClose }) {
+function ExpertModal({ open, ask, submitted, onSubmitted, onClose }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const firstField = useRef(null);
@@ -123,13 +123,13 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
             ) : (
               <>
                 <p className="flex items-center gap-2 text-[12px] uppercase tracking-[0.16em] text-[#8cc6ff]">
-                  <PhoneCall className="h-3.5 w-3.5" /> Free strategy call
+                  <PhoneCall className="h-3.5 w-3.5" /> {ask ? "Business consulting" : "Free strategy call"}
                 </p>
                 <h2 id="ct-expert-title" className="mt-3 pr-10 text-xl leading-snug">
-                  Talk to our experts
+                  {ask?.title || "Talk to our experts"}
                 </h2>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-white/65">
-                  Tell us where you want to grow. We reply within one business day.
+                  {ask ? "Share your name, business and a suitable time. We reply within one business day." : "Tell us where you want to grow. We reply within one business day."}
                 </p>
                 <form onSubmit={onSubmit} className="mt-6 grid gap-3">
                   <input ref={firstField} name="name" required autoComplete="name" placeholder="Your name" className={field} />
@@ -147,7 +147,7 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
                       </optgroup>
                     ))}
                   </select>
-                  <textarea name="message" rows={3} placeholder="A line about your business (optional)" className={`${field} resize-none`} />
+                  <textarea name="message" rows={3} defaultValue={ask?.message} placeholder="A line about your business (optional)" className={`${field} resize-none`} />
                   {error && <p role="alert" className="rounded-lg border border-red-300/40 bg-red-400/10 px-3 py-2.5 text-[13.5px] text-red-200">{error}</p>}
                   <div className="mt-2 flex justify-center">
                     <LiquidDyeButton
@@ -173,6 +173,7 @@ function ExpertModal({ open, submitted, onSubmitted, onClose }) {
 
 export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, onLogoClick, onToggleTheme, theme = "light" }) {
   const [isExpertModalOpen, setIsExpertModalOpen] = useState(false);
+  const [ask, setAsk] = useState(null); // the form's own heading / first line (Business Consulting buttons)
   const [expertFormSubmitted, setExpertFormSubmitted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [onLightSurface, setOnLightSurface] = useState(false);
@@ -397,7 +398,11 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
   }, []);
 
   useEffect(() => {
-    const open = () => setIsExpertModalOpen(true);
+    // a button may send its own heading and first line: new CustomEvent("clicktots:talk", { detail: { title, message } })
+    const open = (e) => {
+      setAsk(e.detail?.title ? e.detail : null);
+      setIsExpertModalOpen(true);
+    };
     window.addEventListener("clicktots:talk", open);
     return () => window.removeEventListener("clicktots:talk", open);
   }, []);
@@ -496,6 +501,7 @@ export function Navbar({ isRevealed, logoLanded = true, activeTab, onTabChange, 
 
       <ExpertModal
         open={isExpertModalOpen}
+        ask={ask}
         submitted={expertFormSubmitted}
         onSubmitted={() => setExpertFormSubmitted(true)}
         onClose={() => {

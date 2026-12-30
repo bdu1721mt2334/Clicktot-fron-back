@@ -1,7 +1,7 @@
 // Purpose: Service URLs in one place.
-//   /service           → the services page (all 11 categories)
-//   /service/<slug>    → the page of one category (/service/seo) or of one service (/service/local-seo)
-//   Old addresses (/services, /services/<x>, /service/marketing/seo, /service/logo-design, /SEO …) are mapped here so
+//   /service           → the services page (all 10 categories)
+//   /service/<slug>    → the page of one category (/service/branding) or of one service (/service/seo)
+//   Old addresses (/services, /services/<x>, /service/marketing/seo, /service/on-page-seo, /SEO …) are mapped here so
 //   App can redirect them to the new ones with history.replaceState – shared links and search results keep working.
 import { HUB_CATEGORIES, findHubPage, findHubService, findHubCategory } from "@/pages/ServicesHub/servicesHubData";
 
@@ -9,10 +9,10 @@ const clean = (p) => (String(p || "").split("?")[0].replace(/\/+$/, "") || "/").
 
 // the very old addresses without /service/
 const OLD_PATHS = {
-  "/service-web-development": "website-app-development",
-  "/webdevelopment": "website-app-development",
-  "/web-development": "website-app-development",
-  "/websites": "website-app-development",
+  "/service-web-development": "website-development",
+  "/webdevelopment": "website-development",
+  "/web-development": "website-development",
+  "/websites": "website-development",
   "/service-seo": "seo",
   "/seo": "seo",
   "/seo-services": "seo",
@@ -20,12 +20,12 @@ const OLD_PATHS = {
   "/design": "ui-ux-design",
   "/webdesign": "ui-ux-design",
   "/web-design": "ui-ux-design",
-  "/service-branding": "branding-creative-design",
-  "/branding": "branding-creative-design",
-  "/brand": "branding-creative-design",
-  "/service-marketing": "paid-advertising",
-  "/marketing": "paid-advertising",
-  "/digital-marketing": "social-media-content-marketing",
+  "/service-branding": "branding",
+  "/branding": "branding",
+  "/brand": "branding",
+  "/service-marketing": "digital-marketing",
+  "/marketing": "digital-marketing",
+  "/digital-marketing": "digital-marketing",
 };
 
 const cache = new Map();
@@ -39,7 +39,6 @@ export function serviceDetail(page) {
   const detail = {
     slug: page.slug,
     name: page.name,
-    sub: page.sub,
     crumb: own ? own.short : page.name,
     image: page.image,
     color: cat.color,

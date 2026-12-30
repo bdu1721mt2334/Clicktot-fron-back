@@ -164,7 +164,7 @@ All buttons share one style: flat brand blue `#0074FF` (the exact blue of "Click
 `index.css`), white bold label, 8px corners, no liquid glass. The rule lives at the end of `src/theme.css`
 ("ONE BUTTON STYLE"); add a new button class to that list, or just use `ct-btn ct-btn-primary`.
 
-## Services (29 Dec 2026): 11 categories, 72 services
+## Services (30 Dec 2026): 10 categories, 58 services
 
 | What to change | File |
 |---|---|

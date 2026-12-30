@@ -14,14 +14,15 @@ import { storyFor } from "./storyData";
 import RocketStory, { storyScreens } from "./story/RocketStory";
 import HeroImage from "./HeroImage";
 import ToolBox from "./ToolBox";
+import { ForYou, MeetAndVisit, askFor } from "./ConsultingSections";
 import Footer from "@/components/Footer/Footer";
 import { attachTextFade } from "@/hooks/useTextFade";
 
-/* The content of one category page (/service/seo) or one service page (/service/local-seo).
+/* The content of one category page (/service/digital-marketing) or one service page (/service/seo).
    It lives inside ServiceOverlay (the About-style expand animation).
    Page flow: hero → rocket story (story/RocketStory: the hero flies away, a rocket explains every
    step in space) → a category: its services / a service: approach, suitable for, benefit →
-   what's included → tools box (ToolBox) → FAQ → CTA → footer.
+   what you get → tools box (ToolBox) → FAQ → CTA → footer.
    Text fades in as it scrolls into view (the same fade as the home page).
    Everything here is about the SERVICE – no Projects data or components are used.
    All text: content/<category>.js · tool logos: toolLogos.js */
@@ -338,7 +339,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                         isDark ? "text-white/85" : "text-black/80"
                       }`}
                     />
-                    <BlurReveal
+                    {service.intro && <BlurReveal
                       as="p"
                       text={service.intro}
                       delay={0.65}
@@ -346,7 +347,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                       className={`ct-p mt-2 sm:mt-4 max-w-2xl ${
                         isDark ? "text-white/68" : "text-black/65"
                       }`}
-                    />
+                    />}
 
                     <motion.div
                       initial={PHONE_STILL ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
@@ -451,7 +452,8 @@ export default function ServicePage({ service, onClose, onNavigate }) {
         </div>
 
         <main className="ct-container relative z-10 pb-24 pt-12 sm:pt-16">
-          {service.isCategory ? <ServiceCards service={service} isDark={isDark} /> : <HowWeWork service={service} isDark={isDark} />}
+          {service.md && <MeetAndVisit service={service} isDark={isDark} />}
+          {service.isCategory ? <ServiceCards service={service} isDark={isDark} /> : service.forYou ? <ForYou service={service} isDark={isDark} /> : <HowWeWork service={service} isDark={isDark} />}
 
           {/* ── what's included (left) + tools box (right) ── */}
           <section
@@ -470,7 +472,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 variants={itemV(-1)}
                 className={`ct-h3 ${isDark ? "text-white" : "text-[#121110]"}`}
               >
-                What's included
+                What you get
               </motion.h2>
               <ul className="mt-6 m-0 p-0 list-none space-y-3.5">
                 {service.deliverables.map((d) => (
@@ -563,18 +565,19 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                 isDark ? "text-white" : "text-[#121110]"
               }`}
             >
-              Ready to start with {service.isCategory ? service.crumb : service.name}?
+              {service.end ? service.end.title : `Ready to start with ${service.isCategory ? service.crumb : service.name}?`}
             </h2>
+            {service.end && <p className={`ct-p mt-3 max-w-xl ${isDark ? "text-white/75" : "text-black/70"}`}>{service.end.text}</p>}
             <div className="mt-7 flex flex-wrap gap-3">
               <LiquidDyeButton
-                label="Talk to Our Experts"
-                size="md"
-                buttonWidth={216}
+                label={service.end ? service.end.button : "Talk to Our Experts"}
+                size={service.end && isPhone ? "sm" : "md"}
+                buttonWidth={service.end ? (isPhone ? 250 : 320) : 216}
                 buttonHeight={44}
-                onClick={openExpertForm}
+                onClick={service.end ? () => askFor(service.end.button, "I would like to book a business consultation.") : openExpertForm}
               />
               <LiquidDyeButton
-                label={`Next: ${next.short || next.name}`}
+                label={isPhone && (next.short || next.name).length > 20 ? "Next service" : `Next: ${next.short || next.name}`}
                 size="md"
                 buttonHeight={44}
                 arrow="→"

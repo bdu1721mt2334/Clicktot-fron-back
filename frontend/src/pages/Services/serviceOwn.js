@@ -35,7 +35,8 @@ export function withOwnContent(detail) {
     stages,
     faqs,
     ...own,
-    headline: own.headline || detail.sub,
+    headline: own.headline,
+    deliverables: detail.isCategory ? undefined : own.phases.map((p) => p.gives), // "What you get"
     flow: own.phases.map((p) => ({ title: p.title, gives: p.gives })),
   };
   pages.set(detail.slug, out);

@@ -1,4 +1,4 @@
-// Purpose: The /service overlay: the services page with all 11 categories (ServicesHub). Opens and closes like Blog /
+// Purpose: The /service overlay: the services page with all 10 categories (ServicesHub). Opens and closes like Blog /
 //   Career. A category's or a service's own page opens ON TOP of this one (`covered`), so closing it lands back here
 //   at the same place.
 import { useRef } from "react";

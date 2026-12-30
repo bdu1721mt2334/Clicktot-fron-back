@@ -2,21 +2,18 @@
 //   with the icons below. `steps` = one icon per phase, `holo` = the three small icons floating over the picture.
 import {
   BadgeCheck,
-  BellRing,
   Bot,
-  CalendarDays,
+  Building2,
   ChartColumn,
-  CircleHelp,
   Clapperboard,
   ClipboardList,
   CodeXml,
   Compass,
   Database,
-  Eye,
   FileText,
   Gauge,
+  Handshake,
   Heart,
-  KeyRound,
   Layers,
   LayoutDashboard,
   LayoutTemplate,
@@ -40,9 +37,7 @@ import {
   Share2,
   ShieldCheck,
   ShoppingCart,
-  SlidersHorizontal,
   Smartphone,
-  Sparkles,
   Star,
   Store,
   Target,
@@ -54,17 +49,16 @@ import {
 } from "lucide-react";
 
 const ICONS = {
-  "seo": { steps: [Search, KeyRound, Wrench, FileText, TrendingUp], holo: [Search, FileText, TrendingUp] },
-  "ai-search-visibility": { steps: [Eye, CircleHelp, PenTool, ShieldCheck, ChartColumn], holo: [Sparkles, Search, BadgeCheck] },
-  "paid-advertising": { steps: [Target, Users, Palette, Rocket, SlidersHorizontal], holo: [Megaphone, Target, ChartColumn] },
-  "social-media-content-marketing": { steps: [ScanSearch, CalendarDays, PenTool, Share2, ChartColumn], holo: [Heart, MessageCircle, Clapperboard] },
-  "branding-creative-design": { steps: [Compass, Map, Palette, Layers, BadgeCheck], holo: [Shapes, Palette, Type] },
-  "website-app-development": { steps: [ClipboardList, Network, LayoutTemplate, CodeXml, Rocket], holo: [CodeXml, Smartphone, Gauge] },
-  "ai-solutions-automation": { steps: [ScanSearch, Lightbulb, Bot, Plug, RefreshCw], holo: [Bot, Zap, MessageCircle] },
-  "predictive-proactive-growth": { steps: [Database, Search, TrendingUp, BellRing, RefreshCw], holo: [TrendingUp, BellRing, ChartColumn] },
-  "data-analytics-consulting": { steps: [ClipboardList, Database, ChartColumn, LayoutDashboard, Compass], holo: [ChartColumn, Database, LayoutDashboard] },
-  "pr-reputation": { steps: [ScanSearch, Newspaper, FileText, Megaphone, ShieldCheck], holo: [Megaphone, Star, ShieldCheck] },
-  "ecommerce-marketplace-growth": { steps: [Store, Route, Package, Megaphone, Repeat], holo: [ShoppingCart, Package, Star] },
+  "digital-marketing": { steps: [Search, Users, Target, Rocket, TrendingUp], holo: [Search, Megaphone, ChartColumn] },
+  "branding": { steps: [Compass, Map, Palette, Layers, BadgeCheck], holo: [Shapes, Palette, Type] },
+  "creative-services": { steps: [ClipboardList, Lightbulb, PenTool, Clapperboard, Share2], holo: [Lightbulb, Clapperboard, Heart] },
+  "website-development": { steps: [ClipboardList, Network, LayoutTemplate, CodeXml, Rocket], holo: [CodeXml, Smartphone, Gauge] },
+  "software-mobile-app-development": { steps: [ScanSearch, Network, LayoutTemplate, CodeXml, Wrench], holo: [Smartphone, CodeXml, Database] },
+  "ai-automation": { steps: [ScanSearch, Lightbulb, Bot, Plug, RefreshCw], holo: [Bot, Zap, MessageCircle] },
+  "data-analytics": { steps: [ClipboardList, Database, ChartColumn, LayoutDashboard, Compass], holo: [ChartColumn, Database, LayoutDashboard] },
+  "ecommerce-management": { steps: [Store, Route, Package, Megaphone, Repeat], holo: [ShoppingCart, Package, Star] },
+  "public-relations": { steps: [ScanSearch, Newspaper, FileText, Megaphone, ShieldCheck], holo: [Megaphone, Star, ShieldCheck] },
+  "business-consulting": { steps: [Building2, Handshake, Search, Route, TrendingUp], holo: [Handshake, Lightbulb, TrendingUp] },
 };
 
 export const storyFor = (service) => {
@@ -72,16 +66,17 @@ export const storyFor = (service) => {
   const icons = ICONS[service.hubCategory.slug];
   return {
     eyebrow: `Mission briefing · ${service.crumb}`,
-    title: (service.isCategory ? service.headline : service.benefit).replace(/\.$/, ""),
+    title: (service.isCategory ? service.headline : service.benefit || service.headline).replace(/\.$/, ""),
     holo: icons.holo,
     stages: service.stages,
     finale: service.isCategory
       ? { title: "Mission accomplished", text: service.headline }
-      : { title: "Mission accomplished", text: service.benefit },
+      : { title: "Mission accomplished", text: service.benefit || service.headline },
     steps: service.phases.map((p, i) => ({
       short: p.badge,
       icon: icons.steps[i],
       mission: p.mission,
+      line: p.line,
       how: p.how,
       team: p.team,
       image: p.image,
