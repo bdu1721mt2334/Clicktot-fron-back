@@ -345,7 +345,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                       delay={0.65}
                       duration={0.9}
                       className={`ct-p mt-2 sm:mt-4 max-w-2xl ${
-                        isDark ? "text-white/68" : "text-black/65"
+                        isDark ? "text-white/85" : "text-black/80"
                       }`}
                     />}
 

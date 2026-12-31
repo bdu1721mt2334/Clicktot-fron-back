@@ -3,7 +3,7 @@ import { remCss } from "@/lib/pxToRem";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { PERF, dprGL, androidPhone } from "@/lib/perf";
-import { onFrame, scrollToTarget, scrollRect } from "@/lib/scroll";
+import { onFrame, scrollRect } from "@/lib/scroll";
 
 /* ------------------------------------------------------------------ *
  *  WORK IN MOTION  –  the section the Awards rocket lands on.
@@ -524,13 +524,6 @@ function WorkRibbon({ onFailure }) {
           <footer className="wm-bot">
             <span aria-hidden="true" />
             <div className="wm-mid">AI WEBSITES<s>/</s>GENERATIVE DESIGN<s>/</s>BRAND SYSTEMS<s>/</s>PERFORMANCE MARKETING</div>
-            <button
-              type="button"
-              className="wm-r"
-              onClick={() => scrollToTarget(document.getElementById("c-stack-slider"))}
-            >
-              VIEW ALL WORK
-            </button>
           </footer>
           <div ref={nameRef} className="wm-name" />
         </div>
@@ -582,9 +575,6 @@ const css = remCss(`
 .wm-bot p{max-width:26em;color:var(--wm-ink)}
 .wm-mid{font-size:11.5px;letter-spacing:.08em;white-space:nowrap}
 .wm-mid s{text-decoration:none;color:var(--wm-mid);margin:0 .9em}
-.wm-r{justify-self:end;display:flex;gap:12px;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--wm-ink);background:none;border:0;padding:0;cursor:pointer;pointer-events:auto}
-.wm-r:after{content:"";width:22px;height:1px;background:var(--wm-ink);transition:width .25s}
-.wm-r:hover:after{width:36px}
 .wm-name{position:absolute;left:0;top:0;padding:7px 12px;background:var(--wm-ink);color:var(--wm-bg);border-radius:99px;font-size:12px;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .16s;white-space:nowrap;z-index:2}
 @media (max-width:1100px){.wm-mid{display:none}.wm-bot{grid-template-columns:1fr auto}}
 @media (max-width:760px){

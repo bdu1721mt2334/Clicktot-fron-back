@@ -396,8 +396,6 @@ html[data-site-theme="dark"] .rk-cue-t small {
 
 /* phones: the whole hero (title, text, buttons, picture) fits on one screen */
 @media (max-width: 639px) {
-  .svc-hero { --ct-h1: 1.7rem; --ct-lead: 0.9rem; --ct-p: 0.82rem; }
-  .svc-hero .ct-p.ct-p { line-height: 1.55 !important; }
   .svc-hero > div > [data-rk-text] > p:first-child { font-size: 11px; }
 }
 
@@ -406,7 +404,17 @@ html[data-site-theme="dark"] .rk-cue-t small {
   .svc-hero [data-rk-image] div[class*="aspect-"] { aspect-ratio: auto; height: clamp(200px, calc(100svh - 500px), 360px); }
 }
 
-/* the service's own headline under its name (serviceContent.js): smaller than the name, bigger than the tagline */
-.svc-hero .svc-headline {
-  --ct-h3: clamp(1.15rem, 0.95rem + 1vw, 1.85rem);
+/* text sizes at the top of every service page: name → headline → the two paragraphs (both the same size) */
+.svc-hero {
+  --ct-h1: clamp(1.9rem, 1.3rem + 1.4vw, 2.6rem);
+  --ct-h3: clamp(1.1rem, 0.95rem + 0.4vw, 1.3rem);
+  --ct-p: 1rem;
+  --ct-lead: var(--ct-p);
+}
+.svc-hero :is(.ct-lead, .ct-p):is(.ct-lead, .ct-p):is(.ct-lead, .ct-p):is(.ct-lead, .ct-p) {
+  line-height: 1.65 !important;
+}
+@media (max-width: 639px) {
+  .svc-hero { --ct-h1: 1.55rem; --ct-h3: 1.05rem; --ct-p: 0.86rem; }
+  .svc-hero :is(.ct-lead, .ct-p):is(.ct-lead, .ct-p):is(.ct-lead, .ct-p):is(.ct-lead, .ct-p) { line-height: 1.55 !important; }
 }
