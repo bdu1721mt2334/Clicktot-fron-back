@@ -11,7 +11,7 @@ const testDefaults = isTest
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   PORT: z.coerce.number().default(4000),
-  ALLOWED_ORIGINS: z.string().default('http://localhost:3000').transform((s) => s.split(',').map((x) => x.trim()).filter(Boolean)),
+  ALLOWED_ORIGINS: z.string().default('http://localhost:3000').transform((s) => s.split(',').map((x) => x.replace(/["'\s]/g, '').replace(/\/+$/, '').toLowerCase()).filter(Boolean)),
   SITE_URL: z.string().default('http://localhost:3000'),
   ADMIN_URL: z.string().default('http://localhost:3000/admin'),
   TRUST_PROXY: z.coerce.number().default(0),

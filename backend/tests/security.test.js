@@ -25,6 +25,14 @@ test('requests from a disallowed Origin are rejected', async () => {
   assert.equal(r.status, 403);
 });
 
+test('a page of the same website may always send forms', async () => {
+  const send = (h) => request(app).post('/api/enquiries').set(h).send({});
+  assert.notEqual((await send({ Host: 'www.site.test', Origin: 'https://www.site.test' })).status, 403);
+  assert.notEqual((await send({ Host: '127.0.0.1:3000', 'X-Forwarded-Host': 'www.site.test', Origin: 'https://www.site.test' })).status, 403);
+  assert.equal((await send({ Host: 'www.site.test', Origin: 'https://evil.example' })).status, 403);
+  assert.equal((await send({ Host: 'www.site.test', Origin: 'null' })).status, 403);
+});
+
 test('CORS does not allow an unknown origin', async () => {
   const r = await request(app).get('/api/health').set('Origin', 'http://localhost:3000');
   assert.equal(r.headers['access-control-allow-origin'], 'http://localhost:3000');

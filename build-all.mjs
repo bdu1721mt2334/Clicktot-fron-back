@@ -7,7 +7,7 @@ import zlib from 'node:zlib';
 
 const root = import.meta.dirname;
 // The upload zip (see HOSTINGER.md) already holds the finished website and admin: nothing to build then.
-if (fs.existsSync(path.join(root, 'READY-BUILT.txt'))) { console.log('[build] website and admin are already built'); process.exit(0); }
+if (['READY-BUILT.txt', 'frontend/dist/index.html', 'admin/dist/index.html'].every((f) => fs.existsSync(path.join(root, f)))) { console.log('[build] website and admin are already built'); process.exit(0); }
 
 // Website and API share one address here, so the website must not call another server.
 const env = { ...process.env, VITE_API_URL: '', VITE_ONE_SERVER: '1' };

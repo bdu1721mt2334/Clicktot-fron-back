@@ -51,9 +51,18 @@ export const corsMiddleware = cors({
 });
 
 // Reject browser requests from origins that are not allowed (CORS alone does not stop simple POSTs).
+// A page of this same website is always fine (its address is the address the request was sent to), so the forms also work
+// right after a change of domain, before ALLOWED_ORIGINS is updated.
+const sameSite = (origin, req) => {
+  const own = [req.get('host'), req.get('x-forwarded-host')]; // the 2nd: hosts that pass requests on to the app (Hostinger)
+  try { const u = new URL(origin); return own.includes(u.host) && (!isProd || u.protocol === 'https:'); } catch { return false; }
+};
 export function originGuard(req, res, next) {
   const origin = req.get('origin');
-  if (origin && !env.ALLOWED_ORIGINS.includes(origin)) return res.status(403).json({ error: 'Origin not allowed' });
+  if (origin && !env.ALLOWED_ORIGINS.includes(origin) && !sameSite(origin, req)) {
+    console.error(`[security] blocked a request from ${String(origin).slice(0, 100)} (host ${String(req.get('host')).slice(0, 100)}). ALLOWED_ORIGINS is: ${env.ALLOWED_ORIGINS.join(', ')}`);
+    return res.status(403).json({ error: 'Origin not allowed' });
+  }
   next();
 }
 
