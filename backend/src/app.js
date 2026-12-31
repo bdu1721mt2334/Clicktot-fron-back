@@ -40,7 +40,7 @@ export function createApp() {
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
-  // The website itself (only when it was built here: one-app hosting, see GODADDY.md)
+  // The website itself (only when it was built here: one-app hosting, see HOSTINGER.md)
   const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
   if (env.NODE_ENV === 'production' && fs.existsSync(path.join(site, 'index.html'))) app.use(website(site));
   app.use((err, _req, res, next) => {

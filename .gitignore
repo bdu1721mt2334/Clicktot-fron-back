@@ -10,5 +10,5 @@ dist/
 *.log
 *.zip
 .DS_Store
-# only inside the GoDaddy upload zip, never on GitHub (it would stop new builds)
+# only inside the Hostinger upload zip, never on GitHub (it would stop new builds)
 READY-BUILT.txt

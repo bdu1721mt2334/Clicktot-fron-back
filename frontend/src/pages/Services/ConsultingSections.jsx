@@ -72,15 +72,16 @@ export function MeetAndVisit({ service, isDark }) {
   );
 }
 
+/** Top of the page, right under the first paragraph: the heading and its short lines, same text size as the paragraph. */
 export function ForYou({ service, isDark }) {
   return (
-    <section className={`relative z-10 mt-4 sm:mt-8 ${panel(isDark)}`} data-text-fade="off" aria-labelledby="for-you">
-      <h2 id="for-you" className={`ct-h2 ${ink(isDark)}`}>This is for you if:</h2>
-      <ul className="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3 md:gap-8">
+    <section className="mt-3 max-w-2xl sm:mt-6" aria-labelledby="for-you">
+      <h2 id="for-you" className={`ct-p font-semibold ${ink(isDark)}`}>This is for you if:</h2>
+      <ul className="m-0 mt-2 grid list-none gap-1.5 p-0 sm:mt-3 sm:gap-2.5">
         {service.forYou.map((t) => (
-          <li key={t} className={`flex items-start gap-3 text-[16px] leading-relaxed ${isDark ? "text-white/85" : "text-black/80"}`}>
-            <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[#121110]" style={{ background: service.color }}>
-              <Check className="h-3.5 w-3.5" strokeWidth={3} />
+          <li key={t} className={`ct-p flex items-start gap-2.5 sm:gap-3 ${isDark ? "text-white/85" : "text-black/80"}`}>
+            <span className="mt-[0.3em] grid h-[1.15em] w-[1.15em] shrink-0 place-items-center rounded-full text-[#121110]" style={{ background: service.color }}>
+              <Check className="h-[0.7em] w-[0.7em]" strokeWidth={3.5} />
             </span>
             {t}
           </li>

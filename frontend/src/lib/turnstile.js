@@ -1,6 +1,6 @@
 // Purpose: Get a Cloudflare Turnstile token for form submissions (Invisible widget: no visible UI).
 //   Set VITE_TURNSTILE_SITE_KEY in .env. Without it no token is sent (the API only allows that outside production).
-//   One-app hosting (GODADDY.md): the key is asked from the server, so it is not needed when the website is built.
+//   One-app hosting (HOSTINGER.md): the key is asked from the server, so it is not needed when the website is built.
 let asked;
 const siteKey = () => (asked ??= import.meta.env.VITE_TURNSTILE_SITE_KEY
   ? Promise.resolve(import.meta.env.VITE_TURNSTILE_SITE_KEY)

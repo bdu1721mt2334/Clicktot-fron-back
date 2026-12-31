@@ -348,6 +348,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
                         isDark ? "text-white/85" : "text-black/80"
                       }`}
                     />}
+                    {service.forYou && <ForYou service={service} isDark={isDark} />}
 
                     <motion.div
                       initial={PHONE_STILL ? false : { opacity: 0, y: 14, filter: "blur(8px)" }}
@@ -453,7 +454,7 @@ export default function ServicePage({ service, onClose, onNavigate }) {
 
         <main className="ct-container relative z-10 pb-24 pt-12 sm:pt-16">
           {service.md && <MeetAndVisit service={service} isDark={isDark} />}
-          {service.isCategory ? <ServiceCards service={service} isDark={isDark} /> : service.forYou ? <ForYou service={service} isDark={isDark} /> : <HowWeWork service={service} isDark={isDark} />}
+          {service.isCategory ? <ServiceCards service={service} isDark={isDark} /> : service.forYou ? null : <HowWeWork service={service} isDark={isDark} />}
 
           {/* ── what's included (left) + tools box (right) ── */}
           <section

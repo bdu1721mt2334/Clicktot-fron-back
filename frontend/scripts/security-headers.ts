@@ -19,7 +19,7 @@ const sha = (text: string) => `'sha256-${createHash('sha256').update(text).diges
 export function securityHeaders(): Plugin {
   let outDir = 'dist';
   let api = API;
-  let oneServer = false; // website and API on one address (GODADDY.md): no other server to allow
+  let oneServer = false; // website and API on one address (HOSTINGER.md): no other server to allow
   return {
     name: 'security-headers',
     apply: 'build',

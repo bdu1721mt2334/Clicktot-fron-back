@@ -1,4 +1,4 @@
-// Purpose: Serve the built website and admin panel from this server, when it hosts everything as one app (GODADDY.md).
+// Purpose: Serve the built website and admin panel from this server, when it hosts everything as one app (HOSTINGER.md).
 //   On Render + Cloudflare the website is not built here, so website() is simply not used.
 import fs from 'node:fs';
 import path from 'node:path';

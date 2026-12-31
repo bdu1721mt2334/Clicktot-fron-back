@@ -1,4 +1,4 @@
-// Purpose: Build the website and the admin panel for one-app hosting (GoDaddy runs this as "npm run build").
+// Purpose: Build the website and the admin panel for one-app hosting (Hostinger runs this as "npm run build").
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 
 const root = import.meta.dirname;
-// The upload zip (see GODADDY.md) already holds the finished website and admin: nothing to build then.
+// The upload zip (see HOSTINGER.md) already holds the finished website and admin: nothing to build then.
 if (fs.existsSync(path.join(root, 'READY-BUILT.txt'))) { console.log('[build] website and admin are already built'); process.exit(0); }
 
 // Website and API share one address here, so the website must not call another server.

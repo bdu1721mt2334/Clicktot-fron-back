@@ -52,5 +52,16 @@ The names come from `.env.example`. Fill in the values:
 - Send one enquiry and one career application, log in to the admin, download the resume.
 - `TRUST_PROXY`: open **Audit** in the admin and compare the IP on your login with https://api.ipify.org. If it is different, try `2`.
 
-## 5. Your own domain
-When everything works: **Connect domain** in hPanel, then change `SITE_URL`, `ADMIN_URL` and `ALLOWED_ORIGINS`, and add the domain in Turnstile. Turn off the Render service last (two servers can run at the same time without sending an email twice).
+## 5. Replace the old website (clicktots.com)
+The domain, its DNS and the old WordPress website are on GoDaddy. The company email runs on Google.
+
+1. Full backup of the old website in cPanel first (files and database).
+2. hPanel > the app > **Connect domain** > `clicktots.com`. Choose to point the domain with **A / CNAME records**, not with nameservers.
+3. GoDaddy > **My Products** > `clicktots.com` > **DNS**: change only the records Hostinger shows (usually the `A` record `@`, and `www`).
+   Do **not** change the nameservers or the **MX** and **TXT** records: they carry the company email.
+4. Change `SITE_URL`, `ADMIN_URL` and `ALLOWED_ORIGINS` to `https://www.clicktots.com`, redeploy, and add both addresses in Turnstile.
+5. Google Search Console: add the sitemap `https://www.clicktots.com/sitemap.xml`.
+6. Old addresses go to the matching new page: `backend/src/oldLinks.js`.
+7. Turn off the Render service last (two servers can run at the same time without sending an email twice).
+
+To go back to the old website: set the `A` record `@` to `68.178.234.120` again.
