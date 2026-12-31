@@ -147,7 +147,7 @@ export default {
           gives: "Approved influencer content, live.",
           badge: "Share The Spotlight",
           team: ["Campaign Manager"],
-          image: "/services/steps/online-reputation-management/phase-3.webp",
+          image: "/services/photos/crowd-celebrating-with-confetti-at-an-event.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -184,7 +184,7 @@ export default {
           gives: "A list of story ideas.",
           badge: "Find The Story",
           team: ["PR Analyst"],
-          image: "/services/photos/p100.webp",
+          image: "/services/photos/person-reading-a-newspaper-outdoors.webp",
         },
         {
           mission: "Listening to the public",
@@ -286,7 +286,7 @@ export default {
           gives: "Professional review responses.",
           badge: "Answer Every Review",
           team: ["ORM Executive"],
-          image: "/services/steps/content-marketing/phase-2.webp",
+          image: "/services/photos/hands-typing-on-a-laptop.webp",
         },
         {
           mission: "Sharing it with the world",
@@ -312,7 +312,7 @@ export default {
           gives: "A monthly reputation report.",
           badge: "Earn More Trust",
           team: ["ORM Analyst"],
-          image: "/services/photos/seo-5.webp",
+          image: "/services/photos/green-line-graph-on-a-laptop-screen.webp",
         },
       ],
     },
@@ -336,7 +336,7 @@ export default {
           gives: "A clear listening brief.",
           badge: "Tune The Radar",
           team: ["Social Analyst"],
-          image: "/services/steps/graphic-design/phase-5.webp",
+          image: "/services/photos/predictive-proactive-growth-5.webp",
         },
         {
           mission: "Listening to the public",
@@ -362,7 +362,7 @@ export default {
           gives: "Organised brand mentions.",
           badge: "Hear Every Mention",
           team: ["Social Listening Executive"],
-          image: "/services/photos/social-media-content-marketing-1.webp",
+          image: "/services/photos/person-using-messages-on-a-laptop-and-phone.webp",
         },
         {
           mission: "Sharing it with the world",
@@ -375,7 +375,7 @@ export default {
           gives: "Clear insights from conversations.",
           badge: "Understand The Talk",
           team: ["Insights Analyst"],
-          image: "/services/photos/social-media-content-marketing-5.webp",
+          image: "/services/photos/hands-reviewing-printed-charts-beside-a-tablet.webp",
         },
         {
           mission: "Protecting your name in orbit",
@@ -388,7 +388,7 @@ export default {
           gives: "A monthly listening report.",
           badge: "Turn Talk Into Action",
           team: ["Social Analyst"],
-          image: "/services/photos/p105.webp",
+          image: "/services/photos/paid-advertising-4.webp",
         },
       ],
     },
@@ -425,7 +425,7 @@ export default {
           gives: "A crisis communication plan.",
           badge: "Know Who Speaks",
           team: ["PR Strategist"],
-          image: "/services/photos/pr-reputation-4.webp",
+          image: "/services/photos/person-writing-notes-beside-a-laptop-and-tablet.webp",
         },
         {
           mission: "Preparing your brand story",
@@ -527,7 +527,7 @@ export default {
           gives: "A regular professional presence.",
           badge: "Build Connections",
           team: ["Profile Manager"],
-          image: "/services/steps/business-card-design/phase-5.webp",
+          image: "/services/photos/pr-reputation-4.webp",
         },
         {
           mission: "Protecting your name in orbit",

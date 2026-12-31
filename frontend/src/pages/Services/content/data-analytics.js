@@ -108,7 +108,7 @@ export default {
           gives: "A clear measurement brief.",
           badge: "Define Success",
           team: ["Marketing Analyst"],
-          image: "/services/steps/performance-marketing/phase-2.webp",
+          image: "/services/photos/small-plant-growing-from-a-pile-of-coins.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -210,7 +210,7 @@ export default {
           gives: "An approved dashboard design.",
           badge: "Clear At A Glance",
           team: ["Dashboard Designer"],
-          image: "/services/photos/p089.webp",
+          image: "/services/photos/graphic-designer-using-a-drawing-tablet-and-colour-charts.webp",
         },
         {
           mission: "Building your growth map",
@@ -260,7 +260,7 @@ export default {
           gives: "A conversion review report.",
           badge: "Find The Leaks",
           team: ["CRO Analyst"],
-          image: "/services/photos/p043.webp",
+          image: "/services/photos/green-line-graph-on-a-laptop-screen.webp",
         },
         {
           mission: "Collecting the right signals",
@@ -273,7 +273,7 @@ export default {
           gives: "A list of visitor barriers.",
           badge: "Watch The Journey",
           team: ["UX Researcher"],
-          image: "/services/photos/p064.webp",
+          image: "/services/photos/hand-sketching-website-screens-on-paper.webp",
         },
         {
           mission: "Turning data into insight",
@@ -299,7 +299,7 @@ export default {
           gives: "Test results you can trust.",
           badge: "Test The Change",
           team: ["CRO Specialist"],
-          image: "/services/steps/app-development/phase-2.webp",
+          image: "/services/photos/website-designs-shown-on-a-monitor-tablet-and-phone.webp",
         },
         {
           mission: "Guiding the next move",
@@ -312,7 +312,7 @@ export default {
           gives: "Ongoing page improvements.",
           badge: "Improve Step By Step",
           team: ["CRO Analyst"],
-          image: "/services/photos/p016.webp",
+          image: "/services/photos/predictive-proactive-growth-2.webp",
         },
       ],
     },
@@ -349,7 +349,7 @@ export default {
           gives: "A market demand report.",
           badge: "Measure The Demand",
           team: ["Market Researcher"],
-          image: "/services/photos/p098.webp",
+          image: "/services/photos/world-map-with-location-pins.webp",
         },
         {
           mission: "Turning data into insight",

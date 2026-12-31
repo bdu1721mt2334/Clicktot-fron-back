@@ -134,7 +134,7 @@ export default {
           gives: "A tool and budget recommendation.",
           badge: "Choose With Care",
           team: ["AI Solution Architect"],
-          image: "/services/photos/p059.webp",
+          image: "/services/photos/close-up-of-an-electronic-circuit-board.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -184,7 +184,7 @@ export default {
           gives: "A clear chatbot scope.",
           badge: "Know The Questions",
           team: ["Chatbot Analyst"],
-          image: "/services/photos/p044.webp",
+          image: "/services/photos/person-using-messages-on-a-laptop-and-phone.webp",
         },
         {
           mission: "Finding the right signals",
@@ -197,7 +197,7 @@ export default {
           gives: "An approved conversation plan.",
           badge: "Plan The Talk",
           team: ["Conversation Designer"],
-          image: "/services/steps/whatsapp-marketing/phase-4.webp",
+          image: "/services/photos/paper-speech-bubble-with-three-dots.webp",
         },
         {
           mission: "Designing the smart system",
@@ -223,7 +223,7 @@ export default {
           gives: "A live chatbot for your customers.",
           badge: "Say Hello",
           team: ["Chatbot Developer"],
-          image: "/services/photos/p029.webp",
+          image: "/services/photos/social-media-content-marketing-1.webp",
         },
         {
           mission: "Improving with every orbit",
@@ -260,7 +260,7 @@ export default {
           gives: "A list of suitable calls.",
           badge: "Study Every Call",
           team: ["Call Process Analyst"],
-          image: "/services/photos/p028.webp",
+          image: "/services/photos/office-telephone-on-a-desk.webp",
         },
         {
           mission: "Finding the right signals",
@@ -273,7 +273,7 @@ export default {
           gives: "An approved call script.",
           badge: "Script The Call",
           team: ["Conversation Designer"],
-          image: "/services/photos/p019.webp",
+          image: "/services/photos/person-writing-on-paper-beside-a-cup-of-coffee.webp",
         },
         {
           mission: "Designing the smart system",
@@ -286,7 +286,7 @@ export default {
           gives: "A voice agent ready for testing.",
           badge: "Give It Voice",
           team: ["Voice AI Engineer"],
-          image: "/services/photos/p106.webp",
+          image: "/services/photos/smart-speaker-used-for-voice-search.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -438,7 +438,7 @@ export default {
           gives: "Approved message templates.",
           badge: "Right Words Ready",
           team: ["Content Writer"],
-          image: "/services/photos/p094.webp",
+          image: "/services/photos/mail-app-with-new-message-alert-on-a-phone.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -464,7 +464,7 @@ export default {
           gives: "A clear automation report.",
           badge: "Tune The Timing",
           team: ["Marketing Analyst"],
-          image: "/services/photos/predictive-proactive-growth-2.webp",
+          image: "/services/photos/predictive-proactive-growth-1.webp",
         },
       ],
     },
@@ -590,7 +590,7 @@ export default {
           gives: "A working flow for testing.",
           badge: "Link Your Tools",
           team: ["Automation Developer"],
-          image: "/services/photos/whatsapp-marketing-5.webp",
+          image: "/services/photos/program-code-on-a-dark-screen.webp",
         },
         {
           mission: "Training and connecting AI",
@@ -616,7 +616,7 @@ export default {
           gives: "A report on time saved.",
           badge: "Save More Hours",
           team: ["Automation Support Engineer"],
-          image: "/services/photos/p132.webp",
+          image: "/services/photos/hands-reviewing-printed-charts-beside-a-tablet.webp",
         },
       ],
     },

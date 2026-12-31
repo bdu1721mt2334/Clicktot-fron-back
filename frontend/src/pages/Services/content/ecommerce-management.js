@@ -83,7 +83,7 @@ export default {
         gives: "A regular e-commerce growth report.",
         badge: "Bring Them Back",
         team: ["Retention Specialist"],
-        image: "/services/photos/p065.webp",
+        image: "/services/photos/pink-gift-box-with-a-gold-ribbon.webp",
       },
     ],
   },
@@ -108,7 +108,7 @@ export default {
           gives: "A seller account report.",
           badge: "Check Your Store",
           team: ["Marketplace Analyst"],
-          image: "/services/photos/p030.webp",
+          image: "/services/photos/delivery-van-filled-with-online-order-parcels.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -121,7 +121,7 @@ export default {
           gives: "A marketplace selling plan.",
           badge: "Choose Your Shelf",
           team: ["Marketplace Strategist"],
-          image: "/services/photos/p031.webp",
+          image: "/services/photos/chess-pieces-showing-competition-and-strategy.webp",
         },
         {
           mission: "Preparing your product payload",
@@ -184,7 +184,7 @@ export default {
           gives: "A catalogue review report.",
           badge: "Check The Shelves",
           team: ["Catalogue Analyst"],
-          image: "/services/photos/p131.webp",
+          image: "/services/photos/clothes-and-watch-arranged-for-a-product-photo.webp",
         },
         {
           mission: "Exploring your sales channels",
@@ -210,7 +210,7 @@ export default {
           gives: "Complete product content.",
           badge: "Tell Buyers More",
           team: ["Product Content Writer"],
-          image: "/services/photos/content-marketing-4.webp",
+          image: "/services/photos/black-headphones-on-a-yellow-background.webp",
         },
         {
           mission: "Boosting product visibility",
@@ -236,7 +236,7 @@ export default {
           gives: "A catalogue that stays current.",
           badge: "Always Up To Date",
           team: ["Catalogue Manager"],
-          image: "/services/steps/ecommerce-website-development/phase-4.webp",
+          image: "/services/photos/warehouse-aisle-with-stocked-shelves.webp",
         },
       ],
     },
@@ -299,7 +299,7 @@ export default {
           gives: "Live marketplace ads.",
           badge: "Meet Ready Shoppers",
           team: ["Marketplace Ads Specialist"],
-          image: "/services/steps/ecommerce-website-development/phase-2.webp",
+          image: "/services/photos/customer-paying-with-a-mobile-phone.webp",
         },
         {
           mission: "Growing customer loyalty",
@@ -362,7 +362,7 @@ export default {
           gives: "Connected systems for testing.",
           badge: "Link Every Channel",
           team: ["Integration Developer"],
-          image: "/services/photos/p023.webp",
+          image: "/services/photos/predictive-proactive-growth-3.webp",
         },
         {
           mission: "Boosting product visibility",

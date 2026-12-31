@@ -31,7 +31,7 @@ export default {
         gives: "A clear report on your digital presence.",
         badge: "Know Where You Stand",
         team: ["Digital Marketing Analyst"],
-        image: "/services/photos/seo-1.webp",
+        image: "/services/photos/letter-tiles-spelling-digital-marketing.webp",
       },
       {
         mission: "Scanning your market",
@@ -108,7 +108,7 @@ export default {
           gives: "A full SEO audit from an experienced SEO Company in Chennai.",
           badge: "Check Every System",
           team: ["SEO Analyst"],
-          image: "/services/steps/seo/phase-1.webp",
+          image: "/services/photos/seo-1.webp",
         },
         {
           mission: "Charting the search galaxy",
@@ -147,7 +147,7 @@ export default {
           gives: "Content that builds trust and authority.",
           badge: "Become A Star",
           team: ["Content Strategist"],
-          image: "/services/steps/seo/phase-4.webp",
+          image: "/services/photos/seo-4.webp",
         },
         {
           mission: "Tracking your search trajectory",
@@ -184,7 +184,7 @@ export default {
           gives: "A starting report on your AI visibility.",
           badge: "See What AI Sees",
           team: ["AI Search Analyst"],
-          image: "/services/photos/ai-search-visibility-2.webp",
+          image: "/services/photos/ai-search-visibility-1.webp",
         },
         {
           mission: "Scanning the AI universe",
@@ -197,7 +197,7 @@ export default {
           gives: "A question and topic map.",
           badge: "Ask The Right Questions",
           team: ["Search Researcher"],
-          image: "/services/photos/p055.webp",
+          image: "/services/photos/ai-search-visibility-2.webp",
         },
         {
           mission: "Teaching AI your story",
@@ -210,7 +210,7 @@ export default {
           gives: "Content that AI tools can understand.",
           badge: "Speak To AI",
           team: ["AI Content Specialist"],
-          image: "/services/photos/p018.webp",
+          image: "/services/photos/ai-search-visibility-3.webp",
         },
         {
           mission: "Building trusted signals",
@@ -223,7 +223,7 @@ export default {
           gives: "Stronger trust signals for your brand.",
           badge: "Become A Source",
           team: ["Digital PR Specialist"],
-          image: "/services/pages/influencer-marketing.webp",
+          image: "/services/photos/ai-search-visibility-4.webp",
         },
         {
           mission: "Tracking your AI presence",
@@ -286,7 +286,7 @@ export default {
           gives: "Ads that are ready to launch.",
           badge: "Create The Ads",
           team: ["Creative Designer"],
-          image: "/services/art/meta-ads.webp",
+          image: "/services/photos/paid-advertising-3.webp",
         },
         {
           mission: "Entering the live orbit",
@@ -412,7 +412,7 @@ export default {
           gives: "A clean and ready email list.",
           badge: "Clean The List",
           team: ["Email Specialist"],
-          image: "/services/photos/email-marketing-4.webp",
+          image: "/services/photos/mail-app-with-new-message-alert-on-a-phone.webp",
         },
         {
           mission: "Scanning your market",
@@ -464,7 +464,7 @@ export default {
           gives: "A clear email report.",
           badge: "Improve Every Send",
           team: ["Email Analyst"],
-          image: "/services/steps/email-marketing/phase-2.webp",
+          image: "/services/photos/social-media-content-marketing-5.webp",
         },
       ],
     },

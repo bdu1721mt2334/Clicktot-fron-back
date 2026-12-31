@@ -108,7 +108,7 @@ export default {
           gives: "A clear website brief.",
           badge: "Know Your Business",
           team: ["Business Analyst"],
-          image: "/services/steps/website-development/phase-1.webp",
+          image: "/services/photos/web-design-workspace-with-two-monitors.webp",
         },
         {
           mission: "Planning the flight path",
@@ -184,7 +184,7 @@ export default {
           gives: "A clear online store plan.",
           badge: "Plan Your Store",
           team: ["E-commerce Consultant"],
-          image: "/services/steps/ecommerce-website-development/phase-1.webp",
+          image: "/services/photos/ecommerce-marketplace-growth-4.webp",
         },
         {
           mission: "Planning the flight path",
@@ -197,7 +197,7 @@ export default {
           gives: "A product and buying flow map.",
           badge: "Map The Purchase",
           team: ["Solution Architect"],
-          image: "/services/steps/ecommerce-website-development/phase-2.webp",
+          image: "/services/photos/clothes-and-watch-arranged-for-a-product-photo.webp",
         },
         {
           mission: "Designing the spacecraft",
@@ -210,7 +210,7 @@ export default {
           gives: "Approved store designs.",
           badge: "Design To Sell",
           team: ["UI/UX Designer"],
-          image: "/services/steps/ecommerce-website-development/phase-3.webp",
+          image: "/services/photos/website-designs-shown-on-a-monitor-tablet-and-phone.webp",
         },
         {
           mission: "Building the engine",
@@ -223,7 +223,7 @@ export default {
           gives: "A tested online store.",
           badge: "Build The Store",
           team: ["E-commerce Developer"],
-          image: "/services/steps/ecommerce-website-development/phase-4.webp",
+          image: "/services/photos/customer-paying-with-a-mobile-phone.webp",
         },
         {
           mission: "Launching and staying in orbit",
@@ -236,7 +236,7 @@ export default {
           gives: "An online store ready for orders.",
           badge: "Open For Orders",
           team: ["Project Manager"],
-          image: "/services/photos/ecommerce-marketplace-growth-1.webp",
+          image: "/services/photos/delivery-van-filled-with-online-order-parcels.webp",
         },
       ],
     },
@@ -273,7 +273,7 @@ export default {
           gives: "An approved page outline.",
           badge: "Say It Clearly",
           team: ["Conversion Copywriter"],
-          image: "/services/photos/p020.webp",
+          image: "/services/photos/person-writing-notes-beside-a-laptop-and-tablet.webp",
         },
         {
           mission: "Designing the spacecraft",
@@ -299,7 +299,7 @@ export default {
           gives: "A tested page, ready for ads.",
           badge: "Connect The Click",
           team: ["Web Developer"],
-          image: "/services/steps/web-application-development/phase-3.webp",
+          image: "/services/photos/hands-typing-on-a-laptop.webp",
         },
         {
           mission: "Launching and staying in orbit",
@@ -375,7 +375,7 @@ export default {
           gives: "A complete interface design.",
           badge: "Design Every Screen",
           team: ["UI Designer"],
-          image: "/services/photos/ui-ux-design-3.webp",
+          image: "/services/photos/branding-creative-design-3.webp",
         },
         {
           mission: "Launching and staying in orbit",
@@ -388,7 +388,7 @@ export default {
           gives: "Tested designs, ready to build.",
           badge: "Test Before Building",
           team: ["Product Designer"],
-          image: "/services/steps/app-development/phase-4.webp",
+          image: "/services/photos/hand-holding-a-phone-with-a-mobile-app-design.webp",
         },
       ],
     },
@@ -412,7 +412,7 @@ export default {
           gives: "A website health report.",
           badge: "Check Your Health",
           team: ["Support Engineer"],
-          image: "/services/photos/p014.webp",
+          image: "/services/photos/padlock-on-a-laptop-keyboard.webp",
         },
         {
           mission: "Planning the flight path",
@@ -438,7 +438,7 @@ export default {
           gives: "An updated and stable website.",
           badge: "Keep It Current",
           team: ["Web Developer"],
-          image: "/services/steps/web-application-development/phase-2.webp",
+          image: "/services/photos/colourful-website-code-on-a-screen.webp",
         },
         {
           mission: "Building the engine",
@@ -464,7 +464,7 @@ export default {
           gives: "A regular maintenance report.",
           badge: "Always Supported",
           team: ["Support Manager"],
-          image: "/services/photos/p017.webp",
+          image: "/services/photos/office-telephone-on-a-desk.webp",
         },
       ],
     },

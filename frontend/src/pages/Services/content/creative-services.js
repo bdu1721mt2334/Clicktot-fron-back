@@ -108,7 +108,7 @@ export default {
           gives: "A clear campaign brief.",
           badge: "Set The Mission",
           team: ["Campaign Strategist"],
-          image: "/services/steps/content-marketing/phase-1.webp",
+          image: "/services/photos/crowd-celebrating-with-confetti-at-an-event.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -134,7 +134,7 @@ export default {
           gives: "A full set of campaign creatives.",
           badge: "Build The Campaign",
           team: ["Graphic Designer"],
-          image: "/services/photos/p120.webp",
+          image: "/services/photos/branding-creative-design-2.webp",
         },
         {
           mission: "Producing the creative payload",
@@ -147,7 +147,7 @@ export default {
           gives: "One message, live everywhere.",
           badge: "Light It Up",
           team: ["Campaign Manager"],
-          image: "/services/photos/p121.webp",
+          image: "/services/photos/smart-tv-home-screen-with-streaming-apps.webp",
         },
         {
           mission: "Sending your story into orbit",
@@ -236,7 +236,7 @@ export default {
           gives: "Content that stays useful.",
           badge: "Keep It Current",
           team: ["Content Analyst"],
-          image: "/services/photos/p018.webp",
+          image: "/services/photos/seo-5.webp",
         },
       ],
     },
@@ -260,7 +260,7 @@ export default {
           gives: "A regional language plan.",
           badge: "Know Their Language",
           team: ["Regional Strategist"],
-          image: "/services/photos/p097.webp",
+          image: "/services/photos/colourful-tamil-nadu-temple-tower-at-sunset.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -286,7 +286,7 @@ export default {
           gives: "Content that feels local.",
           badge: "Write From Home",
           team: ["Tamil Content Writer"],
-          image: "/services/photos/p095.webp",
+          image: "/services/photos/person-writing-on-paper-beside-a-cup-of-coffee.webp",
         },
         {
           mission: "Producing the creative payload",
@@ -336,7 +336,7 @@ export default {
           gives: "A complete design brief.",
           badge: "Know The Purpose",
           team: ["Design Coordinator"],
-          image: "/services/pages/brochure-design.webp",
+          image: "/services/photos/graphic-designer-using-a-drawing-tablet-and-colour-charts.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -349,7 +349,7 @@ export default {
           gives: "A clear layout direction.",
           badge: "Plan The Layout",
           team: ["Graphic Designer"],
-          image: "/services/photos/branding-creative-design-3.webp",
+          image: "/services/photos/seo-2.webp",
         },
         {
           mission: "Sketching the flight design",
@@ -412,7 +412,7 @@ export default {
           gives: "A clear production brief.",
           badge: "Set The Scene",
           team: ["Video Strategist"],
-          image: "/services/steps/influencer-marketing/phase-2.webp",
+          image: "/services/photos/camera-and-lenses-on-a-dark-table.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -425,7 +425,7 @@ export default {
           gives: "An approved shoot plan.",
           badge: "Plan Every Shot",
           team: ["Script Writer"],
-          image: "/services/photos/pr-reputation-3.webp",
+          image: "/services/photos/hands-holding-a-film-clapperboard.webp",
         },
         {
           mission: "Sketching the flight design",
@@ -451,7 +451,7 @@ export default {
           gives: "A video ready for your review.",
           badge: "Shape The Story",
           team: ["Video Editor"],
-          image: "/services/photos/paid-advertising-3.webp",
+          image: "/services/photos/video-editing-software-on-a-large-monitor.webp",
         },
         {
           mission: "Sending your story into orbit",
@@ -464,7 +464,7 @@ export default {
           gives: "Final videos in all formats.",
           badge: "Show The World",
           team: ["Production Manager"],
-          image: "/services/photos/p077.webp",
+          image: "/services/photos/speaker-presenting-on-a-large-screen.webp",
         },
       ],
     },
@@ -488,7 +488,7 @@ export default {
           gives: "A clear animation brief.",
           badge: "Simplify The Subject",
           team: ["Animation Strategist"],
-          image: "/services/photos/p127.webp",
+          image: "/services/photos/paid-advertising-3.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -564,7 +564,7 @@ export default {
           gives: "A clear photo brief.",
           badge: "Know The Purpose",
           team: ["Photo Producer"],
-          image: "/services/photos/content-marketing-4.webp",
+          image: "/services/photos/black-headphones-on-a-yellow-background.webp",
         },
         {
           mission: "Finding the creative spark",
@@ -603,7 +603,7 @@ export default {
           gives: "Edited photos for your approval.",
           badge: "Polish With Care",
           team: ["Photo Editor"],
-          image: "/services/photos/p078.webp",
+          image: "/services/photos/white-watches-on-a-plain-background.webp",
         },
         {
           mission: "Sending your story into orbit",

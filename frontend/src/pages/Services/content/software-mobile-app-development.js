@@ -108,7 +108,7 @@ export default {
           gives: "A clear app scope.",
           badge: "Start With Need",
           team: ["Product Analyst"],
-          image: "/services/steps/app-development/phase-1.webp",
+          image: "/services/photos/hand-holding-a-phone-with-a-mobile-app-design.webp",
         },
         {
           mission: "Mapping the mission",
@@ -121,7 +121,7 @@ export default {
           gives: "An app structure and roadmap.",
           badge: "Plan The App",
           team: ["Solution Architect"],
-          image: "/services/photos/seo-2.webp",
+          image: "/services/photos/hand-sketching-website-screens-on-paper.webp",
         },
         {
           mission: "Designing the control panel",
@@ -375,7 +375,7 @@ export default {
           gives: "A tested custom application.",
           badge: "Build Step By Step",
           team: ["Full-Stack Developer"],
-          image: "/services/photos/website-app-development-4.webp",
+          image: "/services/photos/program-code-on-a-dark-screen.webp",
         },
         {
           mission: "Launching and supporting the crew",
@@ -451,7 +451,7 @@ export default {
           gives: "A tested and secure portal.",
           badge: "Test Every Door",
           team: ["Full-Stack Developer"],
-          image: "/services/photos/predictive-proactive-growth-3.webp",
+          image: "/services/photos/padlock-on-a-laptop-keyboard.webp",
         },
         {
           mission: "Launching and supporting the crew",
@@ -564,7 +564,7 @@ export default {
           gives: "A system connection report.",
           badge: "Spot The Gaps",
           team: ["Systems Analyst"],
-          image: "/services/photos/p034.webp",
+          image: "/services/photos/close-up-of-an-electronic-circuit-board.webp",
         },
         {
           mission: "Mapping the mission",
@@ -590,7 +590,7 @@ export default {
           gives: "Connections ready for testing.",
           badge: "Join The Dots",
           team: ["Integration Developer"],
-          image: "/services/steps/web-application-development/phase-3.webp",
+          image: "/services/photos/colourful-website-code-on-a-screen.webp",
         },
         {
           mission: "Building and testing the engine",

@@ -197,7 +197,7 @@ export default {
           gives: "Logo concepts to review.",
           badge: "Explore The Ideas",
           team: ["Logo Designer"],
-          image: "/services/photos/logo-design-2.webp",
+          image: "/services/photos/pr-reputation-3.webp",
         },
         {
           mission: "Designing your brand star",
@@ -375,7 +375,7 @@ export default {
           gives: "All key materials, updated.",
           badge: "Change With Care",
           team: ["Creative Lead"],
-          image: "/services/photos/p117.webp",
+          image: "/services/photos/red-and-black-shopping-bags.webp",
         },
         {
           mission: "Keeping your brand in orbit",
