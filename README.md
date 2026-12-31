@@ -6,7 +6,7 @@
 | `admin/` | The admin panel (React), opened at `/admin` | Render, served by the backend |
 | `backend/` | The API (Node, Express, MongoDB): forms, resumes, emails, jobs, admin | Render |
 
-To host everything as one app on Hostinger, see [HOSTINGER.md](HOSTINGER.md).
+To host everything as one app on GoDaddy, see [GODADDY.md](GODADDY.md).
 
 - Putting it online, and every setting: `DEPLOY-GUIDE.md`
 - Which file to edit for each part of the website: `frontend/docs/PROJECT-GUIDE.md`

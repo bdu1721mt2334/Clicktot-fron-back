@@ -1,6 +1,12 @@
 // Purpose: Get a Cloudflare Turnstile token for form submissions (Invisible widget: no visible UI).
 //   Set VITE_TURNSTILE_SITE_KEY in .env. Without it no token is sent (the API only allows that outside production).
-const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+//   One-app hosting (GODADDY.md): the key is asked from the server, so it is not needed when the website is built.
+let asked;
+const siteKey = () => (asked ??= import.meta.env.VITE_TURNSTILE_SITE_KEY
+  ? Promise.resolve(import.meta.env.VITE_TURNSTILE_SITE_KEY)
+  : !import.meta.env.VITE_ONE_SERVER ? Promise.resolve("")
+    : fetch("/api/public-config").then((r) => r.json()).then((c) => c.turnstileSiteKey || "")
+      .catch(() => { asked = null; throw new Error("Security check could not load."); }));
 let loading;
 const load = () =>
   (loading ??= new Promise((resolve, reject) => {
@@ -14,10 +20,11 @@ const load = () =>
   }));
 
 /** Call when someone starts filling a form: the check is then already downloaded when they press send. */
-export const warmTurnstile = () => { if (SITE_KEY) load().catch(() => {}); };
+export const warmTurnstile = () => { siteKey().then((k) => k && load()).catch(() => {}); };
 
 export async function getTurnstileToken() {
-  if (!SITE_KEY) return "";
+  const key = await siteKey();
+  if (!key) return "";
   const ts = await load();
   return new Promise((resolve, reject) => {
     const host = document.createElement("div");
@@ -25,7 +32,7 @@ export async function getTurnstileToken() {
     document.body.appendChild(host);
     const done = (fn, v) => { ts.remove(id); host.remove(); fn(v); };
     const id = ts.render(host, {
-      sitekey: SITE_KEY,
+      sitekey: key,
       callback: (t) => done(resolve, t),
       "error-callback": () => done(reject, new Error("Security check failed. Please retry.")),
       "timeout-callback": () => done(reject, new Error("Security check expired. Please retry.")),

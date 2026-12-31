@@ -2,7 +2,7 @@
   "name": "clicktots",
   "version": "1.0.0",
   "private": true,
-  "description": "Hosts the website, admin panel and API as one app (see HOSTINGER.md). Dependencies = the same list as backend/package.json.",
+  "description": "Hosts the website, admin panel and API as one app (see GODADDY.md). Dependencies = the same list as backend/package.json.",
   "main": "server.js",
   "engines": {
     "node": ">=22"

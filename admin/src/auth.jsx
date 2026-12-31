@@ -17,8 +17,13 @@ const cfg = {
 };
 // Lazy: a missing/invalid config must show a message on the login page, not crash the whole app (blank screen).
 let fbAuth;
-const getFb = () => {
-  if (!Object.values(cfg).every(Boolean)) throw new Error('Firebase is not configured. Fill admin/.env (VITE_FIREBASE_*) and restart "npm run dev".');
+const getFb = async () => {
+  // one-app hosting: the server gives these public values, so they are not needed when the admin is built
+  if (!Object.values(cfg).every(Boolean)) {
+    const res = await fetch('/api/public-config').catch(() => null);
+    if (res?.ok) Object.assign(cfg, (await res.json()).firebase);
+  }
+  if (!Object.values(cfg).every(Boolean)) throw new Error('Firebase is not configured. Fill in the four VITE_FIREBASE_ settings and restart.');
   return (fbAuth ??= getAuth(initializeApp(cfg)));
 };
 const Ctx = createContext(null);
@@ -35,7 +40,7 @@ export function AuthProvider({ children }) {
   }, [refresh]);
 
   const login = async (email, password) => {
-    const fb = getFb();
+    const fb = await getFb();
 
     await setPersistence(fb, inMemoryPersistence);
 
@@ -70,7 +75,7 @@ export function AuthProvider({ children }) {
 
   // Sends a Firebase password-reset email. (Was referenced in the context value + Login.jsx but never defined.)
   const resetPassword = async (email) => {
-    const fb = getFb();
+    const fb = await getFb();
     await sendPasswordResetEmail(fb, email.trim().toLowerCase());
   };
   return (

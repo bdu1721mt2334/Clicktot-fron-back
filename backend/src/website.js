@@ -1,8 +1,9 @@
-// Purpose: Serve the built website and admin panel from this server, when it hosts everything as one app (HOSTINGER.md).
+// Purpose: Serve the built website and admin panel from this server, when it hosts everything as one app (GODADDY.md).
 //   On Render + Cloudflare the website is not built here, so website() is simply not used.
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
+import { oldLink } from './oldLinks.js';
 
 /** Send the ready-made smaller copy (file.js.br / file.js.gz, see build-all.mjs) when the browser accepts it. */
 export function compressed(dist) {
@@ -38,13 +39,16 @@ export function readHeaders(file) {
 }
 
 const HASHED = /^\/assets\/.+-[\w-]{8}\.(js|css|woff2?|webp|png|svg|glb|wasm)(\.br|\.gz)?$/; // the name changes with the content
-const FILE = /\.(js|css|map|json|webp|avif|png|jpe?g|gif|svg|ico|woff2?|glb|wasm|mp4|webm|txt|xml|br|gz)$/i;
+const FILE = /\.(js|css|map|json|webp|avif|png|jpe?g|gif|svg|ico|woff2?|glb|wasm|mp4|webm|txt|xml|php|br|gz)$/i;
 
 export function website(dist) {
   const r = express.Router();
   const small = compressed(dist);
   const rules = readHeaders(path.join(dist, '_headers'));
   r.use((req, res, next) => {
+    const to = oldLink(req.path);
+    if (to === 'gone') return res.status(410).type('txt').send('This page was removed.');
+    if (to) return res.redirect(301, to);
     for (const { test, headers } of rules) if (test.test(req.path)) res.set(headers);
     if (HASHED.test(req.path)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
     if (req.path === '/_headers') return res.status(404).end();

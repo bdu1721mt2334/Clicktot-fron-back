@@ -79,5 +79,5 @@ Open **Emails** in the admin and read the error.
 - "Gmail access expired or was removed": do Part 1 step 7 again and update `GMAIL_REFRESH_TOKEN`, then press Retry on failed emails.
 - "Gmail API has not been used": do Part 1 step 2.
 
-## Moving to Hostinger later
+## Moving to GoDaddy later
 Use the same settings. `MAIL_PROVIDER=gmail-api` can stay. Change the addresses, and check `TRUST_PROXY` again.

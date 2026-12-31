@@ -487,8 +487,7 @@ export default function Footer({ standalone = false, onHome, onNavigate, locatio
             </svg>
           </div>
           <p className="ft-copy">
-            © 2026 Clicktots Technologies · Made in Chennai ·{" "}
-            <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); setNavRect(e.currentTarget); navigate("/privacy-policy", { shutter: true }); }}>Privacy Policy</a>
+            © 2026 Clicktots Technologies · Made in Chennai
           </p>
         </div>
       </footer>

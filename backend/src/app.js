@@ -25,6 +25,14 @@ export function createApp() {
   app.use('/api', apiHelmet, corsMiddleware, globalLimiter, originGuard);
   app.use('/api', express.json({ limit: '20kb' }), cookieParser(), sanitizeInput);
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
+  // Keys the browser needs (public by design, never secrets). Read when the app starts, so changing one needs no new build.
+  app.get('/api/public-config', (_req, res) => res.json({
+    turnstileSiteKey: process.env.VITE_TURNSTILE_SITE_KEY || '',
+    firebase: {
+      apiKey: process.env.VITE_FIREBASE_API_KEY || '', authDomain: process.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+      projectId: process.env.VITE_FIREBASE_PROJECT_ID || '', appId: process.env.VITE_FIREBASE_APP_ID || '',
+    },
+  }));
   app.use('/api', publicRoutes);
   app.get('/api/admin/csrf', adminLimiter, issueCsrf);
   app.use('/api/admin/auth', authLimiter, csrfGuard, authRoutes);
@@ -32,7 +40,7 @@ export function createApp() {
 
   app.use('/api', (_req, res) => res.status(404).json({ error: 'Not found' }));
 
-  // The website itself (only when it was built here: one-app hosting, see HOSTINGER.md)
+  // The website itself (only when it was built here: one-app hosting, see GODADDY.md)
   const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../frontend/dist');
   if (env.NODE_ENV === 'production' && fs.existsSync(path.join(site, 'index.html'))) app.use(website(site));
   app.use((err, _req, res, next) => {

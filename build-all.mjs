@@ -1,13 +1,13 @@
-// Purpose: Build the website and the admin panel for one-app hosting (Hostinger runs this as "npm run build").
+// Purpose: Build the website and the admin panel for one-app hosting (GoDaddy runs this as "npm run build").
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import zlib from 'node:zlib';
 
 const root = import.meta.dirname;
-const need = ['VITE_TURNSTILE_SITE_KEY', 'VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_AUTH_DOMAIN', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'];
-const missing = need.filter((k) => !process.env[k]);
-if (missing.length) console.warn(`\n[build] NOT SET: ${missing.join(', ')}\n[build] The forms or the admin login will not work until you add them and redeploy.\n`);
+// The upload zip (see GODADDY.md) already holds the finished website and admin: nothing to build then.
+if (fs.existsSync(path.join(root, 'READY-BUILT.txt'))) { console.log('[build] website and admin are already built'); process.exit(0); }
 
 // Website and API share one address here, so the website must not call another server.
 const env = { ...process.env, VITE_API_URL: '', VITE_ONE_SERVER: '1' };
@@ -19,6 +19,17 @@ for (const dir of ['frontend', 'admin']) {
   run('npm run build', dir);
   if (onServer) fs.rmSync(path.join(root, dir, 'node_modules'), { recursive: true, force: true }); // only needed to build
 }
+
+// sitemap.xml for Google: every page of the new website
+const SITE = (process.env.SITE_URL || 'https://www.clicktots.com').replace(/\/+$/, '');
+const read = (f) => fs.readFileSync(path.join(root, 'frontend/src', f), 'utf8');
+const { HUB_CATEGORIES } = await import(pathToFileURL(path.join(root, 'frontend/src/pages/ServicesHub/servicesHubData.js')));
+const pages = ['/', '/about', '/service', '/clients', '/blog', '/career', '/contact',
+  ...HUB_CATEGORIES.flatMap((c) => [c.slug, ...c.services.map((s) => s.slug)]).map((s) => `/service/${s}`),
+  ...[...read('pages/Blog/blogData.js').matchAll(/^\s*slug:\s*"([^"]+)"/gm)].map((m) => `/blog/${m[1]}`)];
+fs.writeFileSync(path.join(root, 'frontend/dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...new Set(pages)].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync(path.join(root, 'frontend/dist/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`[build] sitemap: ${new Set(pages).size} pages`);
 
 // Smaller copies of the text files (.br and .gz), made once here, so the server does no extra work per visitor.
 let n = 0;

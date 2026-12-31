@@ -17,7 +17,7 @@ export const adminLimiter = limiter(60e3, 240);
 export const apiHelmet = helmet({
   contentSecurityPolicy: { directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] } },
   crossOriginResourcePolicy: { policy: 'same-site' },
-  hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false,
+  hsts: isProd ? { maxAge: 31536000, includeSubDomains: false } : false,
   referrerPolicy: { policy: 'no-referrer' },
 });
 
@@ -36,7 +36,7 @@ export const adminHelmet = helmet({
     },
   },
   crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' }, // required by signInWithPopup
-  hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false,
+  hsts: isProd ? { maxAge: 31536000, includeSubDomains: false } : false,
 });
 
 export const corsMiddleware = cors({

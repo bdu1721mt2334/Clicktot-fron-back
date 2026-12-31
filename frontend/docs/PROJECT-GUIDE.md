@@ -170,7 +170,7 @@ All buttons share one style: flat brand blue `#0074FF` (the exact blue of "Click
 |---|---|
 | Category and service names, short text, pictures | `src/pages/ServicesHub/servicesHubData.js` |
 | Long text, 5 phases, FAQ and tools of a category and its services | `src/pages/Services/content/<category>.js` |
-| The /service page (5 cards → loop of 11 → one section per category) | `src/pages/ServicesHub/ServicesShowcase.jsx` |
+| The /service page (5 cards → loop of 10 → one section per category) | `src/pages/ServicesHub/ServicesShowcase.jsx` |
 | Pictures | `public/services/categories` (cards), `art` and `pages` (top of a page), `steps` (phases), `thumbs` (small, 480 × 384) |
 
 - Every category and service has its own page: `/service/<slug>`. Old addresses are listed in `OLD_SERVICE_SLUGS` and open the new page.
